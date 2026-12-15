@@ -365,8 +365,8 @@ OS.register({
         : shape === 1 ? `<rect x="8" y="22" width="104" height="76" rx="8" fill="none" stroke="${c}" stroke-width="4"/><rect x="16" y="30" width="88" height="60" rx="4" fill="none" stroke="${c}" stroke-width="1.5"/>`
         : `<path d="M60 6 L112 60 L60 114 L8 60Z" fill="none" stroke="${c}" stroke-width="4"/>`;
       return `<svg viewBox="0 0 120 120" class="stamp" style="--r:${((i * 37) % 30) - 15}deg">${frame}
-        <text x="60" y="58" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="${nm.length > 12 ? 9 : 12}" fill="${c}">${esc(nm)}</text>
-        <text x="60" y="76" text-anchor="middle" font-family="VT323,monospace" font-size="14" fill="${c}">${yr ? "ADMITTED " + esc(yr) : "ADMITTED"}</text></svg>`;
+        <text x="60" y="58" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="${nm.length > 12 ? 9 : 12}" fill="${c}">${esc(nm)}</text>
+        <text x="60" y="76" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="${c}">${yr ? "ADMITTED " + esc(yr) : "ADMITTED"}</text></svg>`;
     };
     let leaf = 0, leaves = 0;
     const passportHTML = () => {

@@ -63,8 +63,8 @@ const login = () => new Promise((res) => {
 const enter = () => {
   boot.classList.add("shut");
   setTimeout(() => { boot.className = ""; boot.innerHTML = ""; }, 650);
-  $("#desktop").classList.add("enter"); $("#taskbar").classList.add("enter");
-  setTimeout(() => { $("#desktop").classList.remove("enter"); $("#taskbar").classList.remove("enter"); }, 1000);
+  $("#desktop").classList.add("enter"); $("#taskbar").classList.add("enter"); $("#menubar").classList.add("enter");
+  setTimeout(() => { $("#desktop").classList.remove("enter"); $("#taskbar").classList.remove("enter"); $("#menubar").classList.remove("enter"); }, 1000);
   if (!started) { OS.startShell(); started = true; } else OS.renderIcons(true);
   setTimeout(() => unlock("boot"), 900);
   store.set("booted", true);

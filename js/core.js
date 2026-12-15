@@ -26,7 +26,7 @@ const store = {
 };
 
 /* ---------- Settings ---------- */
-const settings = Object.assign({ mode: "auto", wallpaper: "neural", accent: "#ff4f3a", sound: true, volume: 0.5, boot: "full", motion: "auto" }, store.get("settings", {}));
+const settings = Object.assign({ mode: "auto", wallpaper: "midnight", accent: "#ff4f3a", sound: true, volume: 0.5, boot: "full", motion: "auto" }, store.get("settings", {}));
 const saveSettings = () => store.set("settings", settings);
 
 /* ---------- Sound: tiny WebAudio synth, no files ---------- */
@@ -173,7 +173,7 @@ const open = (id, opts = {}) => {
   el.dataset.id = id;
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", def.title);
-  const vw = innerWidth, vh = innerHeight - 56;
+  const vw = innerWidth, vh = $("#desktop").clientHeight || innerHeight - 120;
   const W = Math.min(def.w || 760, vw - 24), H = Math.min(def.h || 520, vh - 24);
   const n = Object.keys(wins).length;
   const x = clamp(opts.x ?? (vw - W) / 2 + (n % 5) * 28 - 56, 8, vw - W - 8);
@@ -181,14 +181,14 @@ const open = (id, opts = {}) => {
   Object.assign(el.style, { left: x + "px", top: y + "px", width: W + "px", height: H + "px" });
   el.innerHTML = `
     <header class="tb">
+      <div class="tb-btns">
+        <button class="b-x" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button class="b-min" aria-label="Minimise"><svg viewBox="0 0 12 12"><path d="M3 6h6" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button class="b-max" aria-label="Maximise"><svg viewBox="0 0 12 12"><path d="M4 8V4h4M8 4v4H4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
       <span class="tb-ic">${window.TX_ICONS?.[id] || ""}</span>
       <span class="tb-t">${esc(def.title)}</span>
       <span class="tb-sub">${esc(def.sub || "")}</span>
-      <div class="tb-btns">
-        <button class="b-min" aria-label="Minimise"><svg viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <button class="b-max" aria-label="Maximise"><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <button class="b-x" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      </div>
     </header>
     <div class="wb"></div>
     <div class="rz" aria-hidden="true"></div>`;
