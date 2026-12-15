@@ -22,27 +22,52 @@ OS.register({
       { locked: true }, { locked: true },
     ];
     let sel = 0, pokes = 0;
+    const N1 = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+    const N10 = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+    const words = (n) => (n = +n, !(n >= 0 && n < 100) ? "" : n < 20 ? N1[n] : N10[Math.floor(n / 10)] + (n % 10 ? "-" + N1[n % 10] : ""));
+    const age = words(A.level);
+    const name = esc(t(D.name, "Thomas"));
+    const photo = A.photo ? esc(A.photo) : "assets/photos/about.jpg";
+    const list = (arr, cls = "") => `<ul class="ab-list ${cls}">${(arr || []).map((x) => `<li>${h(x)}</li>`).join("")}</ul>`;
+    const fact = (s) => h(s).replace(/(?:&quot;|")([^"&]+?)(?:&quot;|")/g, "<mark>“$1”</mark>");
+    const cap = (a) => (a || []).map((x) => t(x)).join(", ");
     body.innerHTML = `
       <div class="ab">
-        <div class="ab-scan"></div>
-        <header class="ab-top"><span class="ab-blink">Select your character</span><span class="ab-cr">Credits 01</span></header>
-        <div class="ab-stage">
-          <div class="ab-hero">
-            <div class="ab-plat"></div>
-            <button class="ab-fig" aria-label="Poke the character"></button>
+        <section class="ab-hero">
+          <div class="ab-l">
+            <b class="ab-big" aria-hidden="true">About</b>
+            <small class="ab-k">Profile — Nº 07 — Fashion issue</small>
+            <div class="ab-intro">
+              <h1 class="split">${name}${age ? `,<br>${age}.` : "."}</h1>
+              <p>${h(A.bio)}</p>
+            </div>
+          </div>
+          <figure class="ab-ph"><img src="${photo}" alt="${name}" data-par=".12"><figcaption>${h(A.origin)}</figcaption>
+            <button class="ab-fig" aria-label="Say hello"><svg viewBox="0 0 100 100"><defs><path id="abC" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text><textPath href="#abC">SAY HELLO · SAY HELLO · SAY HELLO ·</textPath></text></svg><span>→</span></button>
             <div class="ab-bubble" hidden></div>
-          </div>
-          <div class="ab-card">
-            <div class="ab-name"></div>
-            <div class="ab-cls"></div>
-            <div class="ab-stats"></div>
-            <button class="ab-start">Press start</button>
-          </div>
-        </div>
-        <div class="ab-roster" role="listbox" aria-label="Characters"></div>
-        <nav class="ab-tabs"></nav>
-        <div class="ab-panel"></div>
+          </figure>
+        </section>
+        <dl class="ab-facts">
+          <div class="rv"><dt>Role</dt><dd>${h(A.class)}</dd></div>
+          <div class="rv"><dt>Origin</dt><dd>${h(A.origin)}</dd></div>
+          <div class="rv"><dt>Interests</dt><dd>${esc(cap(A.interests))}</dd></div>
+          <div class="rv"><dt>Traits</dt><dd>${esc(cap(A.traits))}</dd></div>
+        </dl>
+        <section class="ab-num"><h2 class="split">In<br>num<br>bers</h2><div class="ab-stats"></div></section>
+        <section class="ab-edit"><h2 class="split">The<br>edit.</h2>
+          <div class="rv"><h4>Strengths</h4>${list(A.strengths, "buff")}</div>
+          <div class="rv"><h4>Weaknesses</h4>${list(A.weaknesses, "debuff")}</div>
+          <div class="rv"><h4>Habits</h4>${list(A.habits, "hab")}</div>
+        </section>
+        <section class="ab-fun"><div><small class="ab-k">Funny fact${(A.funnyFacts || []).length > 1 ? "s" : ""}</small>${(A.funnyFacts || []).map((f) => `<blockquote class="rv">${fact(t(f))}</blockquote>`).join("")}<small class="ab-k">— Thomas.exe, profile</small></div>
+          <figure><img src="${photo}" alt="" data-par=".1"></figure></section>
+        <section class="ab-alt"><div class="ab-altl"><small class="ab-k">Alter egos</small><div class="ab-name"></div><div class="ab-cls"></div><button class="ab-start">Press start</button></div>
+          <div class="ab-roster" role="listbox" aria-label="Characters"></div></section>
       </div>`;
+
+    $(".ab-stats", body).innerHTML = (A.stats || []).map((s) => `<div class="ab-st"><span>${esc(s.label)}</span><div class="bar"><i style="--v:${s.value ?? 0}%"></i></div><b>${s.value ?? "??"}</b></div>`).join("");
+    const bars = $(".ab-stats", body);
+    new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { $$(".ab-st i", body).forEach((x) => x.classList.add("go")); o.disconnect(); } }), { threshold: 0.2 }).observe(bars);
 
     const roster = $(".ab-roster", body);
     roster.innerHTML = chars.map((c, i) => `<button class="ab-slot ${c.locked ? "lk" : ""}" data-i="${i}" role="option">${sprite(c.pal || PAL[0], c.locked)}<span>${c.locked ? "???" : esc(t(c.name, "Alt"))}</span></button>`).join("");
@@ -51,37 +76,22 @@ OS.register({
       if (c.locked) { sound.error(); const s = $$(".ab-slot", roster)[i]; s.classList.remove("no"); void s.offsetWidth; s.classList.add("no"); return; }
       sel = i; sound.coin();
       $$(".ab-slot", roster).forEach((s, j) => s.setAttribute("aria-selected", j === i));
-      const fig = $(".ab-fig", body); fig.innerHTML = sprite(c.pal); fig.classList.remove("in"); void fig.offsetWidth; fig.classList.add("in");
       $(".ab-name", body).innerHTML = h(c.name);
-      $(".ab-cls", body).innerHTML = `${i === 0 ? `Class: ${h(A.class)} · Lv ${A.level ? esc(A.level) : "<span class='ph'>level</span>"} · Origin: ${h(A.origin)}` : h(c.blurb)}`;
-      $(".ab-stats", body).innerHTML = (A.stats || []).map((s) => `<div class="ab-st"><span>${esc(s.label)}</span><div class="bar"><i style="--v:${s.value ?? 0}%"></i></div><b>${s.value ?? "??"}</b></div>`).join("");
-      requestAnimationFrame(() => $$(".ab-st i", body).forEach((x) => x.classList.add("go")));
+      $(".ab-cls", body).innerHTML = i === 0 ? h(A.class) : h(c.blurb);
     };
     $$(".ab-slot", roster).forEach((b) => (b.onclick = () => pick(+b.dataset.i)));
+    const say = (txt) => { const b = $(".ab-bubble", body); b.hidden = false; b.textContent = txt; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); };
     $(".ab-fig", body).onclick = () => {
-      pokes++; sound.tone(300 + pokes * 80, 0.08, "square", 0.15);
+      pokes++; sound.tone(300 + pokes * 80, 0.08, "sine", 0.15);
       const f = $(".ab-fig", body); f.classList.remove("poke"); void f.offsetWidth; f.classList.add("poke");
       const lines = ["Hey!", "Stop that.", "I'm serious.", "OK, last warning…", "Fine. Here: fragment 1/3 is THO"];
-      const b = $(".ab-bubble", body); b.hidden = false; b.textContent = lines[Math.min(pokes - 1, lines.length - 1)];
+      say(lines[Math.min(pokes - 1, lines.length - 1)]);
       if (pokes === 5) unlock("poke");
     };
     $(".ab-start", body).onclick = () => {
       [523, 659, 784, 1047, 1319].forEach((f, i) => sound.tone(f, 0.12, "square", 0.12, i * 0.08));
-      const f = $(".ab-fig", body); f.classList.remove("jump"); void f.offsetWidth; f.classList.add("jump");
-      const b = $(".ab-bubble", body); b.hidden = false; b.textContent = "Player 1 ready!";
+      say("Player 1 ready!");
     };
-
-    const list = (arr, cls = "") => `<ul class="ab-list ${cls}">${(arr || []).map((x) => `<li>${h(x)}</li>`).join("")}</ul>`;
-    const TABS = {
-      Profile: () => `${A.photo ? `<img class="ab-photo" src="${esc(A.photo)}" alt="${esc(D.name || "Thomas")}">` : ""}<p class="ab-bio">${h(A.bio)}</p><div class="ab-cols"><div><h4>Traits</h4>${list(A.traits)}</div><div><h4>Interests</h4>${list(A.interests)}</div></div>`,
-      "Buffs & debuffs": () => `<div class="ab-cols"><div><h4 class="up">Buffs</h4>${list(A.strengths, "buff")}</div><div><h4 class="down">Debuffs</h4>${list(A.weaknesses, "debuff")}</div></div>`,
-      Habits: () => `<h4>Passive abilities</h4>${list(A.habits, "hab")}`,
-      "Fun facts": () => `<h4>Loading screen tips</h4>${list(A.funnyFacts, "tips")}`,
-    };
-    const tabs = $(".ab-tabs", body), panel = $(".ab-panel", body);
-    const show = (k) => { $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", b.dataset.t === k)); panel.innerHTML = TABS[k](); panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in"); };
-    tabs.innerHTML = Object.keys(TABS).map((k) => `<button data-t="${k}">${k}</button>`).join("");
-    $$("button", tabs).forEach((b) => (b.onclick = () => { sound.click(); show(b.dataset.t); }));
-    pick(0); show("Profile");
+    pick(0);
   },
 });
