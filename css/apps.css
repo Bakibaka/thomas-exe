@@ -145,7 +145,7 @@
 .fc-f p{margin:8px 0 0;font-size:13px;line-height:1.45;color:#a9a39a}
 
 /* My fighter profile */
-.fc-me{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:22px}
+.fc-me{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
 .fc-me-card{position:relative;background:#111;border:1px solid #262626;padding:12px;animation:fcIn .5s both}
 .fc-me-top{display:flex;justify-content:space-between;font:600 10px/1 "Chakra Petch",monospace;letter-spacing:.2em;text-transform:uppercase;color:#888;margin-bottom:10px}
 .fc-me-top span:last-child{color:var(--fc)}
@@ -214,13 +214,13 @@
 .fc-ev{padding:10px 14px;font:600 11px/1.2 "Chakra Petch",monospace;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:#000;border-bottom:2px solid var(--fc);text-align:center}
 .fc-faceoff{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch}
 .fc-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 14px 18px;border:0;cursor:pointer;color:#fff;overflow:hidden;transition:filter .25s}
-.fc-side.red{background:linear-gradient(90deg,#3a0406,#120102)}
-.fc-side.blue{background:linear-gradient(270deg,#071a4a,#02061a)}
+.fc-side.fc-red{background:linear-gradient(90deg,#3a0406,#120102)}
+.fc-side.fc-blue{background:linear-gradient(270deg,#071a4a,#02061a)}
 .fc-side .fc-pt{width:min(170px,100%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
-.fc-side.red .fc-pt{animation:fcFaceL .7s cubic-bezier(.2,.9,.3,1) both}
-.fc-side.blue .fc-pt{animation:fcFaceR .7s cubic-bezier(.2,.9,.3,1) both}
-.fc-side.blue .pt-rim{stroke:var(--blue)}
-.fc-side.blue .pt-ini{fill:rgba(42,98,255,.25)}
+.fc-side.fc-red .fc-pt{animation:fcFaceL .7s cubic-bezier(.2,.9,.3,1) both}
+.fc-side.fc-blue .fc-pt{animation:fcFaceR .7s cubic-bezier(.2,.9,.3,1) both}
+.fc-side.fc-blue .pt-rim{stroke:var(--blue)}
+.fc-side.fc-blue .pt-ini{fill:rgba(42,98,255,.25)}
 @keyframes fcFaceL{from{transform:translateX(-60px);opacity:0}}
 @keyframes fcFaceR{from{transform:translateX(60px);opacity:0}}
 .fc-side:hover .fc-pt{transform:scale(1.05)}

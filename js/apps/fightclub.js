@@ -219,11 +219,11 @@ OS.register({
           return `<div class="fc-pred ${mine ? "done" : ""}" data-i="${i}">
             <div class="fc-ev">${h(p.event)}</div>
             <div class="fc-faceoff">
-              <button class="fc-side red ${mine === "red" ? "on" : ""} ${mine && p.myPick === "red" ? "tp" : ""}" data-c="red">
+              <button class="fc-side fc-red ${mine === "red" ? "on" : ""} ${mine && p.myPick === "red" ? "tp" : ""}" data-c="red">
                 ${portrait({ name: p.red }, "fo")}<span class="fc-corner">Red corner</span><b>${h(p.red)}</b><i>Pick</i>
               </button>
               <div class="fc-vsoct"><span>VS</span></div>
-              <button class="fc-side blue ${mine === "blue" ? "on" : ""} ${mine && p.myPick === "blue" ? "tp" : ""}" data-c="blue">
+              <button class="fc-side fc-blue ${mine === "blue" ? "on" : ""} ${mine && p.myPick === "blue" ? "tp" : ""}" data-c="blue">
                 ${portrait({ name: p.blue }, "fo", true)}<span class="fc-corner">Blue corner</span><b>${h(p.blue)}</b><i>Pick</i>
               </button>
             </div>
