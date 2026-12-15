@@ -38,6 +38,7 @@
   <figure class="hm-cr"><img data-par=".08" src="${esc(portrait)}" alt="Portrait of ${esc(D.name || "Thomas")}"><figcaption><span>${esc(D.name || "Thomas")}</span><span>${esc(ab.origin?.split("·")[0]?.trim() || "")}</span></figcaption></figure>
 </section>
 <div class="hm-mq" aria-hidden="true"><div>${[0, 1].map(() => main.map((id) => `${esc(OS.appTitle(id))} ✺ `).join("")).join("")}</div></div>
+<section class="hm-story" aria-label="The story so far: every chapter in 3D"></section>
 <div class="hm-toc-h rv"><h2>Contents</h2><p>Ten chapters, each designed as its own publication. The operating system stays out of the way; the work does the talking.</p></div>
 <section class="hm-grid">
   ${tile("fightclub", "", `<img src="${IMG.fight}" alt=""><span class="big">FIGHT</span><span class="t"><b>Fight<br>Club</b><small>Main event${fc.profile?.years ? ` · ${fc.profile.years} years` : ""} · ${esc((fc.profile?.disciplines || []).join(" & "))}</small></span>`)}
