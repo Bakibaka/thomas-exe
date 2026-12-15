@@ -196,7 +196,7 @@ async function mount(el) {
   }
 
   const START = -1, END = N - 1 + 0.9;
-  let target = START, cur = START, vel = 0, lastIdx = -2, mx = 0, my = 0, cmx = 0, cmy = 0, h = 0, hovered = null;
+  let dive = null, target = START, cur = START, vel = 0, lastIdx = -2, mx = 0, my = 0, cmx = 0, cmy = 0, h = 0, hovered = null;
   const size = () => {
     h = scroller.clientHeight || innerHeight;
     el.style.setProperty("--sh", h + "px");
@@ -234,6 +234,19 @@ async function mount(el) {
     cam.position.set(tmp.x + cmx * 0.5, tmp.y - cmy * 0.35, tmp.z);
     cam.lookAt(look.x + cmx * 0.25, look.y - cmy * 0.1, look.z);
     cam.rotateZ(-vel * 0.04 + Math.sin(time * 0.4) * 0.004); // bank into the turn
+    if (dive) {
+      dive.t0 ??= now;
+      const k = clamp((now - dive.t0) / 700, 0, 1), e = k * k * k;
+      const sp = dive.m.position, n = dive.m.getWorldDirection(new THREE.Vector3());
+      const to = sp.clone().addScaledVector(n, 0.35);
+      cam.position.lerpVectors(dive.from, to, e);
+      cam.lookAt(look.lerpVectors(dive.fromLook, sp, Math.min(1, k * 1.6)));
+      vel = e * 0.9;
+      const f = (now - dive.t0) / 1100; pin.style.setProperty("--dv", clamp(f < .6 ? (f - .4) * 5 : (1 - f) * 2.5, 0, 1).toFixed(3));
+      if (k >= 1 && !dive.opened) { dive.opened = true; const id = dive.m.userData.id; open(id, scroller);
+        const w = document.querySelector(`.win.app-${id}`); if (w && !w.classList.contains("max")) w.querySelector(".b-max")?.click(); } // land full-screen
+      if (now - dive.t0 > 1100) { dive = null; pin.classList.remove("st-dive"); pin.style.removeProperty("--dv"); }
+    }
 
     screens.forEach((m) => {
       const i = m.userData.i, d = Math.abs(i - cur), U = m.material.uniforms;
@@ -262,6 +275,7 @@ async function mount(el) {
     cap.style.transform = `translate3d(${vel * -40}px,0,0) skewX(${clamp(vel * -6, -12, 12)}deg)`;
     bar.style.transform = `scaleX(${clamp((cur - START) / (END - START), 0, 1)})`;
     if (!window.TX_STORY_FILM) raf = requestAnimationFrame(frame);
+    else window.__stDive = (i) => go(screens[i]);
   }
 
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
@@ -276,8 +290,15 @@ async function mount(el) {
     const r = pin.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - 0.5) * 2; my = ((e.clientY - r.top) / r.height - 0.5) * 2;
     hovered = pick(e); cv.style.cursor = hovered ? "pointer" : ""; kick();
   };
-  cv.addEventListener("click", (e) => { const m = pick(e); if (m) open(m.userData.id, scroller); });
-  cap.querySelector(".st-go").onclick = () => open(CH[clamp(Math.round(cur), 0, N - 1)][0], scroller);
+  // Dive: the camera flies into the chosen screen, then the app opens (its own intro takes over)
+  const go = (m) => {
+    const id = m.userData.id;
+    if (id === "home" || dive) return open(id, scroller);
+    dive = { m, t0: null, from: cam.position.clone(), fromLook: look.clone(), opened: false };
+    pin.classList.add("st-dive"); kick();
+  };
+  cv.addEventListener("click", (e) => { const m = pick(e); if (m) go(m); });
+  cap.querySelector(".st-go").onclick = () => go(screens[clamp(Math.round(cur), 0, N - 1)]);
   rail.forEach((b) => (b.onclick = () => {
     const p = (+b.dataset.i - START) / (END - START);
     scroller.scrollTo({ top: el.offsetTop + p * (el.offsetHeight - h), behavior: "smooth" });
