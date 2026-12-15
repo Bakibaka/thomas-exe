@@ -281,3 +281,43 @@
 .fa-rank,.fa-tickets{margin:clamp(24px,4cqi,48px)!important}
 @container (max-width:760px){.fa-board{grid-template-columns:1fr 1fr}.fa-hero,.fa-special,.fa-cuisines{grid-template-columns:1fr}.fa-hr{min-height:300px}}
 .fa-cuisines{transform:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+
+/* ================= 04 IN ROTATION — premium vinyl archive ================= */
+.app-music .wb,[data-mode=night] .app-music .wb{background:#0c0c0c!important;color:#f1f1ee!important}
+.mu-hero{position:relative;height:min(62vh,560px);overflow:hidden;border-bottom:1px solid #2a2a2a}
+.mu-hph{position:absolute;inset:0}.mu-hph img{width:100%;height:125%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.42)}
+.mu-htop{position:absolute;left:clamp(20px,3cqi,40px);right:clamp(20px,3cqi,40px);top:26px;display:flex;justify-content:space-between;font:400 11px var(--h-music);letter-spacing:.08em;text-transform:uppercase;color:#9a9a96}
+.mu-hero h1{position:absolute;left:clamp(16px,3cqi,36px);bottom:clamp(16px,3cqi,30px);margin:0;font:700 clamp(70px,13cqi,172px)/.86 var(--h-music);letter-spacing:-.08em;text-transform:uppercase;color:#f1f1ee}
+.mu{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.mu-deck{padding:clamp(20px,3cqi,40px)!important;border-right:1px solid #2a2a2a}
+.mu-plinth{border-radius:6px!important;background:linear-gradient(160deg,#2b2b2b,#141414)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -20px rgba(0,0,0,.8)!important}
+.mu-brand{color:#777!important;font:400 9px var(--h-music)!important;letter-spacing:.2em}
+.mu-play{background:#f1f1ee!important;color:#0c0c0c!important;border-radius:99px!important;font:600 13px var(--body)!important}
+.mu-rpm button{border:1px solid #444!important;border-radius:99px!important;background:none!important;color:#ddd!important;font:400 11px var(--h-music)!important}
+.mu-rpm button[aria-pressed=true]{background:#f1f1ee!important;color:#0c0c0c!important}
+.mu-now{display:grid;grid-template-columns:140px 1fr;column-gap:20px;align-items:end;background:none!important;border:0!important;padding:0!important}
+.mu-now>*:not(.mu-cover){grid-column:2}
+.mu-cover{grid-row:1/span 6;width:140px;aspect-ratio:1;background:linear-gradient(135deg,var(--c1,#f4f1ea),var(--c2,#c8102e));display:grid;align-items:start;padding:10px;overflow:hidden;box-shadow:0 20px 40px -14px rgba(0,0,0,.8)}
+.mu-cover img{width:calc(100% + 20px);height:calc(100% + 20px);margin:-10px;object-fit:cover}
+.mu-cover em,.mu-sleeve .art em{font:700 18px/.92 var(--h-music);font-style:normal;letter-spacing:-.05em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;position:relative;z-index:1}
+.mu-now small{font:400 11px var(--h-music)!important;letter-spacing:.08em;text-transform:uppercase;color:#9a9a96!important}
+.mu-now b{font:700 clamp(26px,3.6cqi,44px)/1 var(--h-music)!important;letter-spacing:-.06em}
+.mu-now span,.mu-now em{color:#bbb!important;font-family:var(--h-music)!important;font-size:13px!important}
+.mu-side{padding:clamp(20px,3cqi,40px)}
+.mu-tabs{border-bottom:1px solid #2a2a2a;gap:26px!important;margin-bottom:24px}
+.mu-tabs button{background:none!important;border:0!important;border-radius:0!important;padding:0 0 12px!important;color:#777!important;font:500 13px var(--body)!important}
+.mu-tabs button[aria-selected=true]{color:#fff!important;box-shadow:inset 0 -2px 0 #fff}
+.mu-crate{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.mu-sleeve .art{border-radius:0!important;padding:10px;display:block;box-shadow:0 16px 30px -14px rgba(0,0,0,.9)!important}
+.mu-sleeve .art::before{display:none}
+.mu-sleeve .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.mu-sleeve .art i{z-index:0!important}
+.mu-sleeve.on .art{outline:2px solid #fff!important}
+.mu-sleeve b{font:400 12px var(--h-music)!important;color:#ddd}.mu-sleeve small{color:#888}
+.mu-panel h4{font:700 clamp(28px,4cqi,48px)/.9 var(--h-music)!important;letter-spacing:-.07em;text-transform:uppercase;color:#f1f1ee!important}
+.mu-list li{border-bottom:1px solid #2a2a2a!important;padding:14px 0!important;font:500 16px var(--body)}
+.mu-list li>span:first-child{font:400 11px var(--h-music)!important;color:#777!important}
+.mu-tape{background:#141414!important;border:1px solid #2a2a2a!important;border-radius:0!important;color:#f1f1ee!important}
+.mu-tape b{font:700 22px var(--h-music)!important;letter-spacing:-.05em;text-transform:uppercase}
+.mu-vibe{border:1px solid #555!important;border-radius:99px!important;background:none!important;color:#eee!important}
+@container (max-width:760px){.mu{grid-template-columns:1fr!important}.mu-deck{border-right:0}.mu-crate{grid-template-columns:1fr 1fr!important}}
