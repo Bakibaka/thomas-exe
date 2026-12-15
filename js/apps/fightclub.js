@@ -69,7 +69,7 @@ OS.register({
 
     /* ---------- shell ---------- */
     body.innerHTML = `
-      <div class="fc-intro"><div class="fc-oct"></div><div class="fc-flash"></div><span>FIGHT</span><span>NIGHT</span></div>
+      <div class="fc-intro"></div>
       <div class="fc">
         <header class="fc-hero">
           <div class="fc-ph" aria-hidden="true"><img data-par=".1" src="${window.TX_IMG?.fight || ""}" alt=""></div>
@@ -92,8 +92,50 @@ OS.register({
         <nav class="fc-tabs" role="tablist"></nav>
         <div class="fc-panel"></div>
       </div>`;
-    setTimeout(() => $(".fc-intro", body)?.remove(), 1700);
-    sfx.slam(); setTimeout(() => sfx.slam(), 450);
+    // Opening: two silhouettes fight under the cage light, one throws straight at the lens and it cracks
+    const intro = $(".fc-intro", body);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) intro.remove();
+    else {
+      const fighter = (cls) => `<g class="${cls}"><g class="bob">
+          <circle cx="8" cy="-138" r="12"/>
+          <path class="fill" d="M-16 -120 Q4 -128 24 -118 L15 -64 Q0 -58 -12 -64 Z"/>
+          <path class="fill" d="M-15 -66 L17 -66 L21 -40 L5 -36 L1 -48 L-5 -36 L-21 -40 Z"/>
+          <path class="leg" d="M10 -42 L26 -8 L42 -2"/><path class="leg" d="M-12 -42 L-28 -6 L-42 -2"/>
+          <g class="arm guard"><path d="M-2 -114 L14 -92 L22 -124"/><circle cx="23" cy="-127" r="9"/></g>
+          <g class="arm jab"><path d="M16 -116 L36 -108 L50 -120"/><circle cx="54" cy="-121" r="10"/></g>
+        </g></g>`;
+      const cracks = (() => {
+        const cx = 50, cy = 46; let d = "";
+        for (let i = 0; i < 16; i++) {
+          let a = (i / 16) * Math.PI * 2 + Math.random() * 0.3, x = cx, y = cy, r = 0;
+          d += `M${cx} ${cy}`;
+          while (r < 75) { r += 5 + Math.random() * 9; a += (Math.random() - 0.5) * 0.35; x = cx + Math.cos(a) * r; y = cy + Math.sin(a) * r * 0.8; d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+        }
+        [7, 15, 26].forEach((rr) => { d += " M"; for (let k = 0; k <= 18; k++) { const a = (k / 18) * Math.PI * 2, j = rr * (0.8 + Math.random() * 0.4); d += `${k ? " L" : ""}${(cx + Math.cos(a) * j).toFixed(1)} ${(cy + Math.sin(a) * j * 0.8).toFixed(1)}`; } });
+        return d;
+      })();
+      intro.classList.add("fc-cage");
+      intro.innerHTML = `
+        <div class="cg-light"></div>
+        <svg class="cg-oct" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs><pattern id="cgMesh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H9M0 0V9" stroke="rgba(255,255,255,.09)" stroke-width="1"/></pattern></defs>
+          <polygon points="60,200 110,150 290,150 340,200" fill="#151515"/>
+          <rect x="0" y="0" width="400" height="152" fill="url(#cgMesh)"/>
+          <path d="M110 150 V40 M290 150 V40 M60 200 V60 M340 200 V60" stroke="#222" stroke-width="3"/>
+          <path d="M60 200 L110 150 L290 150 L340 200" fill="none" stroke="#2a2a2a" stroke-width="3"/>
+          <g class="cg-fight" transform="translate(200 182) scale(.85)">${fighter("f1")}<g transform="scale(-1 1)">${fighter("f2")}</g></g>
+        </svg>
+        <svg class="cg-fist" viewBox="0 0 100 100" aria-hidden="true"><g fill="#060606" stroke="rgba(232,57,43,.55)" stroke-width="1.2"><rect x="36" y="64" width="30" height="30" rx="5"/><ellipse cx="50" cy="44" rx="31" ry="29"/><ellipse cx="24" cy="54" rx="10" ry="14" transform="rotate(-20 24 54)"/></g><path d="M30 36 Q50 30 70 36" stroke="rgba(255,236,210,.25)" stroke-width="2" fill="none"/></svg>
+        <div class="cg-flash"></div>
+        <svg class="cg-crack" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><path d="${cracks}"/></svg>`;
+      const hit = () => { const s = intro.querySelector(".cg-fight"); s.classList.remove("hit"); void s.getBoundingClientRect(); s.classList.add("hit"); sfx.jab(); };
+      [520, 900, 1250].forEach((t) => setTimeout(hit, t));
+      setTimeout(() => { intro.classList.add("throw"); sfx.whoosh(); }, 1500);
+      setTimeout(() => { intro.classList.add("break"); sfx.slam(); burst(0.5, 0.6, "highpass", 2500); }, 2050);
+      setTimeout(() => intro.classList.add("out"), 2750);
+      setTimeout(() => intro.remove(), 3500);
+    }
 
     /* ---------- heavy bag ---------- */
     const bag = $(".fc-bag", body), bagwrap = $(".fc-bagwrap", body);

@@ -759,3 +759,41 @@
 .app-classified .fx-band{color:#e9dfc8;background:#211c17}.app-quests .fx-band{color:#e8392b;background:#f4ecdc}
 .wb .split{transform:skewY(calc(var(--fxv,0) * 3deg));transition:transform .1s linear}
 @media (prefers-reduced-motion:reduce){.fx-band{display:none}}
+
+/* ================= Fight Club opening: cage fight, punch, cracked lens ================= */
+.fc-intro.fc-cage{display:block!important;background:#000!important;overflow:hidden;animation:none!important}
+.fc-cage .cg-light{position:absolute;inset:0;background:radial-gradient(ellipse 45% 60% at 50% 30%,rgba(255,240,220,.28),transparent 70%),radial-gradient(ellipse 60% 25% at 50% 92%,rgba(232,57,43,.18),transparent 70%)}
+.fc-cage .cg-oct{position:absolute;inset:0;width:100%;height:100%;animation:cgPush 2.1s cubic-bezier(.4,0,.2,1) both}
+.fc-cage .cg-fight{fill:#000;stroke:#000}
+.fc-cage .cg-fight path{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.fc-cage .cg-fight .leg{stroke-width:12}
+.fc-cage .cg-fight .fill{fill:#000;stroke-width:3}
+.fc-cage .f1,.fc-cage .f2{transform:translateX(-66px)}
+.fc-cage .bob{animation:cgBob .5s ease-in-out infinite alternate}
+.fc-cage .f2 .bob{animation-delay:.25s}
+.fc-cage .jab{transform-origin:16px -116px;animation:cgJab .7s cubic-bezier(.2,.8,.3,1) infinite}
+.fc-cage .f2 .jab{animation-delay:.35s}
+.fc-cage .cg-fight.hit{animation:cgHit .22s ease-out}
+.fc-cage .cg-oct{filter:drop-shadow(0 0 30px rgba(255,240,220,.08))}
+.fc-cage .cg-fight .bob{filter:drop-shadow(-1px -1px 0 rgba(255,236,210,.35)) drop-shadow(1px 0 0 rgba(232,57,43,.35))}
+.fc-cage .cg-fist{position:absolute;left:50%;top:48%;width:min(26vw,220px);translate:-50% -50%;opacity:0;transform:scale(.15);filter:drop-shadow(0 0 2px rgba(255,255,255,.35))}
+.fc-cage.throw .cg-fist{animation:cgFist .55s cubic-bezier(.7,0,.9,.4) forwards}
+.fc-cage.throw .cg-oct{animation:cgBlur .55s ease-in forwards}
+.fc-cage .cg-flash{position:absolute;inset:0;background:#fff;opacity:0}
+.fc-cage.break .cg-flash{animation:sgFlash .4s ease-out}
+.fc-cage .cg-crack{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.fc-cage .cg-crack path{fill:none;stroke:#f4f4f4;stroke-width:.35;vector-effect:non-scaling-stroke;stroke-width:1.6;stroke-dasharray:400;stroke-dashoffset:400;filter:drop-shadow(0 0 2px rgba(255,255,255,.7))}
+.fc-cage.break .cg-crack{opacity:1}
+.fc-cage.break .cg-crack path{animation:cgCrack .28s cubic-bezier(.1,.7,.2,1) forwards}
+.fc-cage.break{animation:cgShake .4s linear!important}
+.fc-cage.break .cg-fist{animation:none;opacity:1;transform:scale(5.5);filter:blur(3px) brightness(.4)}
+.fc-cage.out{animation:cgOut .75s cubic-bezier(.6,0,.4,1) forwards!important}
+@keyframes cgPush{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes cgBob{to{transform:translateY(4px)}}
+@keyframes cgJab{0%,55%,100%{transform:rotate(0) scaleX(1)}68%{transform:rotate(-4deg) scaleX(1.35)}}
+@keyframes cgHit{50%{transform:translate(204px,182px) scale(.88)}}
+@keyframes cgFist{0%{opacity:1;transform:translate(70%,-30%) scale(.15)}70%{opacity:1;transform:translate(10%,-4%) scale(2.2)}100%{opacity:1;transform:none scale(5.5);transform:scale(5.5)}}
+@keyframes cgBlur{to{filter:blur(6px) brightness(.5);transform:scale(1.25)}}
+@keyframes cgCrack{to{stroke-dashoffset:0}}
+@keyframes cgShake{0%,100%{transform:none}20%{transform:translate(-12px,8px)}40%{transform:translate(10px,-6px)}60%{transform:translate(-6px,4px)}80%{transform:translate(3px,-2px)}}
+@keyframes cgOut{0%{opacity:1;transform:none;clip-path:inset(0)}100%{opacity:0;transform:translateY(40px) scale(1.04);clip-path:inset(0 0 100% 0)}}

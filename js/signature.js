@@ -22,7 +22,6 @@
         shake(hero, 14); hero.querySelector("h1")?.animate([{ transform: "scale(1.18)", filter: "blur(2px)" }, { transform: "scale(.97)" }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.9,.3,1)" });
         later(w, () => fx.remove(), 1100);
       };
-      later(w, punch, 1800);
       hero.addEventListener("click", (e) => { if (!e.target.closest("button,a")) punch(); });
     },
 
