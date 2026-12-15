@@ -218,6 +218,7 @@ const open = (id, opts = {}) => {
   sound.open();
 
   try { def.render($(".wb", el), w, opts); } catch (e) { console.error(e); $(".wb", el).innerHTML = `<p style="padding:20px">This app crashed. Check the console.</p>`; }
+  window.TX_SIG?.(id, $(".wb", el), w);
 
   if (def.counts !== false) {
     opened.add(id); store.set("opened", [...opened]);
