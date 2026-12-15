@@ -1017,3 +1017,9 @@
 .wph-cr{position:absolute;right:10px;top:8px;z-index:2;font:500 9.5px var(--body);color:rgba(255,255,255,.7);text-shadow:0 1px 3px rgba(0,0,0,.8);text-decoration:none}
 .wph-cr:hover{color:#fff;text-decoration:underline}
 .cn-photo .wph-cr{top:52px}
+.fa-cuisines .fa-obs{margin-top:16px}
+.fa-cuisines ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+.fa-special{grid-column:1/-1;border:2px dashed var(--fr);padding:14px 18px;border-radius:4px}
+.fa-special small{text-transform:uppercase;letter-spacing:.1em;color:var(--fr)}
+.fa-special h3{margin:4px 0}
+.fa-special p{margin:0}

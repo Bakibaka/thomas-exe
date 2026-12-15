@@ -27,13 +27,15 @@ OS.register({
           <div class="fa-board">${(F.dishes || []).map((d, i) => `
             <article class="fa-dish" style="--i:${i}"><div class="fa-no">${String(i + 1).padStart(2, "0")}</div>
               <div><h3>${h(d.name)}</h3><small>${h(d.cuisine)}</small><p>${h(d.note)}</p></div></article>`).join("")}</div>
-          <aside class="fa-cuisines"><h4>House favourites</h4><ol>${(F.cuisines || []).map((c) => `<li>${h(c)}</li>`).join("")}</ol></aside>
-        </div>`,
+          <aside class="fa-cuisines"><h4>House favourites</h4><ol>${(F.cuisines || []).map((c) => `<li>${h(c)}</li>`).join("")}</ol>
+            ${F.obsessions ? `<h4 class="fa-obs">Current obsessions</h4><ul>${F.obsessions.map((o) => `<li>${h(o)}</li>`).join("")}</ul>` : ""}</aside>
+          ${F.specialMention ? `<article class="fa-special"><small>Special mention</small><h3>${h(F.specialMention.name)}</h3><p>${h(F.specialMention.note)}</p></article>` : ""}
+        </div>${F.outro ? `<p class="fa-note">${h(F.outro)}</p>` : ""}`,
       Reviews: () => `<div class="fa-receipts">${(F.reviews || []).map((r, i) => `
         <article class="fa-receipt" style="--r:${(i % 2 ? 1 : -1) * (1 + i)}deg">
           <header><b>${h(r.place)}</b><small>${h(r.city)}</small></header>
           <div class="fa-line"><span>Ordered</span><span>${h(r.order)}</span></div>
-          <div class="fa-line"><span>Price</span><span>${h(r.price)}</span></div>
+          ${r.price ? `<div class="fa-line"><span>Price</span><span>${h(r.price)}</span></div>` : ""}
           <div class="fa-line tot"><span>Rating</span>${stars(r.rating)}</div>
           <p>${h(r.verdict)}</p>
           <footer>*** THANK YOU, COME AGAIN ***</footer>

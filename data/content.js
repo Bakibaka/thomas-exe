@@ -127,23 +127,27 @@ window.THOMAS = {
      ================================================================ */
   food: {
     dishes: [
-      { name: P("Favourite dish"), cuisine: P("Cuisine"), note: P("Why you love it") },
-      { name: P("Favourite dish"), cuisine: P("Cuisine"), note: P("Why") },
-      { name: P("Favourite dish"), cuisine: P("Cuisine"), note: P("Why") },
-      { name: P("Favourite dish"), cuisine: P("Cuisine"), note: P("Why") },
+      { name: "Claypot Eggplant with Minced Pork & Salted Fish", cuisine: "Cantonese", note: "Rich, savoury and packed with umami. The combination of soft eggplant, minced pork and salted fish is unbeatable." },
+      { name: "Peking Duck", cuisine: "Chinese", note: "Crispy skin, tender duck, thin pancakes and sweet sauce. The perfect combination of flavours and textures." },
+      { name: "Pesto Pasta with Prawns", cuisine: "Italian", note: "Fresh basil pesto, perfectly cooked pasta and juicy prawns. Simple ingredients done exceptionally well." },
+      { name: "Curry Laksa", cuisine: "Malaysian", note: "Creamy, spicy and comforting. Everything I love about Malaysian food in one bowl." },
     ],
-    cuisines: [P("Cuisine #1"), P("Cuisine #2"), P("Cuisine #3"), P("Cuisine #4"), P("Cuisine #5")],
+    specialMention: { name: "Grandma's Cooking", note: "Forever undefeated. No restaurant could ever replace my Chinese grandma's cooking." },
+    cuisines: ["Chinese", "Mediterranean", "Middle Eastern", "Italian", "Japanese"],
     reviews: [
-      // rating out of 5 (halves allowed)
-      { place: P("Restaurant name"), city: P("City"), rating: null, order: P("What you ordered"), verdict: P("Your verdict"), price: P("€€") },
-      { place: P("Restaurant name"), city: P("City"), rating: null, order: P("What you ordered"), verdict: P("Your verdict"), price: P("€€") },
-      { place: P("Restaurant name"), city: P("City"), rating: null, order: P("What you ordered"), verdict: P("Your verdict"), price: P("€€") },
+      // rating out of 5 (halves allowed); price optional
+      { place: "Orchid", city: "Kuala Lumpur, Malaysia", rating: 5, order: "Lamb Biryani", verdict: "Rich, aromatic biryani with tender lamb and perfectly seasoned rice.", price: null },
+      { place: "Ming Dynasty", city: "The Hague, Netherlands", rating: 5, order: "Claypot Eggplant with Minced Pork & Salted Fish", verdict: "My all-time favourite dish, prepared exactly the way I love it.", price: null },
+      { place: "Yuniku", city: "Zoetermeer, Netherlands", rating: 5, order: "All kinds of sushi", verdict: "My go-to sushi restaurant in the Netherlands.", price: null },
     ],
     bucketList: [
-      { dish: P("Dish you still want to try"), where: P("Where"), done: false },
-      { dish: P("Dish you still want to try"), where: P("Where"), done: false },
-      { dish: P("Dish you still want to try"), where: P("Where"), done: false },
+      { dish: "Traditional Cantonese Claypot Rice", where: "Hong Kong", done: false },
+      { dish: "Authentic Peking Duck", where: "Beijing, China", done: false },
+      { dish: "Authentic Greek Seafood", where: "Greek Islands, Greece", done: false },
+      { dish: "Authentic Sushi Omakase", where: "Tokyo, Japan", done: false },
     ],
+    obsessions: ["Cantonese comfort food", "Discovering Kuala Lumpur's hidden food gems", "Middle Eastern food and lamb biryani", "Finding the perfect sushi spot", "Traditional charcoal-grilled seafood"],
+    outro: "Always looking for the next memorable meal, whether it's at a hidden local restaurant, a street food stall or my grandma's dining table.",
   },
 
   /* ================================================================
@@ -267,7 +271,7 @@ window.THOMAS = {
     updated: null, // e.g. "2026-12-15"
     listening: { title: P("Song"), by: P("Artist") },
     watching: { title: P("Show or film"), note: P("Episode / thoughts") },
-    eating: { title: P("Current food obsession"), note: P("Where / why") },
+    eating: { title: "Cantonese comfort food", note: "And discovering Kuala Lumpur's hidden food gems" },
     doing: P("What you're doing these days"),
     location: P("Where you are right now"),
     reading: P("Book or article"),
