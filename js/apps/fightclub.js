@@ -72,11 +72,12 @@ OS.register({
       <div class="fc-intro"><div class="fc-oct"></div><div class="fc-flash"></div><span>FIGHT</span><span>NIGHT</span></div>
       <div class="fc">
         <header class="fc-hero">
-          <div class="fc-bug"><i></i>LIVE <span>Fight Club · MMA &amp; UFC</span></div>
+          <div class="fc-ph" aria-hidden="true"><img data-par=".1" src="${window.TX_IMG?.fight || ""}" alt=""></div>
+          <div class="fc-band" aria-hidden="true"><span>MAIN EVENT</span><small>${h(P.gym || "")}${P.years ? ` · ${P.years} yrs` : ""}</small></div>
+          <div class="fc-bug"><i></i>LIVE <span>Main event · tonight · no rules except these</span></div>
           <div class="fc-title">
-            <div class="fc-kicker">Main event · tonight · no rules except these</div>
-            <h1>FIGHT <em>CLUB</em></h1>
-            <p class="fc-rule">Rule one: you always talk about Fight Club.</p>
+            <h1 class="split">FIGHT<br><em>CLUB</em></h1>
+            <p class="fc-rule rv">Rule one: you <b>always</b> talk about Fight Club. <span>${(P.disciplines || []).map(h).join(" · ")}</span></p>
           </div>
           <div class="fc-bagwrap">
             <div class="fc-chain"></div>
@@ -150,7 +151,7 @@ OS.register({
             <div class="fc-spot-meta">${record(one.record)}<div class="fc-div"><i>Division</i><b>${h(one.division)}</b></div></div>
             <blockquote>${h(one.note)}</blockquote>
           </div>
-          <div class="fc-spot-num">1</div>
+          <div class="fc-spot-num">01</div>
         </section>
         <ol class="fc-goat" start="2">${rest.map((f, i) => `
           <li style="--i:${i}">

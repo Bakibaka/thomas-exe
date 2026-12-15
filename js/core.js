@@ -174,7 +174,7 @@ const open = (id, opts = {}) => {
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", def.title);
   const vw = innerWidth, vh = $("#desktop").clientHeight || innerHeight - 120;
-  const W = Math.min(def.w || 760, vw - 24), H = Math.min(def.h || 520, vh - 24);
+  const W = Math.min(Math.max(def.w || 760, 1120), vw - 48, 1360), H = Math.min(Math.max(def.h || 520, 760), vh - 24);
   const n = Object.keys(wins).length;
   const x = clamp(opts.x ?? (vw - W) / 2 + (n % 5) * 28 - 56, 8, vw - W - 8);
   const y = clamp(opts.y ?? (vh - H) / 2 + (n % 5) * 24 - 40, 8, vh - H - 8);
@@ -310,22 +310,22 @@ const MAIN_APPS = ["fightclub", "world", "food", "music", "cinema", "memories", 
 const DESK = [...MAIN_APPS, "settings", "bin"];
 const renderIcons = (cascade) => {
   const box = $("#icons");
-  box.innerHTML = DESK.filter((id) => apps[id]).map((id, i) => `
+  if (window.TX_HOME) {
+    box.innerHTML = window.TX_HOME(DESK.filter((id) => apps[id]));
+    const slot = $("#hmFact", box); if (slot) slot.append($("#widget"));
+    const nav = $("#mbNav");
+    if (nav) { nav.innerHTML = MAIN_APPS.filter((id) => apps[id]).map((id) => `<button data-id="${id}">${esc(apps[id].label || apps[id].title)}</button>`).join(""); $$("button", nav).forEach((b) => (b.onclick = () => { sound.click(); open(b.dataset.id); })); }
+  } else box.innerHTML = DESK.filter((id) => apps[id]).map((id, i) => `
     <button class="icon" role="listitem" data-id="${id}" style="--i:${i}">
       <span class="ic">${window.TX_ICONS?.[id] || ""}</span>
       <span class="il">${esc(apps[id].label || apps[id].title)}</span>
     </button>`).join("");
   if (cascade) { box.classList.remove("cascade"); void box.offsetWidth; box.classList.add("cascade"); }
   $$(".icon", box).forEach((b) => {
-    b.addEventListener("click", (e) => {
-      sound.click();
-      $$(".icon").forEach((x) => x.classList.toggle("sel", x === b));
-      if (matchMedia("(pointer: coarse)").matches || mobile()) open(b.dataset.id, { from: b });
-    });
-    b.addEventListener("dblclick", () => open(b.dataset.id, { from: b }));
-    b.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); open(b.dataset.id, { from: b }); } });
+    b.addEventListener("click", () => { sound.click(); open(b.dataset.id, { from: b }); });
   });
 };
+const appTitle = (id) => apps[id]?.title || id;
 
 /* ---------- Random fact widget ---------- */
 let factsRead = store.get("factsRead", 0);
@@ -491,5 +491,5 @@ const startShell = () => {
 };
 
 /* ---------- Public API ---------- */
-window.OS = { D, $, $$, esc, h, t, isPh, rand, clamp, store, settings, saveSettings, sound, unlock, unlocked: () => unlocked, ACH, toast, register, open, close, focus, minimise, apps, wins, applyMode, toggleMode, startShell, renderIcons, reduced, mobile, MAIN_APPS, resetAchievements() { unlocked = new Set(); store.set("ach", []); opened = new Set(); store.set("opened", []); factsRead = 0; store.set("factsRead", 0); } };
+window.OS = { appTitle, D, $, $$, esc, h, t, isPh, rand, clamp, store, settings, saveSettings, sound, unlock, unlocked: () => unlocked, ACH, toast, register, open, close, focus, minimise, apps, wins, applyMode, toggleMode, startShell, renderIcons, reduced, mobile, MAIN_APPS, resetAchievements() { unlocked = new Set(); store.set("ach", []); opened = new Set(); store.set("opened", []); factsRead = 0; store.set("factsRead", 0); } };
 })();
