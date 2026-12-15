@@ -14,14 +14,28 @@ OS.register({
     const lockScreen = () => {
       body.innerHTML = `
         <div class="cl cl-lock">
-          <div class="cl-tape">Top secret · Top secret · Top secret · Top secret · Top secret · Top secret</div>
-          <div class="cl-file">
-            <div class="cl-stampbig">Classified</div>
-            <p class="cl-type">FILE: T-0001<br>SUBJECT: ${esc(OS.D.name || "Thomas").toUpperCase()}<br>STATUS: <span class="red">RESTRICTED</span></p>
-            <button class="cl-finger" aria-label="Fingerprint scanner"><svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 44c-3-5-4-10-4-14a16 16 0 0 1 32 0c0 6-1 10-3 14"/><path d="M26 48c-2-5-4-10-4-18a10 10 0 0 1 20 0c0 7-1 12-3 17"/><path d="M32 30c0 8-1 14-4 20"/><path d="M38 34c0 6-1 11-3 15"/><path d="M14 22a20 20 0 0 1 36 0"/></g></svg><span>Hold to scan</span></button>
-            <form class="cl-form" autocomplete="off"><label for="clpw">Access code</label><div><input id="clpw" type="password" spellcheck="false" placeholder="••••••••"><button>Enter</button></div><p class="cl-msg" aria-live="polite">${esc(PUB.hint || "")}</p></form>
+          <div class="cl-desk">
+            <div class="cl-folder"><span class="cl-lbl">T-0001 / ${esc(OS.D.name || "Thomas").toUpperCase()}</span><i class="cl-clip"></i>
+              <div class="cl-dossier">
+                <small>Dossier — clearance level: you</small>
+                <h1>CLASS<br>IFIED</h1>
+                <b class="cl-stamp s1">Top secret</b>
+                <dl class="cl-type"><dt>File</dt><dd>T-0001</dd><dt>Subject</dt><dd>${esc(OS.D.name || "Thomas").toUpperCase()}</dd><dt>Status</dt><dd class="red">RESTRICTED</dd>
+                  <dt>Notes</dt><dd><i class="bar" style="width:92%"></i><i class="bar" style="width:56%"></i> context not included. <i class="bar" style="width:70%"></i></dd></dl>
+                <b class="cl-stamp s2">Do not open</b>
+              </div>
+            </div>
+            <div class="cl-panel"><small class="cl-req">● Access required</small>
+              <button class="cl-finger" aria-label="Fingerprint scanner"><svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 44c-3-5-4-10-4-14a16 16 0 0 1 32 0c0 6-1 10-3 14"/><path d="M26 48c-2-5-4-10-4-18a10 10 0 0 1 20 0c0 7-1 12-3 17"/><path d="M32 30c0 8-1 14-4 20"/><path d="M38 34c0 6-1 11-3 15"/><path d="M14 22a20 20 0 0 1 36 0"/></g></svg><span>Hold to scan</span></button>
+              <form class="cl-form" autocomplete="off"><label for="clpw">Hold to scan — or enter the access code</label><div><input id="clpw" type="password" spellcheck="false" placeholder="••••••••"><button>Enter</button></div><p class="cl-msg" aria-live="polite">${esc(PUB.hint || "")}</p></form>
+            </div>
+            <figure class="cl-polo"><div>Exhibit A</div><span>PHOTO_0001.jpg</span></figure>
           </div>
+          <section class="cl-files"><header><h2>The files.</h2><small>${PUB.files.length} items · Sealed</small></header>
+            ${PUB.files.map((f, i) => `<button class="cl-row" data-i="${i}"><span>${String(i + 1).padStart(2, "0")}</span><b>${esc(f.title)}</b><em>${esc(f.teaser)}</em><span class="lk">Sealed</span></button>`).join("")}
+          </section>
         </div>`;
+      $$(".cl-row", body).forEach((r) => (r.onclick = () => { sound.error(); $(".cl-msg", body).textContent = "Sealed. Enter the access code first."; $(".cl-panel", body).scrollIntoView({ behavior: "smooth", block: "center" }); }));
       const f = $(".cl-finger", body); let hold;
       f.onpointerdown = () => { f.classList.add("scan"); sound.tone(200, 1.2, "sawtooth", 0.05, 0, 800); hold = setTimeout(() => { f.classList.remove("scan"); f.classList.add("deny"); sound.error(); $(".cl-msg", body).textContent = "Fingerprint not recognised. Nice try, though."; setTimeout(() => f.classList.remove("deny"), 800); }, 1200); };
       ["pointerup", "pointerleave"].forEach((e) => f.addEventListener(e, () => { clearTimeout(hold); f.classList.remove("scan"); }));
