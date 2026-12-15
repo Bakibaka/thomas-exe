@@ -1,133 +1,215 @@
 /* Thomas.exe — 3D visual story on the homepage.
-   The screens of all chapters float as overlapping layers in space; scrolling pulls
-   them past the camera one by one. Click the front screen to open that chapter.
-   Falls back to a plain strip when WebGL is missing or reduced motion is on. */
+   One continuous camera flight through space: the chapter screens hang along a
+   winding path (left/right, up/down, near/far), connected by a light trail.
+   Scroll drives the flight; scroll speed bends the screens and splits their colour.
+   Click a screen to open that chapter. Flat strip fallback without WebGL or with
+   reduced motion. */
 import * as THREE from "./vendor/three.min.js";
 
 const CH = [
-  ["home", "Thomas.exe", "The cover", "--ui"],
-  ["fightclub", "Fight Club", "Main event", "--h-fight"],
-  ["world", "My World", "Travel journal", "--h-world"],
-  ["food", "Food Archives", "Eaten, rated, remembered", "--h-food"],
-  ["music", "In Rotation", "Side A, always spinning", "--h-music"],
-  ["cinema", "The Cinema", "Now showing", "--h-cinema"],
-  ["memories", "Memories", "Contact sheet, roll 24", "--h-memories"],
-  ["about", "About Me", "Profile, fashion issue", "--h-about"],
-  ["quests", "Side Quests", "Things I want to do", "--h-quests"],
-  ["classified", "Classified", "Clearance level: you", "--h-classified"],
-  ["currently", "Currently", "Live snapshot", "--h-currently"],
+  ["home", "Thomas.exe", "The cover", "--ui", "THOMAS"],
+  ["fightclub", "Fight Club", "Main event", "--h-fight", "FIGHT"],
+  ["world", "My World", "Travel journal", "--h-world", "WORLD"],
+  ["food", "Food Archives", "Eaten, rated, remembered", "--h-food", "FOOD"],
+  ["music", "In Rotation", "Side A, always spinning", "--h-music", "VINYL"],
+  ["cinema", "The Cinema", "Now showing", "--h-cinema", "CINEMA"],
+  ["memories", "Memories", "Contact sheet, roll 24", "--h-memories", "Memories"],
+  ["about", "About Me", "Profile, fashion issue", "--h-about", "About"],
+  ["quests", "Side Quests", "Things I want to do", "--h-quests", "QUESTS"],
+  ["classified", "Classified", "Clearance level: you", "--h-classified", "SECRET"],
+  ["currently", "Currently", "Live snapshot", "--h-currently", "Now"],
 ];
 const N = CH.length;
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const webgl = () => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const ease = (t) => t * t * (3 - 2 * t);
+const cssVar = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "sans-serif";
 
-let live = null; // currently mounted story
+// Where each screen hangs: a winding path that sweeps sideways, drops down and recedes
+const W = 4.2, H = W / 1.6;
+const spot = (i) => new THREE.Vector3(Math.sin(i * 1.15) * 3.6, -i * 2.3 + Math.cos(i * 0.7) * 0.6, -i * 3.6 + Math.cos(i * 1.15) * 1.6);
+const yaw = (i) => -Math.sin(i * 1.15) * 0.42;
+const side = (i) => (Math.sin(i * 1.15) > 0 ? -1 : 1);
+
+const VERT = `
+uniform float uVel, uTime, uHover, uIdx;
+varying vec2 vUv; varying float vDepth;
+void main(){
+  vUv = uv; vec3 p = position;
+  float b = sin(uv.x * 3.14159);
+  p.z -= b * uVel * 0.7;                                  // bend with scroll speed
+  p.y += b * uVel * 0.22;
+  p.z += sin(uv.x * 9.0 - uTime * 3.0) * 0.045 * uHover;  // hover ripple
+  p.z += sin(uv.y * 3.0 + uTime * 0.8 + uIdx) * 0.03;    // idle breathing
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  vDepth = -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+const FRAG = `
+uniform sampler2D uTex; uniform float uVel, uFocus, uHover, uTime, uReveal;
+uniform vec3 uFog; uniform vec2 uFogR;
+varying vec2 vUv; varying float vDepth;
+void main(){
+  vec2 uv = (vUv - .5) * (1. - uHover * .03) + .5;        // subtle zoom on hover
+  float s = clamp(uVel, -1., 1.) * .011 + uHover * .002;
+  vec3 c = vec3(texture2D(uTex, uv + vec2(s, 0.)).r, texture2D(uTex, uv).g, texture2D(uTex, uv - vec2(s, 0.)).b);
+  float g = dot(c, vec3(.299, .587, .114));
+  vec3 col = mix(vec3(g) * .42, c, uFocus);               // colour only for the screen in focus
+  vec2 d = abs(vUv - .5) * 2.;
+  col *= mix(.78, 1., smoothstep(1., .62, max(d.x, d.y)));
+  col += smoothstep(.985, 1., max(d.x, d.y)) * .35 * (.4 + uFocus);   // light edge
+  col -= sin((vUv.y + uTime * .05) * 900.) * .018 * (1. - uFocus);    // faint scanlines off-focus
+  float wipe = smoothstep(uReveal - .08, uReveal, 1. - vUv.y + sin(vUv.x * 12. + uTime) * .02);
+  col = mix(col, vec3(0.), wipe);                         // first-time reveal wipe
+  col *= .9;                                              // keep whites under the bloom threshold
+  col = mix(col, uFog, smoothstep(uFogR.x, uFogR.y, vDepth));
+  gl_FragColor = vec4(col, 1.);
+  #include <colorspace_fragment>
+}`;
+
+let live = null;
 
 function markup(el) {
   el.innerHTML = `
     <div class="st-pin">
       <canvas class="st-cv" aria-hidden="true"></canvas>
-      <div class="st-intro"><small>Issue Nº 01 — the story so far</small><h2>Ten rooms,<br><em>one person.</em></h2><p>Scroll to move through every chapter.</p></div>
+      <div class="st-intro"><small>Issue Nº 01 — the story so far</small><h2>Ten rooms,<br><em>one person.</em></h2><p>Scroll to fly through every chapter.</p></div>
       <div class="st-cap" aria-live="polite"><span class="st-no"></span><b class="st-t"></b><small class="st-s"></small><button class="st-go">Open chapter →</button></div>
-      <ol class="st-rail">${CH.map((c, i) => `<li><button data-i="${i}" aria-label="${c[1]}"></button></li>`).join("")}</ol>
+      <div class="st-prog"><i></i></div>
+      <ol class="st-rail">${CH.map((c, i) => `<li><button data-i="${i}" aria-label="${c[1]}"><span>${c[1]}</span></button></li>`).join("")}</ol>
       <div class="st-hint">Scroll ↓</div>
     </div>
     <div class="st-strip">${CH.map((c) => `<button data-id="${c[0]}"><img src="assets/story/${c[0]}.jpg" alt="" loading="lazy"><span>${c[1]}</span></button>`).join("")}</div>`;
 }
 
 function open(id, scroller) {
-  if (id === "home") { const t = scroller.querySelector(".hm-toc-h"); t?.scrollIntoView({ behavior: "smooth" }); return; }
+  if (id === "home") { scroller.querySelector(".hm-toc-h")?.scrollIntoView({ behavior: "smooth" }); return; }
   window.OS?.open(id);
 }
 
-function mount(el) {
+// Giant outlined title as a texture, drawn in the chapter's own heading font
+function wordTexture(word, font) {
+  const c = document.createElement("canvas"); c.width = 2048; c.height = 512;
+  const x = c.getContext("2d");
+  x.font = `700 360px ${font}`; x.textBaseline = "middle"; x.textAlign = "center";
+  x.lineWidth = 5; x.strokeStyle = "rgba(241,236,228,.55)";
+  x.strokeText(word, 1024, 270);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+async function mount(el) {
   if (el.dataset.mounted) return;
   el.dataset.mounted = "1";
   live?.dispose();
   markup(el);
   const scroller = el.closest("#icons") || document.scrollingElement;
-  const strip = el.querySelector(".st-strip");
-  strip.querySelectorAll("button").forEach((b) => (b.onclick = () => open(b.dataset.id, scroller)));
+  el.querySelectorAll(".st-strip button").forEach((b) => (b.onclick = () => open(b.dataset.id, scroller)));
   if (reduced() || !webgl()) { el.classList.add("st-flat"); live = { dispose() {} }; return; }
 
   const pin = el.querySelector(".st-pin"), cv = el.querySelector(".st-cv");
-  const cap = el.querySelector(".st-cap"), intro = el.querySelector(".st-intro");
+  const cap = el.querySelector(".st-cap"), intro = el.querySelector(".st-intro"), bar = el.querySelector(".st-prog i");
   const rail = [...el.querySelectorAll(".st-rail button")];
-  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  const small = Math.min(innerWidth, innerHeight) < 700;
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#0c0b0a");
-  scene.fog = new THREE.Fog("#0c0b0a", 6, 19);
-  const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
-  cam.position.set(0, 0, 6);
+  const FOG = new THREE.Color("#0c0b0a");
+  const scene = new THREE.Scene(); scene.background = FOG;
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 120);
+
+  // Camera flight: wide overview → each screen → pull back out
+  const pts = CH.map((_, i) => spot(i));
+  const mid = pts.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / N);
+  // Rebuilt on resize: on wide screens the focused screen sits right of centre (room for the caption), on tall screens above it
+  let camC, lookC, K;
+  const build = (wide) => {
+    const sx = wide ? 1.15 : 0, sy = wide ? 0.05 : -0.7, dist = wide ? 5.8 : 8.6;
+    const camK = [], lookK = [];
+    camK.push(new THREE.Vector3(mid.x + 6, pts[0].y + 3.5, pts[0].z + 12)); lookK.push(mid.clone().lerp(pts[0], 0.75));
+    pts.forEach((p, i) => {
+      const a = yaw(i), rx = Math.cos(a), rz = -Math.sin(a);
+      const o = new THREE.Vector3(p.x - rx * sx, p.y + sy, p.z - rz * sx);
+      lookK.push(o.clone());
+      camK.push(new THREE.Vector3(o.x + Math.sin(a) * dist, o.y + 0.12, o.z + Math.cos(a) * dist));
+    });
+    camK.push(new THREE.Vector3(mid.x - 10, pts[N - 1].y - 4, pts[N - 1].z + 18)); lookK.push(mid.clone());
+    camC = new THREE.CatmullRomCurve3(camK, false, "centripetal"); lookC = new THREE.CatmullRomCurve3(lookK, false, "centripetal");
+    K = camK.length - 1; // story position s ∈ [-1, N] maps to (s + 1) / K on the curves
+  };
+
+  let raf = 0, visible = false, last = performance.now();
+  const kick = () => { if (!raf && visible && !window.TX_STORY_FILM) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
   // Screens
   const loader = new THREE.TextureLoader();
-  const W = 4.2, H = W / 1.6;
-  const geo = new THREE.PlaneGeometry(W, H);
-  const edge = new THREE.EdgesGeometry(geo);
-  const planes = CH.map(([id], i) => {
-    const tex = loader.load(`assets/story/${id}.jpg`, () => kick());
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide }));
-    const line = new THREE.LineSegments(edge, new THREE.LineBasicMaterial({ color: "#f1ece4", transparent: true, opacity: 0.35 }));
-    const g = new THREE.Group(); g.add(m, line); g.userData = { i, id, m, line };
-    scene.add(g);
-    return g;
+  const geo = new THREE.PlaneGeometry(W, H, 40, 24);
+  const screens = CH.map(([id], i) => {
+    const tex = loader.load(`assets/story/${id}.jpg`, kick);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const mat = new THREE.ShaderMaterial({
+      vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide,
+      uniforms: { uTex: { value: tex }, uVel: { value: 0 }, uTime: { value: 0 }, uHover: { value: 0 }, uFocus: { value: 0 }, uIdx: { value: i }, uReveal: { value: 0 }, uFog: { value: FOG }, uFogR: { value: new THREE.Vector2(9, 26) } },
+    });
+    const m = new THREE.Mesh(geo, mat);
+    m.position.copy(pts[i]); m.rotation.y = yaw(i);
+    m.userData = { i, id, hover: 0, reveal: 0 };
+    scene.add(m);
+    return m;
   });
 
-  // Drifting dust for depth
-  const P = 700, pos = new Float32Array(P * 3);
-  for (let i = 0; i < P; i++) { pos[i * 3] = (Math.random() - 0.5) * 22; pos[i * 3 + 1] = (Math.random() - 0.5) * 12; pos[i * 3 + 2] = -Math.random() * 24 + 4; }
-  const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: "#e8392b", size: 0.028, transparent: true, opacity: 0.7 }));
-  scene.add(dust);
+  // Giant outlined words behind each screen
+  await Promise.all(CH.map((c) => document.fonts?.load(`700 120px ${cssVar(c[3])}`).catch(() => {})));
+  const words = CH.map((c, i) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshBasicMaterial({ map: wordTexture(c[4], cssVar(c[3])), transparent: true, depthWrite: false, opacity: 0 }));
+    m.position.set(pts[i].x + side(i) * 2.2, pts[i].y + 0.9, pts[i].z - 2.6);
+    m.rotation.y = yaw(i) * 0.6;
+    scene.add(m);
+    return m;
+  });
 
-  // Layout of one screen, given its distance t from the focused screen (0 = in front)
-  const place = (g, t, time) => {
-    const { m, line } = g.userData;
-    let x, y, z, ry, rz, rx, o, s = 1;
-    if (t >= 0) {
-      // waiting in the stack: fan out to the right and back, overlapping
-      const k = ease(clamp(t, 0, 1));
-      x = t * 1.25 + k * 0.35; y = -t * 0.32 + Math.sin(time * 0.6 + g.userData.i) * 0.04;
-      z = -t * 2.3; ry = -0.42 * k - t * 0.04; rz = 0.035 * t; rx = 0.04 * k;
-      o = clamp(1.25 - (t - 3) * 0.45, 0, 1);
-    } else {
-      // passed: swing out to the left, towards the camera, and fade
-      const u = -t;
-      x = -u * 4.6; y = u * 0.5; z = u * 2.2; ry = u * 0.95; rz = -u * 0.12; rx = -u * 0.1;
-      o = clamp(1 - u * 1.25, 0, 1); s = 1 + u * 0.12;
-    }
-    g.position.set(x + offX, y + offY, z); g.rotation.set(rx, ry, rz); g.scale.setScalar(s);
-    m.material.opacity = o; line.material.opacity = o * (t >= 0 && t < 0.5 ? 0.15 : 0.4);
-    g.visible = o > 0.01;
-    g.renderOrder = Math.round(100 - t * 10);
-  };
+  // Light trail connecting every chapter, plus sparks travelling along it
+  const trailC = new THREE.CatmullRomCurve3(pts.map((p) => p.clone().add(new THREE.Vector3(0, -H / 2 - 0.35, 0.2))), false, "centripetal");
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(trailC, 400, 0.012, 6, false), new THREE.MeshBasicMaterial({ color: "#e8392b", transparent: true, opacity: 0.85 })));
+  const dotMat = (color, sz) => new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uC: { value: new THREE.Color(color) }, uS: { value: sz } },
+    vertexShader: `uniform float uS; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_PointSize = uS * 300. / -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uC; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(uC, smoothstep(.5, 0., d)); }`,
+  });
+  const SP = 90, spPos = new Float32Array(SP * 3), spOff = Float32Array.from({ length: SP }, () => Math.random());
+  const spGeo = new THREE.BufferGeometry(); spGeo.setAttribute("position", new THREE.Float32BufferAttribute(spPos, 3));
+  scene.add(new THREE.Points(spGeo, dotMat("#ff6a4a", 0.16)));
 
-  let offX = 0, offY = 0, target = 0, cur = 0, lastIdx = -1, dirty = true, visible = false, raf = 0, mx = 0, my = 0, cmx = 0, cmy = 0, h = 0;
+  // Dust field around the whole route
+  const DP = small ? 1200 : 2600, dp = new Float32Array(DP * 3), tp = new THREE.Vector3();
+  for (let i = 0; i < DP; i++) { trailC.getPoint(Math.random(), tp); dp[i * 3] = tp.x + (Math.random() - 0.5) * 22; dp[i * 3 + 1] = tp.y + (Math.random() - 0.5) * 14; dp[i * 3 + 2] = tp.z + (Math.random() - 0.5) * 16; }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.Float32BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dg, dotMat("#f1ece4", 0.035)); scene.add(dust);
+
+  // Post-processing: soft bloom on the bright bits (off on small screens)
+  let composer = null, bloom = null;
+  if (!small) {
+    composer = new THREE.EffectComposer(renderer);
+    composer.addPass(new THREE.RenderPass(scene, cam));
+    bloom = new THREE.UnrealBloomPass(new THREE.Vector2(1, 1), 0.4, 0.45, 0.92);
+    composer.addPass(bloom); composer.addPass(new THREE.OutputPass());
+  }
+
+  const START = -1, END = N - 1 + 0.9;
+  let target = START, cur = START, vel = 0, lastIdx = -2, mx = 0, my = 0, cmx = 0, cmy = 0, h = 0, hovered = null;
   const size = () => {
     h = scroller.clientHeight || innerHeight;
     el.style.setProperty("--sh", h + "px");
     const w = pin.clientWidth;
-    renderer.setSize(w, h, false);
-    cam.aspect = w / h;
-    const port = w / h < 1;
-    cam.position.z = port ? 9 : 6; // pull back on portrait screens
-    offX = port ? 0 : clamp((w / h - 1.2) * 1.6, 0.4, 1.3); offY = port ? 0.75 : 0.12;
-    cam.updateProjectionMatrix(); dirty = true;
+    renderer.setSize(w, h, false); composer?.setSize(w, h); bloom?.setSize(w, h);
+    cam.aspect = w / h; cam.fov = w / h < 1 ? 56 : 40; cam.updateProjectionMatrix(); build(w / h >= 1);
   };
   const progress = () => {
     const r = el.getBoundingClientRect(), sr = scroller.getBoundingClientRect ? scroller.getBoundingClientRect() : { top: 0 };
-    const span = el.offsetHeight - h;
-    target = clamp((sr.top - r.top) / span, 0, 1) * (N - 1 + 0.6) - 0.3;
+    target = START + clamp((sr.top - r.top) / (el.offsetHeight - h), 0, 1) * (END - START);
   };
   const caption = (i) => {
-    const c = CH[clamp(i, 0, N - 1)];
+    const c = CH[i];
     cap.classList.remove("in"); void cap.offsetWidth;
     cap.querySelector(".st-no").textContent = String(i).padStart(2, "0") + " / " + String(N - 1).padStart(2, "0");
     const t = cap.querySelector(".st-t"); t.textContent = c[1]; t.style.fontFamily = `var(${c[3]})`;
@@ -136,45 +218,70 @@ function mount(el) {
     cap.classList.add("in");
     rail.forEach((b, j) => b.classList.toggle("on", j === i));
   };
-  const frame = (now) => {
+  const tmp = new THREE.Vector3(), look = new THREE.Vector3();
+  function frame(now) {
     raf = 0;
     if (!visible) return;
-    const time = now / 1000;
-    cur += (target - cur) * 0.085;
-    cmx += (mx - cmx) * 0.06; cmy += (my - cmy) * 0.06;
-    planes.forEach((g, i) => place(g, i - cur, time));
-    dust.rotation.y = time * 0.01 + cur * 0.05; dust.position.z = cur * 0.6;
-    cam.position.x = cmx * 0.45; cam.position.y = -cmy * 0.3;
-    cam.lookAt(cmx * 0.15, 0, -1.5);
-    renderer.render(scene, cam);
-    const idx = clamp(Math.round(cur), 0, N - 1);
-    if (idx !== lastIdx) { lastIdx = idx; caption(idx); }
-    const a = clamp(1 - (cur + 0.3) * 2.4, 0, 1);
-    intro.style.opacity = a; intro.style.transform = `translateY(${(1 - a) * -30}px)`;
-    cap.style.opacity = clamp((cur + 0.3) * 2.4 - 0.4, 0, 1);
-    raf = requestAnimationFrame(frame);
-  };
-  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+    const dt = Math.min(0.05, Math.max(1e-3, (now - last) / 1000)); last = now;
+    const time = now / 1000, prev = cur;
+    cur += (target - cur) * (1 - Math.pow(0.0009, dt));
+    vel += (clamp(((cur - prev) / dt) * 0.12, -0.9, 0.9) - vel) * 0.1;
+    if (window.TX_STORY_SNAP) { cur = target; vel = 0; window.__st = { cam, screens, cur, look: look.clone() }; } // used by automated previews
+    cmx += (mx - cmx) * 0.05; cmy += (my - cmy) * 0.05;
 
-  const onScroll = () => { progress(); kick(); };
-  const onMove = (e) => { const r = pin.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - 0.5) * 2; my = ((e.clientY - r.top) / r.height - 0.5) * 2; kick(); };
+    const u = clamp((cur + 1) / K, 0, 1);
+    camC.getPoint(u, tmp); lookC.getPoint(u, look);
+    cam.position.set(tmp.x + cmx * 0.5, tmp.y - cmy * 0.35, tmp.z);
+    cam.lookAt(look.x + cmx * 0.25, look.y - cmy * 0.1, look.z);
+    cam.rotateZ(-vel * 0.04 + Math.sin(time * 0.4) * 0.004); // bank into the turn
+
+    screens.forEach((m) => {
+      const i = m.userData.i, d = Math.abs(i - cur), U = m.material.uniforms;
+      m.userData.hover += ((m === hovered ? 1 : 0) - m.userData.hover) * 0.1;
+      if (d < 2.2) m.userData.reveal = Math.min(1.1, m.userData.reveal + dt * 1.6);
+      U.uTime.value = time; U.uVel.value = vel; U.uHover.value = m.userData.hover;
+      U.uFocus.value = clamp(1 - d * 1.4, 0, 1); U.uReveal.value = m.userData.reveal;
+      m.position.y = pts[i].y + Math.sin(time * 0.7 + i) * 0.05;
+    });
+    words.forEach((w, i) => {
+      const d = i - cur;
+      w.material.opacity = clamp(1 - Math.abs(d) * 0.8, 0, 1) * 0.9;
+      w.position.x = pts[i].x + side(i) * (2.2 + d * 1.6); // words slide sideways as you pass
+    });
+    for (let i = 0; i < SP; i++) { trailC.getPoint((spOff[i] + time * 0.025) % 1, tmp); spPos[i * 3] = tmp.x; spPos[i * 3 + 1] = tmp.y; spPos[i * 3 + 2] = tmp.z; }
+    spGeo.attributes.position.needsUpdate = true;
+    dust.rotation.y = Math.sin(time * 0.05) * 0.02;
+
+    composer ? composer.render() : renderer.render(scene, cam);
+
+    const idx = clamp(Math.round(cur), 0, N - 1);
+    if (idx !== lastIdx && cur > -0.55) { lastIdx = idx; caption(idx); }
+    const a = clamp(-cur * 1.6 - 0.2, 0, 1);
+    intro.style.opacity = a; intro.style.transform = `translate3d(${(1 - a) * -60}px,0,0)`;
+    cap.style.opacity = clamp((cur + 0.6) * 2.5, 0, 1) * clamp((END - cur) * 3, 0, 1);
+    cap.style.transform = `translate3d(${vel * -40}px,0,0) skewX(${clamp(vel * -6, -12, 12)}deg)`;
+    bar.style.transform = `scaleX(${clamp((cur - START) / (END - START), 0, 1)})`;
+    if (!window.TX_STORY_FILM) raf = requestAnimationFrame(frame);
+  }
+
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
-  const front = () => planes[clamp(Math.round(cur), 0, N - 1)];
-  const hit = (e) => {
+  const pick = (e) => {
     const r = cv.getBoundingClientRect();
     v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(v2, cam);
-    return ray.intersectObject(front().userData.m).length > 0;
+    return ray.intersectObjects(screens)[0]?.object || null;
   };
-  cv.addEventListener("pointermove", (e) => (cv.style.cursor = hit(e) ? "pointer" : ""));
-  cv.addEventListener("click", (e) => { if (hit(e)) open(front().userData.id, scroller); });
-  cap.querySelector(".st-go").onclick = () => open(front().userData.id, scroller);
-  const goTo = (i) => {
-    const span = el.offsetHeight - h, p = (i + 0.3) / (N - 1 + 0.6);
-    const top = el.offsetTop + p * span;
-    scroller.scrollTo({ top, behavior: "smooth" });
+  const onScroll = () => { progress(); kick(); };
+  const onMove = (e) => {
+    const r = pin.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - 0.5) * 2; my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    hovered = pick(e); cv.style.cursor = hovered ? "pointer" : ""; kick();
   };
-  rail.forEach((b) => (b.onclick = () => goTo(+b.dataset.i)));
+  cv.addEventListener("click", (e) => { const m = pick(e); if (m) open(m.userData.id, scroller); });
+  cap.querySelector(".st-go").onclick = () => open(CH[clamp(Math.round(cur), 0, N - 1)][0], scroller);
+  rail.forEach((b) => (b.onclick = () => {
+    const p = (+b.dataset.i - START) / (END - START);
+    scroller.scrollTo({ top: el.offsetTop + p * (el.offsetHeight - h), behavior: "smooth" });
+  }));
 
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { progress(); kick(); } }, { root: scroller === document.scrollingElement ? null : scroller });
   io.observe(el);
@@ -183,18 +290,18 @@ function mount(el) {
   scroller.addEventListener("scroll", onScroll, { passive: true });
   pin.addEventListener("pointermove", onMove);
   size(); progress(); cur = target;
+  if (window.TX_STORY_FILM) window.__stStep = (ms) => { visible = true; progress(); raf = 0; frame(ms); }; // deterministic frames for preview videos
 
   live = {
     dispose() {
-      cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
+      cancelAnimationFrame(raf); visible = false; io.disconnect(); ro.disconnect();
       scroller.removeEventListener("scroll", onScroll);
-      planes.forEach((g) => { g.userData.m.material.map?.dispose(); g.userData.m.material.dispose(); g.userData.line.material.dispose(); });
-      geo.dispose(); edge.dispose(); dg.dispose(); renderer.dispose();
+      scene.traverse((o) => { o.geometry?.dispose(); const m = o.material; if (m) { m.map?.dispose(); m.uniforms?.uTex?.value?.dispose(); m.dispose(); } });
+      composer?.dispose?.(); renderer.dispose();
     },
   };
 }
 
-// Mount whenever the homepage renders a story slot
 const scan = () => document.querySelectorAll(".hm-story:not([data-mounted])").forEach(mount);
 new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
 scan();
