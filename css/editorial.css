@@ -42,6 +42,7 @@
 .task.min{opacity:.55}
 
 /* ---------- Windows: quiet frame ---------- */
+.win .wb{container-type:inline-size}
 .win{border-radius:10px}
 .tb{height:40px;background:var(--paper)!important;color:var(--pink)!important;border-bottom:1px solid var(--pink)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 .tb-ic{display:none}
@@ -233,3 +234,50 @@
 .wbl-no{color:#b5452f!important;text-shadow:none!important}
 .wjr figure{border-radius:0!important}
 .wd-prof{border-left:1px solid #1d1b17}
+
+/* ================= 03 FOOD ARCHIVES — Asian restaurant branding ================= */
+.app-food{--fr:#d8341f;--fy:#f6c945;--fk:#1a120b;--fp:#f3e9d6;--fg:#1f6b4a;--fpk:#f2a7c3}
+.app-food .wb,[data-mode=night] .app-food .wb{background:var(--fp)!important;color:var(--fk)!important}
+.fa-hero{display:grid!important;grid-template-columns:1fr 1fr;padding:0!important;min-height:min(78vh,720px);background:var(--fr)!important;border-bottom:2px solid var(--fk)!important;color:var(--fy)}
+.fa-hl{position:relative;padding:clamp(20px,3.5cqi,40px) clamp(20px,4cqi,48px);display:flex;flex-direction:column;overflow:hidden}
+.fa-est{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff3d6;position:relative;z-index:2}
+.fa-hl .fa-cjk{position:absolute;right:-24px;top:40px;writing-mode:vertical-rl;font:900 clamp(120px,19cqi,230px)/.9 "Noto Serif SC",serif!important;color:var(--fy)!important;letter-spacing:-.02em!important;margin:0}
+.fa-sign{margin-top:auto;position:relative;z-index:2}
+.fa-sign h1{font:900 clamp(70px,13cqi,170px)/.82 var(--h-food)!important;letter-spacing:-.05em;color:#fff3d6!important;text-shadow:none!important;animation:none!important}
+.fa-sign h1 em{font-weight:400;font-style:italic;color:var(--fy)}
+.fa-dek{color:#fff3d6!important;font:italic 400 20px/1.4 var(--h-food)!important;position:relative;z-index:2;margin:18px 0 0!important}
+.fa-hr{position:relative;overflow:hidden}
+.fa-hr img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover}
+.fa-bell{right:auto!important;left:-1px;top:28px;bottom:auto!important;border-radius:0 99px 99px 0!important;border:2px solid var(--fk);z-index:3}
+.fa-tick{background:var(--fk);color:var(--fy);overflow:hidden;white-space:nowrap;padding:12px 0;font:700 26px var(--h-food);border-bottom:2px solid var(--fk)}
+.fa-tick>div{display:inline-block;animation:hmq 40s linear infinite}.fa-tick span{margin:0 22px}
+.fa-tabs{padding:0!important;border-bottom:2px solid var(--fk)!important;background:var(--fp);position:sticky;top:0;z-index:5}
+.fa-tabs button{border-radius:0!important;border-right:2px solid var(--fk)!important;min-height:52px!important;padding:0 26px!important;font:700 12.5px var(--body)!important;letter-spacing:.08em;text-transform:uppercase}
+.fa-tabs button[aria-selected=true]{background:var(--fk)!important;color:var(--fy)!important}
+.fa-panel{padding:0!important}
+.fa-menu{display:block!important}
+.fa-board{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--fk)}
+.fa-dish{display:flex!important;flex-direction:column;padding:0!important;border:0!important;border-right:2px solid var(--fk)!important;animation:none!important;min-height:560px}
+.fa-dish:nth-child(4n){border-right:0!important}
+.fa-dish:nth-child(4n+2){background:var(--fy)}.fa-dish:nth-child(4n+3){background:#cfe3c6}.fa-dish:nth-child(4n+4){background:var(--fpk)}
+.fa-dph{position:relative;height:280px;overflow:hidden;border-bottom:2px solid var(--fk);background:#2a1a10}
+.fa-dph img{width:100%;height:100%;object-fit:cover}
+.fa-dph .fa-no{position:absolute;left:14px;top:8px;font:900 60px/1 var(--h-food)!important;color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.fa-dbd{padding:20px 22px 26px}
+.fa-dbd small{font:500 11px var(--mono)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--fk)!important}
+.fa-dish h3{font:700 30px/1.02 var(--h-food)!important;letter-spacing:-.02em;margin:8px 0 10px!important}
+.fa-cuisines{padding:clamp(24px,4cqi,48px);background:var(--fk);color:var(--fp);display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.fa-cuisines h4{color:var(--fy)!important;font:900 clamp(40px,6cqi,72px)/.9 var(--h-food)!important;letter-spacing:-.04em;margin:0 0 10px!important}
+.fa-cuisines ol,.fa-cuisines ul{font:italic 400 24px/1.3 var(--h-food)!important}
+.fa-special{display:grid!important;grid-template-columns:1fr 1.2fr;padding:0!important;border:0!important;border-radius:0!important;background:var(--fg);color:var(--fp);min-height:480px}
+.fa-sl{padding:clamp(24px,5cqi,60px)}
+.fa-special small{color:var(--fy)!important;font:500 11px var(--mono)!important}
+.fa-special h3{font:900 clamp(56px,9cqi,110px)/.9 var(--h-food)!important;letter-spacing:-.04em;margin:14px 0 18px!important;color:var(--fy)}
+.fa-special p{font:400 22px/1.4 var(--h-food)!important}
+.fa-sr{position:relative;overflow:hidden;min-height:360px}.fa-sr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fa-sr span{position:absolute;right:30px;bottom:30px;border:3px solid var(--fy);color:var(--fy);padding:8px 14px;font:900 24px var(--h-food);transform:rotate(-8deg)}
+.fa-note{padding:24px clamp(20px,4cqi,48px)!important;margin:0!important}
+.fa-receipts{padding:clamp(24px,4cqi,48px)}
+.fa-rank,.fa-tickets{margin:clamp(24px,4cqi,48px)!important}
+@container (max-width:760px){.fa-board{grid-template-columns:1fr 1fr}.fa-hero,.fa-special,.fa-cuisines{grid-template-columns:1fr}.fa-hr{min-height:300px}}
+.fa-cuisines{transform:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
