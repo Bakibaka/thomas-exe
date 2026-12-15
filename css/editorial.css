@@ -734,3 +734,28 @@
 .cu-clock.flip{animation:sgFlip .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes sgFlip{from{transform:translateY(-8%);opacity:.6;filter:blur(1px)}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){[class^="sig-"]{display:none!important}}
+
+/* ================= IN-APP SCROLL FX (js/fx.js) ================= */
+.fx-gl{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.fx-gl+*{position:relative}
+.fx-hx{position:relative;flex:none!important;width:100%}
+.fx-hpin{position:sticky;top:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.fx-track{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;width:max-content!important;max-width:none!important;will-change:transform}
+.fx-track>*{flex:0 0 auto}
+.fx-hbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:currentColor;opacity:.8;transform-origin:left;transform:scaleX(0)}
+.fa-board.fx-track>*{width:clamp(280px,34cqi,460px)}
+.fa-board.fx-track .fa-dph{height:clamp(240px,34vh,380px)!important}
+.me-sheet.fx-track{gap:10px!important;margin:0!important;padding:28px 40px!important}
+.me-sheet.fx-track>figure{width:clamp(260px,36cqi,520px)}
+.ci-films.fx-track>*{width:clamp(280px,32cqi,440px)}
+.fx-band{overflow:hidden;white-space:nowrap;padding:clamp(10px,1.4cqi,18px) 0;border-top:1px solid currentColor;border-bottom:1px solid currentColor;pointer-events:none;position:relative;z-index:1}
+.fx-band div{display:block;font:700 clamp(48px,9cqi,140px)/.95 var(--ui);letter-spacing:-.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px currentColor;transform:translate3d(var(--bx,0),0,0) skewX(calc(var(--fxv,0) * -14deg));will-change:transform}
+.fx-band div+div{-webkit-text-stroke:0;color:currentColor;transform:translate3d(calc(var(--bx,0) * -1 - 50%),0,0) skewX(calc(var(--fxv,0) * 14deg));font-size:clamp(14px,1.4cqi,18px);font-family:var(--mono);letter-spacing:.2em;margin-top:8px;opacity:.7}
+.app-fightclub .fx-band div:first-child{font-family:var(--h-fight)}.app-world .fx-band div:first-child{font-family:var(--h-world);text-transform:none}
+.app-food .fx-band div:first-child{font-family:var(--h-food)}.app-music .fx-band div:first-child{font-family:var(--h-music)}
+.app-cinema .fx-band div:first-child{font-family:var(--h-cinema)}.app-memories .fx-band div:first-child{font-family:var(--h-memories);text-transform:none}
+.app-about .fx-band div:first-child{font-family:var(--h-about)}.app-quests .fx-band div:first-child{font-family:var(--h-quests)}
+.app-classified .fx-band div:first-child{font-family:var(--h-classified)}.app-currently .fx-band div:first-child{font-family:var(--h-currently)}
+.app-classified .fx-band{color:#e9dfc8;background:#211c17}.app-quests .fx-band{color:#e8392b;background:#f4ecdc}
+.wb .split{transform:skewY(calc(var(--fxv,0) * 3deg));transition:transform .1s linear}
+@media (prefers-reduced-motion:reduce){.fx-band{display:none}}
