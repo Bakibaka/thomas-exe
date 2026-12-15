@@ -1,0 +1,291 @@
+/* =====================================================================
+   THOMAS.EXE  —  CENTRAL CONTENT FILE
+   ---------------------------------------------------------------------
+   Everything personal on the site lives in this one file.
+   Edit the values, save, refresh the browser. That's it.
+
+   How placeholders work
+   - P("label") marks something that still needs real content.
+     It shows up on the site as a dashed "fill me in" tag.
+   - Replace P("Favourite fighter #1") with a plain string,
+     e.g. "Fighter Name", and the tag disappears.
+
+   Photos
+   - Put image files in /assets/photos/ and write the path,
+     e.g. photo: "assets/photos/tokyo-1.jpg"
+   - Leave photo: null to show a labelled placeholder frame.
+
+   Private stuff
+   - Do NOT put secrets here: this file is public once the site is online.
+   - Classified content goes in data/classified.local.js (see that
+     folder's README). That file is git-ignored and never published.
+   ===================================================================== */
+
+const P = (label) => ({ ph: label });
+
+window.THOMAS = {
+  /* ---------- Identity ---------- */
+  name: "Thomas",
+  handle: "thomas.exe",
+  tagline: P("One-line description of who you are"),
+  location: P("City, Country"),
+  birthYear: null, // e.g. 1999 — used for "age" in the boot screen. null = hidden
+
+  /* ---------- Random facts (start menu, desktop, terminal) ---------- */
+  facts: [
+    P("Random fact about you #1"),
+    P("Random fact about you #2"),
+    P("Random fact about you #3"),
+    P("Random fact about you #4"),
+    P("Random fact about you #5"),
+  ],
+
+  /* ================================================================
+     1. FIGHT CLUB — MMA & UFC
+     ================================================================ */
+  fightClub: {
+    training: "I train MMA myself: 11 years at Ruthless Fight Company, both striking and grappling.",
+    // "My Fighter Profile" tab
+    profile: { name: "Thomas", photo: "assets/photos/about.jpg", gym: "Ruthless Fight Company", years: 11, disciplines: ["Striking", "Grappling"] },
+    // Optional: add photo: "assets/photos/petr-yan.jpg" to any GOAT entry below for a real portrait.
+    goat: [
+      // GOAT ranking, #1 first. note = why they're on the list
+      { name: "Petr Yan", nickname: "No Mercy", record: "21-5-0", division: "Bantamweight", note: "An amazing style and he really knows how to defend a title. It's the style I look up to most. Just beautiful to watch." },
+      { name: "Ilia Topuria", nickname: "El Matador", record: "17-1-0", division: "Lightweight", note: "A really clean style and some of the most beautiful knockouts in the sport." },
+      { name: "Conor McGregor", nickname: "The Notorious", record: "22-7-0", division: "Welterweight", note: "A legend of the sport. Nobody has meant more for MMA." },
+      { name: "Alexander Volkanovski", nickname: "The Great", record: "29-4-0", division: "Featherweight", note: "A true legend. He always knows exactly what he's doing." },
+      { name: "Carlos Prates", nickname: "The Nightmare", record: "24-7-0", division: "Welterweight", note: "Crazy knockouts, and I love how long he can keep fighting. A total badass who does what he wants: smoking, drinking and still beating top contenders is insane." },
+    ],
+    // Fighters that can be dragged around in the tier list
+    tierPool: ["Petr Yan", "Ilia Topuria", "Conor McGregor", "Alexander Volkanovski", "Carlos Prates", "Max Holloway", "Islam Makhachev", "Justin Gaethje", "Dustin Poirier", "José Aldo", "Dan Hooker", "Alex Pereira", "Jon Jones", "Khabib Nurmagomedov", "Georges St-Pierre", "Israel Adesanya", "Merab Dvalishvili"],
+    // Your own starting tier list. Use the exact same labels/names as in tierPool.
+    tiers: { S: ["Petr Yan", "Ilia Topuria", "Jon Jones"], A: ["Conor McGregor", "Alexander Volkanovski", "Carlos Prates", "Alex Pereira"], B: ["Max Holloway", "Khabib Nurmagomedov", "Georges St-Pierre", "Islam Makhachev", "Justin Gaethje", "Dustin Poirier"], C: ["José Aldo", "Dan Hooker", "Israel Adesanya", "Merab Dvalishvili"], D: [] },
+    fights: [
+      { title: "Dustin Poirier vs Dan Hooker", event: "UFC Fight Night, June 2020", result: "Poirier, unanimous decision", why: "Five rounds of nonstop war." },
+      { title: "Justin Gaethje vs Max Holloway", event: "UFC 300, April 2024", result: "Holloway, KO, round 5", why: "Holloway pointed to the floor with seconds left, they stood and traded, and he knocked Gaethje out with one second on the clock." },
+      { title: "Alexander Volkanovski vs Islam Makhachev", event: "UFC 284, February 2023", result: "Makhachev, unanimous decision", why: "Pound-for-pound #1 vs #2, and Volk took the bigger champion to the wire." },
+    ],
+    knockouts: [
+      { title: "Max Holloway KOs Justin Gaethje", detail: "UFC 300, 2024. Right hand in the final second of round 5." },
+      { title: "Ilia Topuria KOs Alexander Volkanovski", detail: "UFC 298, 2024. Right hand in round 2 to take the featherweight title." },
+      { title: "Conor McGregor KOs José Aldo", detail: "UFC 194, 2015. One left hand, 13 seconds, new featherweight champion." },
+    ],
+    predictions: [
+      // Upcoming fights. Visitors can pick a winner; your pick is shown after they vote.
+      { event: "UFC 336 · Toronto · Jan 30, 2027 · Flyweight title", red: "Joshua Van", blue: "Manel Kape", myPick: "red", method: "KO" },
+      { event: "UFC 336 · Toronto · Jan 30, 2027 · Interim welterweight title", red: "Carlos Prates", blue: "Michael Morales", myPick: "red", method: "KO" },
+    ],
+  },
+
+  /* ================================================================
+     2. MY WORLD — TRAVEL
+     Country names must match the globe's names, e.g. "Netherlands",
+     "United States of America", "United Kingdom", "Japan", "Thailand".
+     ================================================================ */
+  world: {
+    home: "Netherlands",
+    visited: [
+      // { country: "Japan", year: 2023, dates: "April 2023", rating: 4.5, memory: "Short memory",
+      //   photo: "assets/photos/japan.jpg", photos: ["assets/photos/japan-2.jpg"] },
+      // year, dates, rating (out of 5), memory, photo and photos are all optional.
+      { country: "Malaysia", year: null, memory: null, photo: null },
+      { country: "Thailand", year: null, memory: null, photo: null },
+      { country: "Spain", year: null, memory: "Including Gran Canaria", photo: null },
+      { country: "Greece", year: null, memory: null, photo: null },
+      { country: "Turkey", year: null, memory: null, photo: null },
+      { country: "Vietnam", year: null, memory: null, photo: null },
+      { country: "Belgium", year: null, memory: null, photo: null },
+      { country: "Germany", year: null, memory: null, photo: null },
+      { country: "France", year: null, memory: null, photo: null },
+      { country: "United States of America", year: null, memory: null, photo: null },
+      { country: "Egypt", year: null, memory: null, photo: null },
+      { country: "Switzerland", year: null, memory: null, photo: null },
+      { country: "Austria", year: null, memory: null, photo: null },
+    ],
+    countryRanking: ["Malaysia", "Thailand", "United States"],
+    cityRanking: ["New York", "Kuala Lumpur", "Rotterdam"],
+    // Cinematic "Top cities" section: one photo and a short story per city
+    cities: {
+      "New York": { photo: null, story: P("Your story about New York") },
+      "Kuala Lumpur": { photo: null, story: P("Your story about Kuala Lumpur") },
+      Rotterdam: { photo: null, story: P("Your story about Rotterdam") },
+    },
+    bucketList: [
+      { place: "Japan", why: "Super high-tech", done: false },
+      { place: "China", why: "Super high-tech", done: false },
+      { place: "South Korea", why: "Super high-tech", done: false },
+    ],
+    photos: [
+      { photo: null, caption: P("Travel photo caption"), place: P("Place") },
+      { photo: null, caption: P("Travel photo caption"), place: P("Place") },
+      { photo: null, caption: P("Travel photo caption"), place: P("Place") },
+    ],
+  },
+
+  /* ================================================================
+     3. FOOD ARCHIVES
+     ================================================================ */
+  food: {
+    dishes: [
+      { name: P("Favourite dish"), cuisine: P("Cuisine"), note: P("Why you love it") },
+      { name: P("Favourite dish"), cuisine: P("Cuisine"), note: P("Why") },
+      { name: P("Favourite dish"), cuisine: P("Cuisine"), note: P("Why") },
+      { name: P("Favourite dish"), cuisine: P("Cuisine"), note: P("Why") },
+    ],
+    cuisines: [P("Cuisine #1"), P("Cuisine #2"), P("Cuisine #3"), P("Cuisine #4"), P("Cuisine #5")],
+    reviews: [
+      // rating out of 5 (halves allowed)
+      { place: P("Restaurant name"), city: P("City"), rating: null, order: P("What you ordered"), verdict: P("Your verdict"), price: P("€€") },
+      { place: P("Restaurant name"), city: P("City"), rating: null, order: P("What you ordered"), verdict: P("Your verdict"), price: P("€€") },
+      { place: P("Restaurant name"), city: P("City"), rating: null, order: P("What you ordered"), verdict: P("Your verdict"), price: P("€€") },
+    ],
+    bucketList: [
+      { dish: P("Dish you still want to try"), where: P("Where"), done: false },
+      { dish: P("Dish you still want to try"), where: P("Where"), done: false },
+      { dish: P("Dish you still want to try"), where: P("Where"), done: false },
+    ],
+  },
+
+  /* ================================================================
+     4. IN ROTATION — MUSIC
+     colors: two hex colours used to paint the vinyl label/sleeve
+     ================================================================ */
+  music: {
+    records: [
+      { album: P("Favourite album #1"), artist: P("Artist"), year: null, colors: ["#e8553e", "#f4d35e"], fav: P("Favourite track") },
+      { album: P("Favourite album #2"), artist: P("Artist"), year: null, colors: ["#3d5a80", "#98c1d9"], fav: P("Favourite track") },
+      { album: P("Favourite album #3"), artist: P("Artist"), year: null, colors: ["#2a9d8f", "#e9c46a"], fav: P("Favourite track") },
+      { album: P("Favourite album #4"), artist: P("Artist"), year: null, colors: ["#6d597a", "#eaac8b"], fav: P("Favourite track") },
+      { album: P("Favourite album #5"), artist: P("Artist"), year: null, colors: ["#1d3557", "#e63946"], fav: P("Favourite track") },
+    ],
+    artists: [P("Favourite artist #1"), P("Favourite artist #2"), P("Favourite artist #3"), P("Favourite artist #4")],
+    songs: [P("Favourite song #1"), P("Favourite song #2"), P("Favourite song #3"), P("Favourite song #4"), P("Favourite song #5")],
+    // Mood playlists. `vibe` picks the generated background loop: "chill" | "hype" | "night" | "sunny"
+    playlists: [
+      { mood: "Late night drive", vibe: "night", songs: [P("Song — Artist"), P("Song — Artist"), P("Song — Artist")], link: null },
+      { mood: "Gym / pre-fight", vibe: "hype", songs: [P("Song — Artist"), P("Song — Artist"), P("Song — Artist")], link: null },
+      { mood: "Sunday morning", vibe: "sunny", songs: [P("Song — Artist"), P("Song — Artist"), P("Song — Artist")], link: null },
+      { mood: "Focus mode", vibe: "chill", songs: [P("Song — Artist"), P("Song — Artist"), P("Song — Artist")], link: null },
+    ],
+  },
+
+  /* ================================================================
+     5. THE CINEMA
+     rating out of 10
+     ================================================================ */
+  cinema: {
+    films: [
+      { title: P("Favourite film #1"), year: null, rating: null, review: P("Your short review"), genre: P("Genre") },
+      { title: P("Favourite film #2"), year: null, rating: null, review: P("Review"), genre: P("Genre") },
+      { title: P("Favourite film #3"), year: null, rating: null, review: P("Review"), genre: P("Genre") },
+      { title: P("Favourite film #4"), year: null, rating: null, review: P("Review"), genre: P("Genre") },
+      { title: P("Favourite film #5"), year: null, rating: null, review: P("Review"), genre: P("Genre") },
+    ],
+    series: [
+      { title: P("Favourite series #1"), seasons: null, rating: null, review: P("Review") },
+      { title: P("Favourite series #2"), seasons: null, rating: null, review: P("Review") },
+      { title: P("Favourite series #3"), seasons: null, rating: null, review: P("Review") },
+    ],
+    characters: [
+      { name: P("Favourite character"), from: P("Film/series"), quote: P("Iconic quote") },
+      { name: P("Favourite character"), from: P("Film/series"), quote: P("Iconic quote") },
+      { name: P("Favourite character"), from: P("Film/series"), quote: P("Iconic quote") },
+    ],
+    watchlist: [P("Watchlist title"), P("Watchlist title"), P("Watchlist title"), P("Watchlist title")],
+    // Pool for the "Roll the reel" random recommendation. Leave empty to use films + series.
+    recommendations: [],
+  },
+
+  /* ================================================================
+     6. MEMORIES
+     ================================================================ */
+  memories: {
+    polaroids: [
+      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
+      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
+      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
+      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
+      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
+      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
+    ],
+    albums: [
+      { title: P("Album: friends"), photos: [null, null, null, null] },
+      { title: P("Album: family"), photos: [null, null, null, null] },
+      { title: P("Album: travel"), photos: [null, null, null, null] },
+    ],
+    timeline: [
+      { year: P("Year"), title: P("Memorable moment"), text: P("What happened") },
+      { year: P("Year"), title: P("Memorable moment"), text: P("What happened") },
+      { year: P("Year"), title: P("Memorable moment"), text: P("What happened") },
+      { year: P("Year"), title: P("Memorable moment"), text: P("What happened") },
+    ],
+  },
+
+  /* ================================================================
+     7. ABOUT ME — character profile
+     stats: 0–100. null = not filled in yet
+     ================================================================ */
+  about: {
+    class: "Ambitious Fighter-Builder",
+    origin: "Chinese-Malaysian · Dutch · Indonesian",
+    level: 23, // age
+    photo: "assets/photos/about.jpg",
+    bio: "A 23-year-old with Chinese-Malaysian, Dutch and Indonesian roots. Trains MMA, builds with AI and is always looking for the next level to unlock.",
+    stats: [
+      { label: "Curiosity", value: 100 },
+      { label: "Humour", value: 100 },
+      { label: "Cooking", value: 90 },
+      { label: "Patience", value: 45 },
+      { label: "Fight IQ", value: 80 },
+    ],
+    traits: ["Curious", "Driven", "Open-minded"],
+    interests: ["MMA", "AI"],
+    strengths: ["Ambitious", "Entrepreneurial", "Eager to learn"],
+    weaknesses: ["Overthinking", "Seeking validation", "Impatient"],
+    habits: ["Overanalyses everything", "Always wants to learn something new", "Dreams up and builds new projects"],
+    funnyFacts: ["Speaks a whole dialect of self-invented filler words, like \"baki\" and \"moffo\"."],
+    alts: [], // optional extra "skins", e.g. { name: "Gym Thomas", blurb: "..." }
+  },
+
+  /* ================================================================
+     8. SIDE QUESTS
+     status: "done" | "active" | "locked"   progress: 0–100
+     type:   "main" | "side"
+     ================================================================ */
+  quests: [
+    { title: P("Main quest / big life goal"), type: "main", status: "active", progress: 0, reward: P("Reward"), steps: [P("Objective"), P("Objective")] },
+    { title: P("Main quest / ambition"), type: "main", status: "locked", progress: 0, reward: P("Reward"), steps: [P("Objective")] },
+    { title: P("Side quest / bucket list item"), type: "side", status: "done", progress: 100, reward: P("Reward"), steps: [P("Objective")] },
+    { title: P("Side quest / bucket list item"), type: "side", status: "active", progress: 0, reward: P("Reward"), steps: [P("Objective")] },
+    { title: P("Side quest / bucket list item"), type: "side", status: "locked", progress: 0, reward: P("Reward"), steps: [P("Objective")] },
+  ],
+
+  /* ================================================================
+     10. CURRENTLY — snapshot of right now
+     ================================================================ */
+  currently: {
+    updated: null, // e.g. "2026-12-15"
+    listening: { title: P("Song"), by: P("Artist") },
+    watching: { title: P("Show or film"), note: P("Episode / thoughts") },
+    eating: { title: P("Current food obsession"), note: P("Where / why") },
+    doing: P("What you're doing these days"),
+    location: P("Where you are right now"),
+    reading: P("Book or article"),
+    interests: [P("Current interest"), P("Current interest"), P("Current interest")],
+    discoveries: [P("Favourite recent discovery"), P("Favourite recent discovery")],
+    mood: P("Current mood in a few words"),
+  },
+};
+
+/* Classified: this is only the PUBLIC shell (teasers + lock).
+   The real content belongs in data/classified.local.js, which is never published. */
+window.THOMAS_CLASSIFIED_PUBLIC = {
+  hint: "The answer is hidden somewhere in this OS.",
+  files: [
+    { id: "f1", title: "PHOTO_0001.jpg", kind: "photo", teaser: "Exhibit A" },
+    { id: "f2", title: "inside_jokes.txt", kind: "text", teaser: "Context not included" },
+    { id: "f3", title: "the_incident.log", kind: "story", teaser: "We don't talk about it" },
+    { id: "f4", title: "PHOTO_0002.jpg", kind: "photo", teaser: "Exhibit B" },
+    { id: "f5", title: "do_not_open.zip", kind: "text", teaser: "You were warned" },
+  ],
+};

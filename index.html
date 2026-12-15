@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thomas.exe</title>
+<meta name="claude:search" content="Thomas.exe is a playful fictional operating system that represents one person's personality, interests and memories. Visitors boot it up, then open draggable app windows on an animated desktop: a fight-night MMA app, a travel globe, a street-food archive, a vinyl record player, a cinema, a polaroid memory board, a video-game character profile, an RPG quest log, a locked classified folder and a live snapshot. It looks like a retro desktop OS crossed with a modern interface, with achievements, easter eggs, a terminal and day and night modes.">
+<meta name="description" content="Thomas.exe — a computer inside my head.">
+<meta name="theme-color" content="#0b0b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4f3a'/%3E%3Ctext x='32' y='44' font-family='monospace' font-weight='700' font-size='34' text-anchor='middle' fill='%23fff'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Inter:wght@400;500;600;700&family=VT323&family=Anton&family=Bungee&family=DM+Serif+Display:ital@0;1&family=Shrikhand&family=Limelight&family=Caveat:wght@500;700&family=Press+Start+2P&family=Cinzel:wght@500;700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="css/os.css">
+<link rel="stylesheet" href="css/apps.css">
+</head>
+<body>
+<noscript><p style="padding:2rem;font-family:monospace">Thomas.exe needs JavaScript to boot.</p></noscript>
+
+<!-- Wallpaper layer -->
+<div id="wall" aria-hidden="true"></div>
+
+<!-- Desktop -->
+<main id="desktop" aria-label="Thomas.exe desktop">
+  <div id="icons" role="list"></div>
+  <aside id="widget" aria-live="polite"></aside>
+  <div id="windows"></div>
+</main>
+
+<!-- Taskbar -->
+<footer id="taskbar">
+  <button id="startBtn" aria-label="Start menu" aria-expanded="false"><span class="orb">T</span><span class="lbl">Thomas.exe</span></button>
+  <div id="tasks" role="toolbar" aria-label="Open windows"></div>
+  <div id="tray">
+    <button id="modeBtn" class="tray-b" aria-label="Toggle day and night"></button>
+    <button id="soundBtn" class="tray-b" aria-label="Toggle sound"></button>
+    <button id="clock" class="tray-b" aria-label="Clock"></button>
+  </div>
+</footer>
+
+<div id="startMenu" hidden></div>
+<div id="ctx" hidden role="menu"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<!-- Boot / login / shutdown screens -->
+<div id="boot"></div>
+
+<!-- Vendor (local copies, no external services) -->
+<script src="js/vendor/d3-array.min.js"></script>
+<script src="js/vendor/d3-geo.min.js"></script>
+<script src="js/vendor/topojson-client.min.js"></script>
+<script src="js/vendor/world-110m.js"></script>
+
+<!-- Content -->
+<script src="data/content.js"></script>
+<!-- Private content: only exists on your own computer (git-ignored). Missing = fine. -->
+<script src="data/classified.local.js" onerror="this.remove()"></script>
+
+<!-- OS -->
+<script src="js/core.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/wallpaper.js"></script>
+<script src="js/apps/fightclub.js"></script>
+<script src="js/apps/world.js"></script>
+<script src="js/apps/food.js"></script>
+<script src="js/apps/music.js"></script>
+<script src="js/apps/cinema.js"></script>
+<script src="js/apps/memories.js"></script>
+<script src="js/apps/about.js"></script>
+<script src="js/apps/quests.js"></script>
+<script src="js/apps/classified.js"></script>
+<script src="js/apps/currently.js"></script>
+<script src="js/apps/system.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
