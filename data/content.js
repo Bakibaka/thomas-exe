@@ -156,20 +156,21 @@ window.THOMAS = {
      ================================================================ */
   music: {
     records: [
-      { album: P("Favourite album #1"), artist: P("Artist"), year: null, colors: ["#e8553e", "#f4d35e"], fav: P("Favourite track") },
-      { album: P("Favourite album #2"), artist: P("Artist"), year: null, colors: ["#3d5a80", "#98c1d9"], fav: P("Favourite track") },
-      { album: P("Favourite album #3"), artist: P("Artist"), year: null, colors: ["#2a9d8f", "#e9c46a"], fav: P("Favourite track") },
-      { album: P("Favourite album #4"), artist: P("Artist"), year: null, colors: ["#6d597a", "#eaac8b"], fav: P("Favourite track") },
-      { album: P("Favourite album #5"), artist: P("Artist"), year: null, colors: ["#1d3557", "#e63946"], fav: P("Favourite track") },
+      { album: "F*ck The World", artist: "Brent Faiyaz", year: 2020, colors: ["#f4f1ea", "#c8102e"], fav: "Clouded" },
+      { album: "Flower Boy", artist: "Tyler, The Creator", year: 2017, colors: ["#f28c28", "#f6d32d"], fav: "Boredom" },
+      { album: "Macadelic", artist: "Mac Miller", year: 2012, colors: ["#ffffff", "#d62828"], fav: "The Question" },
+      { album: "ALL-AMERIKKKAN BADA$$", artist: "Joey Bada$$", year: 2017, colors: ["#8ecae6", "#b22234"], fav: "TEMPTATION" },
+      { album: "T R A P S O U L", artist: "Bryson Tiller", year: 2015, colors: ["#3a1414", "#8b1e1e"], fav: "Don't" },
     ],
-    artists: [P("Favourite artist #1"), P("Favourite artist #2"), P("Favourite artist #3"), P("Favourite artist #4")],
-    songs: [P("Favourite song #1"), P("Favourite song #2"), P("Favourite song #3"), P("Favourite song #4"), P("Favourite song #5")],
+    artists: ["Brent Faiyaz", "Rex Orange County", "Mac Miller", "Tyler, The Creator"],
+    songs: ["Clouded — Brent Faiyaz", "Sunflower — Rex Orange County", "Good News — Mac Miller", "Like Him — Tyler, The Creator", "Love Is Only a Feeling — Joey Bada$$"],
     // Mood playlists. `vibe` picks the generated background loop: "chill" | "hype" | "night" | "sunny"
     playlists: [
-      { mood: "Late night drive", vibe: "night", songs: [P("Song — Artist"), P("Song — Artist"), P("Song — Artist")], link: null },
-      { mood: "Gym / pre-fight", vibe: "hype", songs: [P("Song — Artist"), P("Song — Artist"), P("Song — Artist")], link: null },
-      { mood: "Sunday morning", vibe: "sunny", songs: [P("Song — Artist"), P("Song — Artist"), P("Song — Artist")], link: null },
-      { mood: "Focus mode", vibe: "chill", songs: [P("Song — Artist"), P("Song — Artist"), P("Song — Artist")], link: null },
+      { mood: "Malaysia playlist", vibe: "sunny", songs: ["Messi — June Freedom, Naïka", "Vaitimbora — Mari Froes, Trinix", "ADDICTED — CKay", "Dopamine — Kish, JMANI, GIVANO", "Africa — iovej, Santea2"], link: null },
+      { mood: "Late night drive", vibe: "night", songs: ["DEAD MAN WALKING — Brent Faiyaz", "Neither Do I — Stwo, Jeremih", "Euphoria — Don Toliver, Kaash Paige, Travis Scott", "Could've Been — H.E.R., Bryson Tiller"], link: null },
+      { mood: "Gym / pre-fight", vibe: "hype", songs: ["Fair Trade — Drake, Travis Scott", "Who Told You — J Hus, Drake", "Z4L — Smino, Young Pink, Jay2"], link: null },
+      { mood: "Sunday morning", vibe: "sunny", songs: ["Feels Like Summer — Childish Gambino", "Sunflower — Rex Orange County", "Henny & Gingerale — Mayer Hawthorne", "Let's Straighten It Out — O.V. Wright"], link: null },
+      { mood: "Focus mode", vibe: "chill", songs: ["Them Changes — Thundercat", "I Don't Trust Myself (With Loving You) — John Mayer", "Pain And Misery — The Teskey Brothers"], link: null },
     ],
   },
 
