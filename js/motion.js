@@ -13,10 +13,10 @@
       t.textContent.split(/(\s+)/).forEach((word) => {
         if (!word) return;
         if (/^\s+$/.test(word)) { f.append(" "); return; }
-        const wd = document.createElement("span"); wd.className = "wd";
+        const wd = document.createElement("span"); wd.className = "sx-w";
         [...word].forEach((c) => {
           const s = document.createElement("span"), i = document.createElement("span");
-          s.className = "ch"; i.className = "ci"; i.textContent = c; i.style.transitionDelay = n++ * 28 + "ms";
+          s.className = "sx-c"; i.className = "sx-i"; i.textContent = c; i.style.transitionDelay = n++ * 28 + "ms";
           s.append(i); wd.append(s);
         });
         f.append(wd);

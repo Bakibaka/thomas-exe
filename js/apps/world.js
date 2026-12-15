@@ -79,7 +79,7 @@ OS.register({
     body.innerHTML = `
       <div class="wd">
         <header class="wd-mast">
-          <div class="wd-brand"><small>Vol. 01 · Personal travel archive</small><b>My <em>World</em></b></div>
+          <div class="wd-brand"><small>Vol. 01 — A personal travel archive</small><b class="split"><em>My</em> World</b></div>
           <nav class="wd-nav" role="tablist"></nav>
         </header>
         <section class="wd-atlas">
@@ -132,36 +132,35 @@ OS.register({
     const draw = (now) => {
       const w = cv.clientWidth, hh = cv.clientHeight, [cx, cy] = proj.translate(), R = proj.scale();
       ctx.clearRect(0, 0, w, hh);
-      for (const [x, y, s, p] of starField) { ctx.globalAlpha = 0.25 + 0.5 * Math.abs(Math.sin(now / 1400 + p * 9)); ctx.fillStyle = "#fff"; ctx.fillRect(x * w, y * hh, s, s); }
       ctx.globalAlpha = 1;
       const glow = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.22);
-      glow.addColorStop(0, "rgba(120,190,255,.45)"); glow.addColorStop(0.3, "rgba(80,150,255,.12)"); glow.addColorStop(1, "rgba(60,120,255,0)");
+      glow.addColorStop(0, "rgba(29,27,23,.12)"); glow.addColorStop(1, "rgba(29,27,23,0)");
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, 7); ctx.fill();
       const sea = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.05, cx, cy, R);
-      sea.addColorStop(0, "#2f6fa8"); sea.addColorStop(0.55, "#123c6b"); sea.addColorStop(1, "#06182f");
+      sea.addColorStop(0, "#f7f2e7"); sea.addColorStop(0.7, "#ece5d6"); sea.addColorStop(1, "#ddd3bf");
       ctx.fillStyle = sea; ctx.beginPath(); path({ type: "Sphere" }); ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,.05)"; ctx.lineWidth = 0.5; ctx.beginPath(); path(grat); ctx.stroke();
+      ctx.strokeStyle = "rgba(29,27,23,.08)"; ctx.lineWidth = 0.5; ctx.beginPath(); path(grat); ctx.stroke();
       for (const f of world) {
         const n = f.properties.name, v = isVisited(n), home = W.home === n;
         ctx.beginPath(); path(f);
-        ctx.fillStyle = home ? "#e9b949" : v ? "#e07a55" : tones.get(f); ctx.fill();
-        if (f === hover && !v && !home) { ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fill(); }
-        ctx.strokeStyle = f === sel ? "#fff6e5" : v || home ? "rgba(255,240,220,.55)" : "rgba(10,20,15,.35)";
-        ctx.lineWidth = f === sel ? 2 : v ? 0.8 : 0.4; ctx.stroke();
+        ctx.fillStyle = home ? "#d9a441" : v ? "rgba(181,69,47,.55)" : "#f4eee2"; ctx.fill();
+        if (f === hover && !v && !home) { ctx.fillStyle = "rgba(29,27,23,.08)"; ctx.fill(); }
+        ctx.strokeStyle = f === sel ? "#b5452f" : "rgba(29,27,23,.75)";
+        ctx.lineWidth = f === sel ? 2 : v ? 0.9 : 0.5; ctx.stroke();
       }
       if (routes) {
-        ctx.setLineDash([3, 5]); ctx.lineDashOffset = -now / 45; ctx.strokeStyle = "rgba(255,226,190,.75)"; ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 5]); ctx.lineDashOffset = -now / 45; ctx.strokeStyle = "#b5452f"; ctx.lineWidth = 1.2;
         for (const n of allVisited()) { const c = cent.get(n); if (!c || n === W.home) continue; ctx.beginPath(); path({ type: "LineString", coordinates: [homeLL, c] }); ctx.stroke(); }
         ctx.setLineDash([]);
       }
       for (const n of allVisited()) {
         const c = cent.get(n); if (!c || d3.geoDistance(c, [-rot[0], -rot[1]]) > Math.PI / 2 - 0.08) continue;
         const [px, py] = proj(c);
-        ctx.fillStyle = "#fff8ec"; ctx.beginPath(); ctx.arc(px, py, 2.6, 0, 7); ctx.fill();
-        ctx.strokeStyle = "rgba(255,248,236,.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(px, py, 5 + ((now / 60 + px) % 8), 0, 7); ctx.stroke();
+        ctx.fillStyle = "#b5452f"; ctx.beginPath(); ctx.arc(px, py, 2.8, 0, 7); ctx.fill();
+        ctx.strokeStyle = "rgba(181,69,47,.5)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(px, py, 5 + ((now / 60 + px) % 8), 0, 7); ctx.stroke();
       }
       const shade = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.5, R * 0.1, cx + R * 0.1, cy + R * 0.1, R * 1.05);
-      shade.addColorStop(0, "rgba(255,255,255,.16)"); shade.addColorStop(0.45, "rgba(255,255,255,0)"); shade.addColorStop(0.85, "rgba(0,8,20,.35)"); shade.addColorStop(1, "rgba(0,4,12,.7)");
+      shade.addColorStop(0, "rgba(255,255,255,.25)"); shade.addColorStop(0.5, "rgba(255,255,255,0)"); shade.addColorStop(1, "rgba(60,45,25,.22)");
       ctx.fillStyle = shade; ctx.beginPath(); path({ type: "Sphere" }); ctx.fill();
     };
     const loop = (now) => {
