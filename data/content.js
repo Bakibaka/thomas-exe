@@ -266,5 +266,7 @@ window.THOMAS = {
     discoveries: [P("Favourite recent discovery"), P("Favourite recent discovery")],
     mood: P("Current mood in a few words"),
   },
+  // Classified (Operation Thomas): optional secret video, e.g. "assets/video/exhibit-v.mp4". null = "Tape not yet recovered."
+  classified: { video: null },
 };
 
