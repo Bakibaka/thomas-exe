@@ -1,60 +1,124 @@
-/* 9. CLASSIFIED — locked folder. Public build only contains teasers.
-   Real content lives in data/classified.local.js (git-ignored, never published).
-   Note: this lock is a game, not security. Anything published to the web can be read. */
+/* 9. CLASSIFIED — "Operation Thomas", an easter egg.
+   Opening it sets off an alarm: ACCESS DENIED. Three code fragments are hidden
+   around the OS (About Me, Currently, Terminal). The right code plays a 15-second
+   spy-film briefing and opens a joke dossier. Nothing private, no visitor data.
+   Optional video: set classified.video in data/content.js. */
 OS.register({
-  id: "classified", title: "Classified", sub: "Clearance level: you", w: 760, h: 560,
+  id: "classified", title: "Classified", sub: "Clearance level: civilian", w: 820, h: 600,
   render(body, win) {
-    const { esc, store, sound, unlock, toast, $, $$ } = OS;
-    const PUB = window.THOMAS_CLASSIFIED_PUBLIC || { files: [] };
-    const PRIV = window.THOMAS_CLASSIFIED || null; // only exists locally
+    const { esc, store, sound, unlock, $ } = OS;
     const hash = (s) => { let x = 5381; for (const c of s) x = ((x * 33) ^ c.charCodeAt(0)) >>> 0; return x.toString(36); };
-    const KEY = PRIV?.passwordHash || "lx5psp"; // THO + MAS + 404, found around the OS
-    let tries = 0;
+    const KEY = "lx5psp"; // THO + MAS + 404
+    const PHOTO = OS.D.about?.profile?.photo || OS.D.fightclub?.profile?.photo || "assets/photos/about.jpg";
+    const VIDEO = OS.D.classified?.video || null;
+    let tries = 0, timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const sfxOn = () => store.get("cl.sound", true);
+    const sfx = (fn) => { if (sfxOn()) fn(); };
+    const siren = (n = 3) => { for (let i = 0; i < n; i++) { sound.tone(620, 0.32, "sawtooth", 0.07, i * 0.64, 1250); sound.tone(1250, 0.32, "sawtooth", 0.07, i * 0.64 + 0.32, 620); } };
+    const shake = () => { win.el.classList.remove("shake"); void win.el.offsetWidth; win.el.classList.add("shake"); };
 
-    const lockScreen = () => {
+    const FINDINGS = [
+      ["Combat experience", "11 years of MMA."],
+      ["Known affiliation", "Petr Yan propaganda department."],
+      ["Known weakness", "Cantonese food."],
+      ["Financial strategy", "Never pay RM30 when RM15 will do."],
+      ["Digital behaviour", "Constantly comparing Claude and ChatGPT usage limits."],
+      ["Primary obsession", "Finding a way to live in Asia."],
+      ["Behavioural pattern", "Turns simple ideas into unnecessarily ambitious projects."],
+      ["Music dependency", "Brent Faiyaz."],
+      ["Threat level", "Harmless, unless you disrespect his food rankings."],
+    ];
+    const FINAL = "After extensive investigation, we still have no idea what this guy is doing.";
+    const R = (w) => `<i class="rd" style="width:${w}em"></i>`;
+
+    /* ---------- ACCESS DENIED ---------- */
+    const denied = (alarm = true) => {
+      clear();
       body.innerHTML = `
-        <div class="cl cl-lock">
-          <div class="cl-tape">Top secret · Top secret · Top secret · Top secret · Top secret · Top secret</div>
-          <div class="cl-file">
-            <div class="cl-stampbig">Classified</div>
-            <p class="cl-type">FILE: T-0001<br>SUBJECT: ${esc(OS.D.name || "Thomas").toUpperCase()}<br>STATUS: <span class="red">RESTRICTED</span></p>
-            <button class="cl-finger" aria-label="Fingerprint scanner"><svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 44c-3-5-4-10-4-14a16 16 0 0 1 32 0c0 6-1 10-3 14"/><path d="M26 48c-2-5-4-10-4-18a10 10 0 0 1 20 0c0 7-1 12-3 17"/><path d="M32 30c0 8-1 14-4 20"/><path d="M38 34c0 6-1 11-3 15"/><path d="M14 22a20 20 0 0 1 36 0"/></g></svg><span>Hold to scan</span></button>
-            <form class="cl-form" autocomplete="off"><label for="clpw">Access code</label><div><input id="clpw" type="password" spellcheck="false" placeholder="••••••••"><button>Enter</button></div><p class="cl-msg" aria-live="polite">${esc(PUB.hint || "")}</p></form>
-          </div>
+        <div class="cl cl-deny${alarm ? " alarm" : ""}">
+          <div class="cl-glitch" data-t="ACCESS DENIED">ACCESS DENIED</div>
+          <p class="cl-nice">Nice try, agent.</p>
+          <p class="cl-sub dim">Clearance level: civilian. Come back with the code.</p>
+          <form class="cl-form" autocomplete="off">
+            <label for="clpw">Override code</label>
+            <div><input id="clpw" type="password" spellcheck="false" placeholder="•••••••••"><button>Enter</button></div>
+            <p class="cl-msg" aria-live="polite">Three fragments are hidden somewhere in this OS.</p>
+          </form>
         </div>`;
-      const f = $(".cl-finger", body); let hold;
-      f.onpointerdown = () => { f.classList.add("scan"); sound.tone(200, 1.2, "sawtooth", 0.05, 0, 800); hold = setTimeout(() => { f.classList.remove("scan"); f.classList.add("deny"); sound.error(); $(".cl-msg", body).textContent = "Fingerprint not recognised. Nice try, though."; setTimeout(() => f.classList.remove("deny"), 800); }, 1200); };
-      ["pointerup", "pointerleave"].forEach((e) => f.addEventListener(e, () => { clearTimeout(hold); f.classList.remove("scan"); }));
+      if (alarm) { siren(); shake(); later(() => $(".cl-deny", body)?.classList.remove("alarm"), 2000); }
       $(".cl-form", body).onsubmit = (e) => {
         e.preventDefault();
         const v = $("#clpw", body).value.trim().toUpperCase().replace(/\s|-/g, "");
-        if (hash(v) === KEY) { store.set("cl.open", true); sound.coin(); unlock("classified"); opened(); return; }
-        tries++; sound.error();
-        const msgs = ["Access denied.", "Still no.", "Hint: three fragments. One per app. Poke around.", "Try the About Me character. And where I am right now. And the terminal.", "Are you even trying?"];
+        if (hash(v) === KEY) { store.set("cl.open", true); film(); return; }
+        tries++; siren(1); shake();
+        const d = $(".cl-deny", body); d.classList.remove("alarm"); void d.offsetWidth; d.classList.add("alarm");
+        const msgs = ["ACCESS DENIED. Nice try, agent.", "Still denied.", "Hint: three fragments, three apps. Poke around.", "Try the About Me character. And where I am right now. And the terminal.", "Security has been notified. Security is a cat. Security is asleep."];
         $(".cl-msg", body).textContent = msgs[Math.min(tries - 1, msgs.length - 1)];
-        win.el.classList.remove("shake"); void win.el.offsetWidth; win.el.classList.add("shake");
       };
     };
 
-    const opened = () => {
+    /* ---------- 15-second briefing ---------- */
+    const film = () => {
+      clear();
       body.innerHTML = `
-        <div class="cl cl-open">
-          <header class="cl-head"><span class="cl-ok">Clearance granted</span><button class="cl-relock">Lock again</button></header>
-          ${PRIV ? "" : `<p class="cl-pub">You are looking at the public build. The real files only exist on Thomas's own computer.</p>`}
-          <div class="cl-grid">${PUB.files.map((f, i) => `<button class="cl-f ${f.kind}" data-id="${esc(f.id)}" style="--i:${i}"><span class="ic"></span><b>${esc(f.title)}</b><small>${esc(f.teaser)}</small></button>`).join("")}</div>
-          <div class="cl-view" hidden></div>
+        <div class="op" aria-label="Operation Thomas briefing">
+          <section class="op-s s1"><small>Operation Thomas · File T-0001</small><h1>Access granted</h1><i class="op-rule"></i><p class="op-tw" data-t="Eyes only. Do not leave this window open in public."></p></section>
+          <section class="op-s s2"><div class="op-folder"><span class="op-tab">T-0001</span><p class="op-ts">Top secret</p><h2>Operation Thomas</h2><p class="op-meta">Subject: THOMAS<br>Status: active, somehow<br>Pages: 9 ${R(4)}</p><span class="op-stamp">Declassified</span></div></section>
+          <section class="op-s s3">
+            <figure class="op-c c1"><img src="${esc(PHOTO)}" alt=""><figcaption>Exhibit A · Subject identified</figcaption><i class="op-mark"></i></figure>
+            <article class="op-c c2 paper"><small>Finding 03</small><p>Known weakness:</p><b>Cantonese food.</b><p>${R(9)} ${R(5)}<br>${R(7)} ${R(8)}</p></article>
+            <figure class="op-c c3"><img src="${esc(PHOTO)}" alt=""><figcaption>Enhance.</figcaption></figure>
+            <article class="op-c c4 paper"><small>Finding 04 · Financial strategy</small><b><s>RM30</s> RM15</b><p>Never pay RM30 when RM15 will do.</p></article>
+            <article class="op-c c5 paper"><small>Finding 08</small><p>Music dependency:</p><b>Brent Faiyaz.</b><span class="op-stamp sm">Confirmed</span></article>
+            <article class="op-c c6 paper"><small>Finding 09</small><p>Threat level:</p><b>Harmless.</b><p>Unless you disrespect his food rankings.</p></article>
+          </section>
+          <section class="op-s s4"><p class="op-final"></p></section>
+          <div class="op-grain"></div>
+          <div class="op-ui"><button class="op-snd" aria-pressed="${sfxOn()}">${sfxOn() ? "Sound on" : "Sound off"}</button><button class="op-skip">Skip ›</button></div>
         </div>`;
-      $(".cl-relock", body).onclick = () => { store.del("cl.open"); sound.close(); lockScreen(); };
-      $$(".cl-f", body).forEach((b) => (b.onclick = () => {
-        sound.whoosh();
-        const meta = PUB.files.find((f) => f.id === b.dataset.id), real = PRIV?.files?.[b.dataset.id];
-        const v = $(".cl-view", body); v.hidden = false;
-        v.innerHTML = `<div class="cl-doc"><button class="cl-x" aria-label="Close file">×</button><h3>${esc(meta.title)}</h3>
-          ${real ? `${real.photo ? `<img src="${esc(real.photo)}" alt="">` : ""}<p>${esc(real.text || "")}</p>`
-          : `<p class="cl-red">${"<span>████████</span> ".repeat(18)}</p><p class="ph">Add the real content for “${esc(meta.title)}” in data/classified.local.js</p>`}</div>`;
-        $(".cl-x", v).onclick = () => { v.hidden = true; sound.close(); };
-      }));
+      const op = $(".op", body);
+      const scene = (n) => op.querySelectorAll(".op-s").forEach((s) => s.classList.toggle("on", s.classList.contains("s" + n)));
+      const type = (el, text, ms) => { const step = ms / text.length; [...text].forEach((c, i) => later(() => { el.textContent += c; if (c !== " " && i % 2 === 0) sfx(sound.key); }, i * step)); };
+      $(".op-snd", op).onclick = (e) => { store.set("cl.sound", !sfxOn()); e.currentTarget.textContent = sfxOn() ? "Sound on" : "Sound off"; e.currentTarget.setAttribute("aria-pressed", sfxOn()); };
+      $(".op-skip", op).onclick = () => dossier(true);
+
+      scene(1);
+      sfx(() => { sound.tone(55, 3, "sine", 0.35, 0, 52); sound.tone(110, 2.6, "triangle", 0.06, 0.1); sound.tone(1320, 0.9, "sine", 0.04, 0.5); });
+      later(() => type($(".op-tw", op), $(".op-tw", op).dataset.t, 1300), 1300);
+      later(() => { scene(2); sfx(sound.whoosh); }, 3000);
+      later(() => { op.classList.add("stamped"); sfx(sound.stamp); }, 4600);
+      later(() => scene(3), 6000);
+      [0, 1, 2, 3, 4, 5].forEach((i) => later(() => { op.dataset.c = i + 1; sfx(i % 2 ? sound.stamp : sound.shutter); }, 6000 + i * 1000));
+      later(() => { scene(4); sfx(() => sound.tone(73, 3, "sine", 0.3)); type($(".op-final", op), FINAL, 2200); }, 12000);
+      later(() => dossier(true), 15400);
     };
-    store.get("cl.open", false) ? opened() : lockScreen();
+
+    /* ---------- The dossier ---------- */
+    const dossier = (fresh) => {
+      clear();
+      body.innerHTML = `
+        <div class="cl dz${fresh ? " fresh" : ""}">
+          <article class="dz-doc">
+            <header><span>Operation Thomas</span><span>File T-0001 · Eyes only</span></header>
+            <span class="op-stamp dz-stamp">Declassified</span>
+            <h2>Subject: Thomas</h2>
+            <p class="dz-lede">Compiled from field reports, intercepted playlists and one very long food ranking. ${R(6)} ${R(3)} ${R(8)}.</p>
+            <div class="dz-grid">
+              <figure class="dz-photo"><i class="dz-clip"></i><img src="${esc(PHOTO)}" alt="Thomas"><figcaption>Subject, photographed without his knowledge. Probably.</figcaption></figure>
+              <dl>${FINDINGS.map(([k, v], i) => `<div style="--i:${i}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+            </div>
+            <p class="dz-end"><b>Conclusion.</b> ${esc(FINAL)}</p>
+            <section class="dz-exhibit"><small>Exhibit V</small>${VIDEO ? `<video src="${esc(VIDEO)}" controls playsinline preload="metadata"></video>` : `<div class="dz-tape"><span>Tape not yet recovered.</span></div>`}</section>
+            <footer><button class="dz-replay">Replay briefing</button><button class="dz-lock">Close file</button><span>This document will not self-destruct. It is a website.</span></footer>
+          </article>
+        </div>`;
+      $(".dz-replay", body).onclick = film;
+      $(".dz-lock", body).onclick = () => { store.del("cl.open"); sound.close(); denied(false); };
+      if (fresh) { sfx(sound.stamp); unlock("classified"); }
+    };
+
+    store.get("cl.open", false) ? dossier(false) : denied(true);
   },
 });
