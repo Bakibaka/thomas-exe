@@ -72,7 +72,7 @@ function markup(el) {
   el.innerHTML = `
     <div class="st-pin">
       <canvas class="st-cv" aria-hidden="true"></canvas>
-      <div class="st-intro"><small>Issue Nº 01 — the story so far</small><h2>Ten rooms,<br><em>one person.</em></h2><p>Scroll to fly through every chapter.</p></div>
+      <div class="st-intro"><small>Issue Nº 01 — the story so far</small><h2>Nine rooms,<br><em>one person.</em></h2><p>Scroll to fly through every chapter.</p></div>
       <div class="st-cap" aria-live="polite"><span class="st-no"></span><b class="st-t"></b><small class="st-s"></small><button class="st-go">Open chapter →</button></div>
       <div class="st-prog"><i></i></div>
       <ol class="st-rail">${CH.map((c, i) => `<li><button data-i="${i}" aria-label="${c[1]}"><span>${c[1]}</span></button></li>`).join("")}</ol>

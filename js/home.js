@@ -48,8 +48,8 @@
   ${tile("cinema", "", `<span class="side">Thomas Film Archive</span><span class="txt"><small>◯ Now showing</small><b>The<br>Cinema</b><small>Films, series &amp; characters</small></span><img src="${IMG.cinema}" alt="">`)}
   ${tile("about", "", `<span class="vert">About</span><img src="${esc(portrait)}" alt=""><span class="t"><b>${esc(D.name || "Thomas")}</b><small>${esc(ab.origin || "")}</small></span>`)}
   ${tile("quests", "", `<span class="mani">SIDE<br>QUESTS</span><span class="list">${quests.map((q, i) => `<span><span>${i + 1}</span>${typeof q.title === "string" ? esc(q.title) : "A quest to fill in"}</span>`).join("")}</span>`, 60)}
-  ${tile("classified", "", `<span class="doc">FILE: T-0001<br>SUBJECT: ${esc((D.name || "Thomas").toUpperCase())}<br>STATUS: RESTRICTED<br><br><i style="width:70%"></i><br><i style="width:45%"></i><br><i style="width:60%"></i><br><br><b>CLASSIFIED</b> — hold to scan</span><span class="rs">SECRET</span>`, 120)}
-  ${tile("currently", "", `<span class="c1"><small>Live</small><b>Currently<i>.</i></b></span>${[["Listening", cu.listening?.title], ["Eating", cu.eating?.title], ["Watching", cu.watching?.title], ["Mood", cu.mood]].map(([k, v]) => `<span class="c2"><small>${k}</small><em>${typeof v === "string" ? esc(v) : "To be filled in"}</em></span>`).join("")}`)}
+  ${tile("classified", "", `<span class="doc">FILE: T-0001<br>SUBJECT: ${esc((D.name || "Thomas").toUpperCase())}<br>STATUS: RESTRICTED<br><br><i style="width:70%"></i><br><i style="width:45%"></i><br><i style="width:60%"></i><br><br><b>CLASSIFIED</b> — access denied</span><span class="rs">SECRET</span>`, 120)}
+  ${tile("currently", "", `<span class="c1"><small>Live</small><b>Currently<i>.</i></b></span>${[["Listening", cu.listening?.artist], ["Eating", cu.eating?.title], ["Building", cu.building], ["Mood", cu.mood]].map(([k, v]) => `<span class="c2"><small>${k}</small><em>${typeof v === "string" ? esc(v) : "To be filled in"}</em></span>`).join("")}`)}
 </section>
 <section class="hm-foot">
   <div class="hm-fact" id="hmFact"></div>
