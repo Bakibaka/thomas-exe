@@ -760,40 +760,11 @@
 .wb .split{transform:skewY(calc(var(--fxv,0) * 3deg));transition:transform .1s linear}
 @media (prefers-reduced-motion:reduce){.fx-band{display:none}}
 
-/* ================= Fight Club opening: real fighters as shadows, flying kick into the lens ================= */
-.fc-intro.fc-cage{display:block!important;background:#000!important;overflow:hidden;animation:none!important}
-.fc-cage .cg-light{position:absolute;inset:0;background:radial-gradient(ellipse 34% 50% at 50% 42%,rgba(255,244,228,.75),rgba(255,238,215,.25) 45%,transparent 72%),radial-gradient(ellipse 70% 22% at 50% 96%,rgba(232,57,43,.22),transparent 70%)}
-.fc-cage .cg-oct{position:absolute;inset:0;width:100%;height:100%;animation:cgPush 2.3s cubic-bezier(.4,0,.2,1) both}
-.fc-cage .cg-shots{position:absolute;inset:0}
-.fc-cage .sh{position:absolute;left:50%;bottom:4%;height:80%;width:auto;max-width:92%;object-fit:contain;translate:-50% 0;opacity:0;filter:brightness(0) drop-shadow(-2px -1px 0 rgba(255,236,210,.55)) drop-shadow(2px 0 0 rgba(232,57,43,.6))}
-.fc-cage .sh.on{opacity:1;animation:cgDolly .7s cubic-bezier(.2,.8,.2,1) both}
-.fc-cage .s1.on{animation-name:cgDollyR}.fc-cage .s2{height:72%}.fc-cage .s2.on{animation-name:cgDollyL}
-.fc-cage.hit .cg-shots{animation:cgShake .3s linear}
-.fc-cage .cg-kick{position:absolute;left:50%;top:50%;width:min(60vw,560px);height:auto;opacity:0;translate:-3% -47%;transform-origin:3% 47%;transform:scale(.3);filter:brightness(0) drop-shadow(-2px -1px 0 rgba(255,236,210,.5)) drop-shadow(2px 0 0 rgba(232,57,43,.5))}
-.fc-cage.throw .cg-kick{animation:cgKick .52s cubic-bezier(.75,0,.95,.35) forwards}
-.fc-cage.throw .cg-oct{animation:cgBlur .52s ease-in forwards}
-.fc-cage .cg-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.fc-cage .cg-flash.pop{animation:cgPop .16s ease-out}
-.fc-cage.break .cg-flash{animation:sgFlash .45s ease-out}
-.fc-cage .cg-crack{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.fc-cage .cg-crack path{fill:none;stroke:#f4f4f4;vector-effect:non-scaling-stroke;stroke-width:1.6;stroke-dasharray:400;stroke-dashoffset:400;filter:drop-shadow(0 0 2px rgba(255,255,255,.7))}
-.fc-cage.break .cg-crack{opacity:1}
-.fc-cage.break .cg-crack path{animation:cgCrack .28s cubic-bezier(.1,.7,.2,1) forwards}
-.fc-cage.break{animation:cgShake .42s linear!important}
-.fc-cage.break .cg-kick{animation:none;opacity:1;transform:scale(4.2);filter:brightness(0) blur(2px)}
-.fc-cage.throw .cg-light{animation:cgBack .52s ease-in forwards}
-.fc-cage.out{animation:cgOut .75s cubic-bezier(.6,0,.4,1) forwards!important}
-@keyframes cgPush{from{transform:scale(1)}to{transform:scale(1.12)}}
-@keyframes cgDolly{from{transform:scale(1.12) translateX(2%)}to{transform:scale(1)}}
-@keyframes cgDollyR{from{transform:scale(1.25) translateX(-4%) rotate(-2deg)}to{transform:scale(1.05)}}
-@keyframes cgDollyL{from{transform:scale(1.2) translateX(5%)}to{transform:scale(1.02)}}
-@keyframes cgPop{from{opacity:.55}to{opacity:0}}
-@keyframes cgKick{0%{opacity:1;transform:scale(.35)}100%{opacity:1;transform:scale(4.2)}}
-@keyframes cgBack{0%{opacity:.6}100%{opacity:1;filter:brightness(1.8)}}
-@keyframes cgBlur{to{filter:blur(6px) brightness(.5);transform:scale(1.25)}}
-@keyframes cgCrack{to{stroke-dashoffset:0}}
-@keyframes cgShake{0%,100%{transform:none}20%{transform:translate(-12px,8px)}40%{transform:translate(10px,-6px)}60%{transform:translate(-6px,4px)}80%{transform:translate(3px,-2px)}}
-@keyframes cgOut{0%{opacity:1;transform:none;clip-path:inset(0)}100%{opacity:0;transform:translateY(40px) scale(1.04);clip-path:inset(0 0 100% 0)}}
+/* ================= Fight Club opening: Thomas's animated cage fight ================= */
+.fc-intro.fc-film{display:block!important;background:#0b1418!important;overflow:hidden;animation:none!important;pointer-events:auto!important;cursor:pointer;transition:opacity .6s ease,transform .6s cubic-bezier(.7,0,.3,1)}
+.fc-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fc-film .fc-skip{position:absolute;right:18px;bottom:16px;font:600 11px/1 var(--f-ui,Inter,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;cursor:pointer;backdrop-filter:blur(6px)}
+.fc-film.out{opacity:0;transform:scale(1.06);pointer-events:none!important}
 /* Story dive: camera flies into the screen, then the app opens */
 .st-pin.st-dive .st-cap,.st-pin.st-dive .st-rail{opacity:0!important;transition:opacity .25s}
 .st-pin.st-dive::after{content:"";position:absolute;inset:0;background:#f4efe6;opacity:var(--dv,0);pointer-events:none}

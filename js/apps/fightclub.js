@@ -92,46 +92,19 @@ OS.register({
         <nav class="fc-tabs" role="tablist"></nav>
         <div class="fc-panel"></div>
       </div>`;
-    // Opening: shadows of real fighters trading strikes in the cage, then a flying kick into the lens and the glass cracks
+    // Opening: Thomas's own animated cage fight ("Octagon Ink"), ending in a punch that cracks the lens. Click to skip.
     const intro = $(".fc-intro", body);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) intro.remove();
     else {
-      const cracks = (() => {
-        const cx = 50, cy = 46; let d = "";
-        for (let i = 0; i < 18; i++) {
-          let a = (i / 18) * Math.PI * 2 + Math.random() * 0.3, r = 0;
-          d += `M${cx} ${cy}`;
-          while (r < 80) { r += 4 + Math.random() * 9; a += (Math.random() - 0.5) * 0.35; d += ` L${(cx + Math.cos(a) * r).toFixed(1)} ${(cy + Math.sin(a) * r * 0.8).toFixed(1)}`; }
-        }
-        [6, 13, 22, 34].forEach((rr) => { d += " M"; for (let k = 0; k <= 20; k++) { const a = (k / 20) * Math.PI * 2, j = rr * (0.75 + Math.random() * 0.5); d += `${k ? " L" : ""}${(cx + Math.cos(a) * j).toFixed(1)} ${(cy + Math.sin(a) * j * 0.8).toFixed(1)}`; } });
-        return d;
-      })();
-      const SH = ["spar", "headkick", "bodykick"];
-      intro.classList.add("fc-cage");
-      intro.innerHTML = `
-        <div class="cg-light"></div>
-        <svg class="cg-oct" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs><pattern id="cgMesh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H9M0 0V9" stroke="rgba(255,255,255,.08)" stroke-width="1"/></pattern></defs>
-          <rect x="0" y="0" width="400" height="170" fill="url(#cgMesh)"/>
-          <polygon points="40,220 100,168 300,168 360,220" fill="#141414"/>
-          <path d="M100 168 V30 M300 168 V30 M40 220 V50 M360 220 V50" stroke="#1f1f1f" stroke-width="4"/>
-        </svg>
-        <div class="cg-shots">${SH.map((n, i) => `<img class="sh s${i}" src="assets/fight/${n}.webp" alt="" decoding="async">`).join("")}</div>
-        <img class="cg-kick" src="assets/fight/flyingkick.webp" alt="" decoding="async">
-        <div class="cg-flash"></div>
-        <svg class="cg-crack" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><path d="${cracks}"/></svg>`;
-      const shots = [...intro.querySelectorAll(".sh")], flash = intro.querySelector(".cg-flash");
-      const cut = (i) => {
-        shots.forEach((s, j) => s.classList.toggle("on", j === i));
-        flash.classList.remove("pop"); void flash.offsetWidth; flash.classList.add("pop");
-        i === 1 ? sfx.power() : sfx.jab();
-        if (i > 0) { intro.classList.remove("hit"); void intro.offsetWidth; intro.classList.add("hit"); }
-      };
-      [0, 620, 1180].forEach((t, i) => setTimeout(() => cut(i), t + 120));
-      setTimeout(() => { shots.forEach((s) => s.classList.remove("on")); intro.classList.add("throw"); sfx.whoosh(); }, 1760);
-      setTimeout(() => { intro.classList.add("break"); sfx.slam(); burst(0.5, 0.6, "highpass", 2500); }, 2280);
-      setTimeout(() => intro.classList.add("out"), 2950);
-      setTimeout(() => intro.remove(), 3700);
+      intro.classList.add("fc-film");
+      intro.innerHTML = `<video src="assets/fight/octagon-ink.mp4" poster="assets/fight/octagon-ink.jpg" muted playsinline autoplay preload="auto"></video><button class="fc-skip" type="button">Skip intro</button>`;
+      const v = intro.querySelector("video");
+      let hit = false, done = false;
+      const end = () => { if (done) return; done = true; intro.classList.add("out"); setTimeout(() => intro.remove(), 700); };
+      v.addEventListener("timeupdate", () => { if (!hit && v.currentTime > 6.9) { hit = true; sfx.slam(); burst(0.5, 0.6, "highpass", 2500); } });
+      v.addEventListener("ended", end); v.addEventListener("error", end);
+      intro.addEventListener("click", end);
+      v.play()?.catch(end);
     }
 
     /* ---------- heavy bag ---------- */
