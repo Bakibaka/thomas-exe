@@ -585,6 +585,8 @@
 .cu-lead b{font:400 clamp(38px,4.4cqi,64px)/.95 var(--serif)!important;letter-spacing:-.02em}
 .cu-listen figure,.cu-loc figure{height:clamp(200px,20cqi,290px)}
 .cu-loc figure img{object-position:50% 30%}
+.cu-art{position:relative}.cu-art .cu-artist{object-position:50% 20%}
+.cu-art .cu-cover{position:absolute;right:12px;bottom:12px;width:38%!important;height:auto!important;aspect-ratio:1;box-shadow:0 12px 28px -8px rgba(0,0,0,.55)}
 .cu-c b.serif{font:italic 400 clamp(28px,2.8cqi,40px)/1.05 var(--serif)}
 .cu-eq{display:flex!important;gap:4px;align-items:flex-end;height:46px;margin:14px 0}
 .cu-eq i{width:6px!important;background:var(--ink)!important;border-radius:0!important;animation:cuEq 1s ease-in-out infinite alternate}

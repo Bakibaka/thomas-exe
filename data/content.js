@@ -257,17 +257,24 @@ window.THOMAS = {
      10. CURRENTLY — snapshot of right now
      ================================================================ */
   currently: {
-    updated: null, // e.g. "2026-12-15"
-    listening: { title: P("Song"), by: P("Artist") },
-    watching: { title: P("Show or film"), note: P("Episode / thoughts") },
+    // Edit freely: any field left empty ("" or []) hides its card.
+    updated: "2026-12-16", // YYYY-MM-DD, shown as "Last updated"
+    listening: {
+      artist: "Brent Faiyaz",
+      album: "Wasteland",
+      // Official artist photo + album cover (Deezer CDN). Leave "" to look them up automatically by artist/album.
+      photo: "https://cdn-images.dzcdn.net/images/artist/b8e169149cdba38bbabcb8ec9d0388a8/1000x1000-000000-80-0-0.jpg",
+      cover: "https://cdn-images.dzcdn.net/images/cover/51d0d130671262611c927bd63c192670/1000x1000-000000-80-0-0.jpg",
+    },
     eating: { title: "Cantonese comfort food", note: "And discovering Kuala Lumpur's hidden food gems" },
-    doing: P("What you're doing these days"),
-    location: P("Where you are right now"),
-    reading: P("Book or article"),
-    interests: [P("Current interest"), P("Current interest"), P("Current interest")],
-    discoveries: [P("Favourite recent discovery"), P("Favourite recent discovery")],
-    mood: P("Current mood in a few words"),
+    building: "Thomas.exe",
+    location: "Kuala Lumpur, Malaysia",
+    doing: "Finishing my internship abroad",
+    interests: ["MMA & UFC", "AI & creative technology", "Travelling"],
+    next: "Sri Lanka",
+    mood: "Enjoying life abroad",
   },
+
 };
 
 /* Classified: this is only the PUBLIC shell (teasers + lock).
