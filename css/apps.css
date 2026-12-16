@@ -792,7 +792,7 @@
 .qu-q .ico{width:18px;height:18px;border:2px solid var(--gold);transform:rotate(45deg)}
 .qu-q.done .ico{background:#2a9d8f;border-color:#2a9d8f}
 .qu-q.active .ico{background:var(--gold);animation:pulse2 1.6s infinite}
-.qu-q.locked{opacity:.55}.qu-q.locked .ico{border-color:#777}
+.qu-q.locked,.qu-q.bucket{opacity:.55}.qu-q.locked .ico,.qu-q.bucket .ico{border-color:#777}
 .qu-q .tt{font:600 14px var(--h-quests)}
 .qu-q .pc{font:600 12px var(--body);opacity:.7}
 .qu-ach h4{font:700 14px var(--h-quests);color:var(--gold);margin:0 0 8px}

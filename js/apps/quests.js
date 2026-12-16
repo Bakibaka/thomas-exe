@@ -7,7 +7,7 @@ OS.register({
     const done = Q.filter((q) => q.status === "done").length;
     const xp = Q.reduce((s, q) => s + (q.status === "done" ? (q.type === "main" ? 500 : 150) : q.status === "active" ? Math.round((q.progress || 0) * (q.type === "main" ? 5 : 1.5)) : 0), 0);
     const lvl = 1 + Math.floor(xp / 400), into = (xp % 400) / 4;
-    const MILESTONES = [
+    const MILESTONES = D.questAchievements ? D.questAchievements.map((a) => [a.name, a.desc, a.on]) : [
       ["First blood", "Complete your first quest", done >= 1],
       ["On a roll", "Complete three quests", done >= 3],
       ["Main character", "Complete a main quest", Q.some((q) => q.type === "main" && q.status === "done")],
@@ -28,16 +28,16 @@ OS.register({
           </div></header>
         <ul class="qu-list"></ul>
         <section class="qu-detail" aria-live="polite"></section>
-        <div class="qu-ach">${MILESTONES.map((m) => `<div class="qu-m rv ${m[2] ? "on" : ""}"><small>Milestone${m[2] ? "" : " · Locked"}</small><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}
+        <div class="qu-ach">${MILESTONES.map((m) => `<div class="qu-m rv ${m[2] ? "on" : ""}"><small>${D.questAchievements ? "Achievement" : "Milestone"}${m[2] ? "" : " · Locked"}</small><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}
           <p class="qu-os">System achievements: <b class="qu-osn"></b></p></div>
       </div>`;
     const osn = () => ($(".qu-osn", body).textContent = `${unlocked().size} / ${ACH.length}`);
     osn(); document.addEventListener("tx:ach", osn); win.onClose(() => document.removeEventListener("tx:ach", osn));
-    const STAT = { done: "Completed", active: "In progress", locked: "Upcoming" };
+    const STAT = { done: "Completed", active: "In progress", locked: "Upcoming", bucket: "Bucket list" };
     let filter = "all", cur = Q.findIndex((q) => q.status === "active");
     const list = () => {
       $(".qu-list", body).innerHTML = Q.map((q, i) => ({ q, i })).filter(({ q }) => filter === "all" || q.type === filter)
-        .map(({ q, i }) => `<li><button class="qu-q ${q.status} ${i === cur ? "on" : ""}" data-i="${i}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="tt"><small>${q.type === "main" ? "Main quest" : "Side quest"} · ${STAT[q.status] || q.status}</small>${h(q.title)}</span><span class="pc"><small>${q.status === "locked" ? "Unlocks later" : (q.status === "done" ? 100 : q.progress || 0) + "%"}</small><span class="pr"><i style="width:${q.status === "done" ? 100 : q.status === "locked" ? 0 : q.progress || 0}%"></i></span></span><span class="st">${q.status === "done" ? "Done ✓" : q.status === "locked" ? "Locked" : "Active"}</span></button></li>`).join("");
+        .map(({ q, i }) => `<li><button class="qu-q ${q.status} ${i === cur ? "on" : ""}" data-i="${i}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="tt"><small>${q.type === "main" ? "Main quest" : "Side quest"} · ${STAT[q.status] || q.status}</small>${h(q.title)}</span><span class="pc"><small>${q.status === "locked" ? "Unlocks later" : q.status === "bucket" ? "Someday" : (q.status === "done" ? 100 : q.progress || 0) + "%"}</small><span class="pr"><i style="width:${q.status === "done" ? 100 : q.status === "locked" || q.status === "bucket" ? 0 : q.progress || 0}%"></i></span></span><span class="st">${q.status === "done" ? "Done ✓" : q.status === "locked" ? "Locked" : q.status === "bucket" ? "Bucket list" : "Active"}</span></button></li>`).join("");
       $$(".qu-q", body).forEach((b) => (b.onclick = () => { cur = +b.dataset.i; sound.tone(660, 0.1, "triangle", 0.2); sound.tone(990, 0.15, "triangle", 0.15, 0.06); unlock("quest"); list(); detail(); $(".qu-detail", body).scrollIntoView({ behavior: "smooth", block: "nearest" }); }));
     };
     const detail = () => {
@@ -50,7 +50,7 @@ OS.register({
         <h4>Objectives</h4>
         <ul class="qu-obj">${(q.steps || []).map((s) => `<li class="${q.status === "done" ? "ok" : ""}">${h(s)}</li>`).join("")}</ul>
         <h4>Reward</h4><p class="qu-rew">${h(q.reward)}</p>
-        ${q.status === "done" ? `<div class="qu-seal">Completed</div>` : q.status === "locked" ? `<div class="qu-lock">Unlocks later</div>` : ""}
+        ${q.status === "done" ? `<div class="qu-seal">Completed</div>` : q.status === "locked" ? `<div class="qu-lock">Unlocks later</div>` : q.status === "bucket" ? `<div class="qu-lock">On the bucket list</div>` : ""}
       </div>`;
       d.firstElementChild.animate([{ opacity: 0, transform: "translateY(10px) rotate(-1deg)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" });
     };
