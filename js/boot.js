@@ -15,7 +15,7 @@ const BIOS = () => {
     [`Uptime: ${age ? age + " years" : "classified"}`, ""],
     ["Memory test: 86,000,000,000 neurons ", "OK"],
     ["Detecting peripherals: eyes [2] ears [2] heart [1] ", "OK"],
-    ["Mounting /memories ............ ", "OK"],
+    ["Mounting /fightclub ........... ", "OK"],
     ["Mounting /dreams .............. ", "OK"],
     ["Loading personality.dll ....... ", "OK"],
     ["Loading sense_of_humour.sys ... ", "OK"],
