@@ -180,21 +180,21 @@ window.THOMAS = {
      ================================================================ */
   cinema: {
     films: [
-      { title: P("Favourite film #1"), year: null, rating: null, review: P("Your short review"), genre: P("Genre") },
-      { title: P("Favourite film #2"), year: null, rating: null, review: P("Review"), genre: P("Genre") },
-      { title: P("Favourite film #3"), year: null, rating: null, review: P("Review"), genre: P("Genre") },
-      { title: P("Favourite film #4"), year: null, rating: null, review: P("Review"), genre: P("Genre") },
-      { title: P("Favourite film #5"), year: null, rating: null, review: P("Review"), genre: P("Genre") },
+      { title: "The Odyssey", year: 2026, rating: 9, review: "Kept me intrigued from start to finish.", genre: "Epic adventure" },
+      { title: "Star Wars: Revenge of the Sith", year: 2005, rating: 9, review: "This one is simply my childhood.", genre: "Sci-fi" },
+      { title: "What Happens in Vegas", year: 2008, rating: 9, review: "Just really, really funny.", genre: "Romantic comedy" },
     ],
     series: [
-      { title: P("Favourite series #1"), seasons: null, rating: null, review: P("Review") },
-      { title: P("Favourite series #2"), seasons: null, rating: null, review: P("Review") },
-      { title: P("Favourite series #3"), seasons: null, rating: null, review: P("Review") },
+      { title: "From", seasons: null, rating: 10, review: P("Review") },
+      { title: "Avatar: The Last Airbender", seasons: 3, rating: 10, review: P("Review") },
+      { title: "Avatar: Seven Havens", seasons: null, rating: 10, review: "Currently watching." },
+      { title: "Rick and Morty", seasons: null, rating: 10, review: P("Review") },
+      { title: "Snowfall", seasons: 6, rating: 10, review: P("Review") },
     ],
     characters: [
-      { name: P("Favourite character"), from: P("Film/series"), quote: P("Iconic quote") },
-      { name: P("Favourite character"), from: P("Film/series"), quote: P("Iconic quote") },
-      { name: P("Favourite character"), from: P("Film/series"), quote: P("Iconic quote") },
+      { name: "Uncle Iroh", from: "Avatar: The Last Airbender", quote: "Pride is not the opposite of shame, but its source." },
+      { name: "Zuko", from: "Avatar: The Last Airbender", quote: "That's rough, buddy." },
+      { name: "Aang", from: "Avatar: The Last Airbender", quote: "When we hit our lowest point, we are open to the greatest change." },
     ],
     watchlist: [P("Watchlist title"), P("Watchlist title"), P("Watchlist title"), P("Watchlist title")],
     // Pool for the "Roll the reel" random recommendation. Leave empty to use films + series.
