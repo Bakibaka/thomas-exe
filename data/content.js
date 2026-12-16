@@ -229,15 +229,28 @@ window.THOMAS = {
 
   /* ================================================================
      8. SIDE QUESTS
-     status: "done" | "active" | "locked"   progress: 0–100
+     status: "done" | "active" | "locked" | "bucket"   progress: 0–100
      type:   "main" | "side"
      ================================================================ */
   quests: [
-    { title: P("Main quest / big life goal"), type: "main", status: "active", progress: 0, reward: P("Reward"), steps: [P("Objective"), P("Objective")] },
-    { title: P("Main quest / ambition"), type: "main", status: "locked", progress: 0, reward: P("Reward"), steps: [P("Objective")] },
-    { title: P("Side quest / bucket list item"), type: "side", status: "done", progress: 100, reward: P("Reward"), steps: [P("Objective")] },
-    { title: P("Side quest / bucket list item"), type: "side", status: "active", progress: 0, reward: P("Reward"), steps: [P("Objective")] },
-    { title: P("Side quest / bucket list item"), type: "side", status: "locked", progress: 0, reward: P("Reward"), steps: [P("Objective")] },
+    { title: "Build a life in Asia", type: "main", status: "active", progress: 60, reward: "A home on the other side of the world", steps: ["Move abroad", "Settle in Kuala Lumpur", "Make it feel like home"] },
+    { title: "Complete my International Business degree", type: "main", status: "active", progress: 70, reward: "A diploma and a ticket to anywhere", steps: ["Pass every block", "Study a semester in Asia", "Graduate"] },
+    { title: "Build an international career", type: "main", status: "active", progress: 20, reward: "Work that takes me around the world", steps: ["Gain international experience", "Land a job abroad"] },
+    { title: "Live and work abroad", type: "side", status: "done", progress: 100, reward: "Beyond Borders", steps: ["Move abroad", "Start working there"] },
+    { title: "Visit 20 countries", type: "side", status: "active", progress: 65, reward: "A very full passport", steps: ["13 / 20 countries visited"] },
+    { title: "Explore Sri Lanka", type: "side", status: "locked", progress: 0, reward: "Tea fields and coastlines", steps: ["Plan the trip", "Go"] },
+    { title: "Study abroad for a semester in Asia", type: "side", status: "locked", progress: 0, reward: "A semester to remember", steps: ["Get accepted", "Pack my bags"] },
+    { title: "Attend a live UFC event", type: "side", status: "bucket", progress: 0, reward: "Seeing it from cageside", steps: ["Get tickets", "Be there live"] },
+    { title: "Train MMA in another country", type: "side", status: "bucket", progress: 0, reward: "New gym, new lessons", steps: ["Find a gym abroad", "Train there"] },
+    { title: "Build Thomas.exe", type: "side", status: "active", progress: 80, reward: "The Builder", steps: ["Design the OS", "Build every app", "Go live"] },
+    { title: "Go on a solo backpacking trip", type: "side", status: "bucket", progress: 0, reward: "Just me and a backpack", steps: ["Pick a route", "Go solo"] },
+  ],
+  // Real-life achievements shown in the Side Quests sidebar. on: false = not unlocked yet
+  questAchievements: [
+    { name: "The Fighter", desc: "11 years of MMA experience", on: true },
+    { name: "The Explorer", desc: "Visited 13 countries", on: true },
+    { name: "Beyond Borders", desc: "Moved abroad", on: true },
+    { name: "The Builder", desc: "Built my own interactive website", on: false },
   ],
 
   /* ================================================================
