@@ -17,10 +17,9 @@ Everything personal lives in **`data/content.js`**.
 - Globe: add countries to `world.visited` using the names the globe uses
   (e.g. "Netherlands", "United States of America", "United Kingdom").
 
-## Private stuff (Classified app)
-Copy `data/classified.example.js` to `data/classified.local.js` and fill it in.
-That file is in `.gitignore`, so it never ends up on GitHub or the public site.
-The public site only shows teasers.
+## Classified app
+An easter egg: it always says ACCESS DENIED. The code (THO + MAS + 404) is spread
+over About Me, Currently and the Terminal and opens a joke screen. Nothing private.
 
 ## Folder map
 ```

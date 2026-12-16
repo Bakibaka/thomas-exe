@@ -135,7 +135,7 @@ OS.register({
       ["homework_FINAL_final_v7.docx", "There was never a final version."],
       ["New Folder (3)", "Empty. Like New Folder (1) and (2)."],
       ["ideas_at_3am.txt", "Some ideas should stay at 3am."],
-      ["password_hint.txt", "Fragments live in: a character, a polaroid, a terminal."],
+      ["password_hint.txt", "Fragments live in: a character, a location, a terminal."],
     ];
     body.innerHTML = `<div class="bn"><div class="bn-list">${items.map(([n], i) => `<button class="bn-f" data-i="${i}"><span class="ic"></span>${esc(n)}</button>`).join("")}</div><p class="bn-msg">Double-click a file to peek.</p><button class="bn-empty">Empty bin</button></div>`;
     $$(".bn-f", body).forEach((b) => (b.ondblclick = b.onclick = () => { sound.click(); $(".bn-msg", body).textContent = items[b.dataset.i][1]; }));

@@ -103,7 +103,7 @@ const ACH = [
   ["bin", "Dumpster Diver", "Look through the recycle bin.", true],
   ["context", "Right Click Energy", "Find the desktop's context menu.", true],
   ["shutdown", "Have You Tried Turning It Off", "Shut down and reboot.", true],
-  ["classified", "Clearance Granted", "Unlock the Classified folder.", true],
+  ["classified", "You Know Too Much", "Crack Operation Thomas.", true],
   ["all", "100% Thomas", "Unlock every other achievement.", true],
 ];
 let unlocked = new Set(store.get("ach", []));
