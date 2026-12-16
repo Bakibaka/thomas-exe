@@ -910,19 +910,6 @@
 .cu-chips>span{padding:6px 12px;border-radius:999px;background:rgba(0,209,178,.15);opacity:1}
 .cu-disc{grid-column:span 2}
 .cu-disc ol{margin:6px 0 0;padding-left:20px;font-weight:600}
-.cu-listen{grid-row:span 2;justify-content:flex-end;min-height:280px}
-.cu-artist{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:.55;-webkit-mask:linear-gradient(transparent,#000 75%);mask:linear-gradient(transparent,#000 75%);pointer-events:none}
-.cu-artist:not([src]){display:none}
-.cu-np{position:relative}
-.cu-listen small{position:absolute;top:16px;left:16px}
-.cu-np{display:flex;gap:14px;align-items:flex-end}
-.cu-cover{width:96px;height:96px;flex:none;border-radius:10px;object-fit:cover;box-shadow:0 10px 24px -6px rgba(0,0,0,.6);background:#04342c}
-.cu-np b{font-size:24px;display:block}.cu-np span{opacity:.8;font-size:14px}
-.cu-np .cu-eq{height:28px;margin:8px 0 0}
-.cu-bar{height:8px;border-radius:9px;background:rgba(0,209,178,.18);margin-top:auto;overflow:hidden}
-.cu-bar i{display:block;height:100%;width:80%;background:var(--cu2);border-radius:9px;animation:charge 3s ease-in-out infinite}
-.cu-next{background:linear-gradient(135deg,#ffd23f,#ff9f1c)!important;color:#3a2600}
-.cu-next small{color:#5c3d00}
 
 /* ============ SETTINGS ============ */
 .se{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:100%}
