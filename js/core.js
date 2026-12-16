@@ -308,7 +308,7 @@ const bindWindow = (id, w) => {
 };
 
 /* ---------- Desktop icons ---------- */
-const MAIN_APPS = ["fightclub", "world", "food", "music", "cinema", "memories", "about", "quests", "classified", "currently"];
+const MAIN_APPS = ["fightclub", "world", "food", "music", "cinema", "about", "quests", "classified", "currently"];
 const DESK = [...MAIN_APPS, "settings", "bin"];
 const renderIcons = (cascade) => {
   const box = $("#icons");

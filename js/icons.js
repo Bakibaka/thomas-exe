@@ -41,9 +41,6 @@ window.TX_ICONS = {
      <path d="M12 10c3 14 3 30 0 46M52 10c-3 14-3 30 0 46" stroke="#7a0610" stroke-width="2" fill="none"/>
      <path d="M32 20l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7-5.4-4.6 7-.6z" fill="#ffd23f"/>
      <rect x="4" y="3" width="56" height="8" rx="4" fill="#ffd23f" opacity=".9"/>`),
-  memories: tile("me", "#a7d8c8", "#5ba08e",
-    `<g transform="rotate(-10 30 34)"><rect x="12" y="16" width="26" height="31" rx="1.5" fill="#fff"/><rect x="15" y="19" width="20" height="19" fill="#ffb4a2"/><circle cx="29" cy="25" r="3" fill="#fff3b0"/><path d="M15 38l7-8 5 5 3-3 5 6z" fill="#e5989b"/></g>
-     <g transform="rotate(12 40 32)"><rect x="28" y="14" width="24" height="29" rx="1.5" fill="#fff"/><rect x="31" y="17" width="18" height="17" fill="#6d6875"/><path d="M31 34l6-6 4 4 3-3 5 5z" fill="#b5838d"/></g>`),
   about: tile("ab", "#9b5de5", "#3a0ca3",
     `<g shape-rendering="crispEdges" fill="#ffd6a5">
       <rect x="24" y="14" width="16" height="4" fill="#2b1b0e"/><rect x="22" y="18" width="20" height="4" fill="#2b1b0e"/>

@@ -44,7 +44,7 @@ OS.register({
         const v = $("#clpw", body).value.trim().toUpperCase().replace(/\s|-/g, "");
         if (hash(v) === KEY) { store.set("cl.open", true); sound.coin(); unlock("classified"); opened(); return; }
         tries++; sound.error();
-        const msgs = ["Access denied.", "Still no.", "Hint: three fragments. One per app. Poke around.", "Try the About Me character. And the back of a polaroid. And the terminal.", "Are you even trying?"];
+        const msgs = ["Access denied.", "Still no.", "Hint: three fragments. One per app. Poke around.", "Try the About Me character. And where I am right now. And the terminal.", "Are you even trying?"];
         $(".cl-msg", body).textContent = msgs[Math.min(tries - 1, msgs.length - 1)];
         win.el.classList.remove("shake"); void win.el.offsetWidth; win.el.classList.add("shake");
       };

@@ -31,7 +31,7 @@
     <h1 class="hm-mast"><span class="split">${esc(D.name || "Thomas")}</span><span class="hm-exe split">.exe</span></h1>
     <ol class="hm-idx">${main.map((id, i) => `<li class="rv" data-d="${300 + i * 50}"><button class="icon" data-id="${id}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(OS.appTitle(id))}</button></li>`).join("")}</ol>
     <div class="hm-dek">
-      <p class="hm-lead rv">Fighter, builder, eater, traveller. Ten rooms, one person.</p>
+      <p class="hm-lead rv">Fighter, builder, eater, traveller. Nine rooms, one person.</p>
       <div class="rv" data-d="120"><h4>In this issue</h4><p>${fc.profile?.years ? `${fc.profile.years} years at ${esc(fc.profile.gym || "the gym")}. ` : ""}${w.visited?.length ? `${w.visited.length} countries. ` : ""}${f.dishes?.[0] ? `The best ${esc(f.dishes[0].name.split(" with ")[0].toLowerCase())} alive. ` : ""}A turntable that never stops.</p></div>
     </div>
   </div>
@@ -39,14 +39,13 @@
 </section>
 <div class="hm-mq" aria-hidden="true"><div>${[0, 1].map(() => main.map((id) => `${esc(OS.appTitle(id))} ✺ `).join("")).join("")}</div></div>
 <section class="hm-story" aria-label="The story so far: every chapter in 3D"></section>
-<div class="hm-toc-h rv"><h2>Contents</h2><p>Ten chapters, each designed as its own publication. The operating system stays out of the way; the work does the talking.</p></div>
+<div class="hm-toc-h rv"><h2>Contents</h2><p>Nine chapters, each designed as its own publication. The operating system stays out of the way; the work does the talking.</p></div>
 <section class="hm-grid">
   ${tile("fightclub", "", `<img src="${IMG.fight}" alt=""><span class="big">FIGHT</span><span class="t"><b>Fight<br>Club</b><small>Main event${fc.profile?.years ? ` · ${fc.profile.years} years` : ""} · ${esc((fc.profile?.disciplines || []).join(" & "))}</small></span>`)}
   ${tile("world", "", `<img class="pl" style="left:6%;top:12%;--r:-6deg" src="${IMG.w1}" alt=""><img class="pl" style="left:38%;top:8%;--r:5deg" src="${IMG.w2}" alt=""><img class="pl" style="left:66%;top:16%;--r:-2deg" src="${esc(portrait)}" alt=""><span class="stamp">ADMITTED<br>${w.visited?.length || 0} COUNTRIES</span><span class="t"><b>My World</b><small>A personal travel archive</small></span>`, 60)}
   ${tile("food", "", `<span class="t"><span class="cjk">美食档案</span><b>Food<br>Archives</b><small>Eaten, rated, remembered</small></span><img src="${IMG.food}" alt="">`, 120)}
   ${tile("music", "", `<img src="${IMG.vinyl}" alt=""><span class="now">Now on the platter<em>${txt(rec.album, "Your record")}</em>${txt(rec.artist)}${rec.year ? ` · ${rec.year}` : ""}<br>Side A · 33⅓ rpm</span><span class="t"><b>In<br>Rotation</b></span>`, 60)}
   ${tile("cinema", "", `<span class="side">Thomas Film Archive</span><span class="txt"><small>◯ Now showing</small><b>The<br>Cinema</b><small>Films, series &amp; characters</small></span><img src="${IMG.cinema}" alt="">`)}
-  ${tile("memories", "", `<span class="sheet">${IMG.roll.map((s) => `<img src="${s}" alt="">`).join("")}<i></i></span><span class="t"><b>Memories</b></span>`, 120)}
   ${tile("about", "", `<span class="vert">About</span><img src="${esc(portrait)}" alt=""><span class="t"><b>${esc(D.name || "Thomas")}</b><small>${esc(ab.origin || "")}</small></span>`)}
   ${tile("quests", "", `<span class="mani">SIDE<br>QUESTS</span><span class="list">${quests.map((q, i) => `<span><span>${i + 1}</span>${typeof q.title === "string" ? esc(q.title) : "A quest to fill in"}</span>`).join("")}</span>`, 60)}
   ${tile("classified", "", `<span class="doc">FILE: T-0001<br>SUBJECT: ${esc((D.name || "Thomas").toUpperCase())}<br>STATUS: RESTRICTED<br><br><i style="width:70%"></i><br><i style="width:45%"></i><br><i style="width:60%"></i><br><br><b>CLASSIFIED</b> — hold to scan</span><span class="rs">SECRET</span>`, 120)}

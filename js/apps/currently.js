@@ -21,7 +21,7 @@ OS.register({
             <article class="cu-c cu-watch"><small>Watching</small><b>${h(C.watching?.title)}</b><span>${h(C.watching?.note)}</span></article>
           </div>
           <div class="cu-col">
-            <article class="cu-c cu-loc"><small>Location</small><figure><img src="assets/photos/about.jpg" alt=""></figure><b>${h(C.location)}</b></article>
+            <article class="cu-c cu-loc" title="Ping"><small>Location</small><figure><img src="assets/photos/about.jpg" alt=""></figure><b>${h(C.location)}</b></article>
             <article class="cu-c cu-read"><small>Reading</small><b class="serif">${h(C.reading)}</b></article>
           </div>
         </div>
@@ -35,6 +35,7 @@ OS.register({
     const dt = $(".cu-date", body); if (dt) dt.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + " · Local time";
     const tick = () => { const el = $(".cu-clock", body); if (el) el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); };
     tick(); const iv = setInterval(tick, 1000); win.onClose(() => clearInterval(iv));
+    let pings = 0; $(".cu-loc", body).onclick = () => { sound.tone(1600, 0.05, "sine", 0.06); if (++pings === 3) $(".cu-loc b", body).innerHTML = `<span class="frag">fragment 2/3: <b>MAS</b></span>`; };
     $$(".cu-c", body).forEach((c, i) => { c.style.setProperty("--i", i); c.addEventListener("pointerenter", () => sound.tone(1200 + i * 90, 0.04, "sine", 0.05)); });
   },
 });

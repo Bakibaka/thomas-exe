@@ -13,7 +13,6 @@ const CH = [
   ["food", "Food Archives", "Eaten, rated, remembered", "--h-food", "FOOD"],
   ["music", "In Rotation", "Side A, always spinning", "--h-music", "VINYL"],
   ["cinema", "The Cinema", "Now showing", "--h-cinema", "CINEMA"],
-  ["memories", "Memories", "Contact sheet, roll 24", "--h-memories", "Memories"],
   ["about", "About Me", "Profile, fashion issue", "--h-about", "About"],
   ["quests", "Side Quests", "Things I want to do", "--h-quests", "QUESTS"],
   ["classified", "Classified", "Clearance level: you", "--h-classified", "SECRET"],

@@ -202,31 +202,6 @@ window.THOMAS = {
   },
 
   /* ================================================================
-     6. MEMORIES
-     ================================================================ */
-  memories: {
-    polaroids: [
-      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
-      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
-      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
-      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
-      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
-      { photo: null, caption: P("Polaroid caption"), date: P("Date") },
-    ],
-    albums: [
-      { title: P("Album: friends"), photos: [null, null, null, null] },
-      { title: P("Album: family"), photos: [null, null, null, null] },
-      { title: P("Album: travel"), photos: [null, null, null, null] },
-    ],
-    timeline: [
-      { year: P("Year"), title: P("Memorable moment"), text: P("What happened") },
-      { year: P("Year"), title: P("Memorable moment"), text: P("What happened") },
-      { year: P("Year"), title: P("Memorable moment"), text: P("What happened") },
-      { year: P("Year"), title: P("Memorable moment"), text: P("What happened") },
-    ],
-  },
-
-  /* ================================================================
      7. ABOUT ME — character profile
      stats: 0–100. null = not filled in yet
      ================================================================ */

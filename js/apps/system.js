@@ -34,7 +34,7 @@ OS.register({
         <div class="se-ach">${ACH.map(([id, n, d, secret]) => { const on = unlocked().has(id); return `<div class="se-a ${on ? "on" : ""}"><span class="tr"></span><div><b>${on || !secret ? esc(n) : "Secret achievement"}</b><small>${on || !secret ? esc(d) : "Keep exploring."}</small></div></div>`; }).join("")}</div>`,
       About: () => `
         <div class="se-about"><div class="se-logo">T</div><div><h2>Thomas.exe</h2><p>Version 1.0 · build ${new Date().getFullYear()}</p></div></div>
-        <dl class="se-dl"><dt>Owner</dt><dd>${esc(D.name || "Thomas")}</dd><dt>Processor</dt><dd>1× brain</dd><dt>Memory</dt><dd>See Memories</dd><dt>Storage</dt><dd>99% memories</dd><dt>Content file</dt><dd><code>data/content.js</code></dd></dl>
+        <dl class="se-dl"><dt>Owner</dt><dd>${esc(D.name || "Thomas")}</dd><dt>Processor</dt><dd>1× brain</dd><dt>Memory</dt><dd>Selective</dd><dt>Storage</dt><dd>99% memories</dd><dt>Content file</dt><dd><code>data/content.js</code></dd></dl>
         <p class="se-p">Tip: right-click the desktop. Try typing on it. Old cheat codes still work.</p>`,
     };
     body.innerHTML = `<div class="se"><nav class="se-nav">${Object.keys(SECTIONS).map((k) => `<button data-s="${k}">${k}</button>`).join("")}</nav><div class="se-main"></div></div>`;
