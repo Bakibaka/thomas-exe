@@ -17,8 +17,6 @@
 
    Private stuff
    - Do NOT put secrets here: this file is public once the site is online.
-   - Classified content goes in data/classified.local.js (see that
-     folder's README). That file is git-ignored and never published.
    ===================================================================== */
 
 const P = (label) => ({ ph: label });
@@ -270,15 +268,3 @@ window.THOMAS = {
   },
 };
 
-/* Classified: this is only the PUBLIC shell (teasers + lock).
-   The real content belongs in data/classified.local.js, which is never published. */
-window.THOMAS_CLASSIFIED_PUBLIC = {
-  hint: "The answer is hidden somewhere in this OS.",
-  files: [
-    { id: "f1", title: "PHOTO_0001.jpg", kind: "photo", teaser: "Exhibit A" },
-    { id: "f2", title: "inside_jokes.txt", kind: "text", teaser: "Context not included" },
-    { id: "f3", title: "the_incident.log", kind: "story", teaser: "We don't talk about it" },
-    { id: "f4", title: "PHOTO_0002.jpg", kind: "photo", teaser: "Exhibit B" },
-    { id: "f5", title: "do_not_open.zip", kind: "text", teaser: "You were warned" },
-  ],
-};
