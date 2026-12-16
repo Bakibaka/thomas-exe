@@ -26,7 +26,7 @@ const store = {
 };
 
 /* ---------- Settings ---------- */
-const settings = Object.assign({ mode: "auto", wallpaper: "neural", accent: "#ff4f3a", sound: true, volume: 0.5, boot: "full", motion: "auto" }, store.get("settings", {}));
+const settings = Object.assign({ mode: "auto", wallpaper: "midnight", accent: "#ff4f3a", sound: true, volume: 0.5, boot: "full", motion: "auto" }, store.get("settings", {}));
 const saveSettings = () => store.set("settings", settings);
 
 /* ---------- Sound: tiny WebAudio synth, no files ---------- */
@@ -173,22 +173,22 @@ const open = (id, opts = {}) => {
   el.dataset.id = id;
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", def.title);
-  const vw = innerWidth, vh = innerHeight - 56;
-  const W = Math.min(def.w || 760, vw - 24), H = Math.min(def.h || 520, vh - 24);
+  const vw = innerWidth, vh = $("#desktop").clientHeight || innerHeight - 120;
+  const W = Math.min(Math.max(def.w || 760, 1120), vw - 48, 1360), H = Math.min(Math.max(def.h || 520, 760), vh - 24);
   const n = Object.keys(wins).length;
   const x = clamp(opts.x ?? (vw - W) / 2 + (n % 5) * 28 - 56, 8, vw - W - 8);
   const y = clamp(opts.y ?? (vh - H) / 2 + (n % 5) * 24 - 40, 8, vh - H - 8);
   Object.assign(el.style, { left: x + "px", top: y + "px", width: W + "px", height: H + "px" });
   el.innerHTML = `
     <header class="tb">
+      <div class="tb-btns">
+        <button class="b-x" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button class="b-min" aria-label="Minimise"><svg viewBox="0 0 12 12"><path d="M3 6h6" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button class="b-max" aria-label="Maximise"><svg viewBox="0 0 12 12"><path d="M4 8V4h4M8 4v4H4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
       <span class="tb-ic">${window.TX_ICONS?.[id] || ""}</span>
       <span class="tb-t">${esc(def.title)}</span>
       <span class="tb-sub">${esc(def.sub || "")}</span>
-      <div class="tb-btns">
-        <button class="b-min" aria-label="Minimise"><svg viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <button class="b-max" aria-label="Maximise"><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <button class="b-x" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      </div>
     </header>
     <div class="wb"></div>
     <div class="rz" aria-hidden="true"></div>`;
@@ -218,6 +218,8 @@ const open = (id, opts = {}) => {
   sound.open();
 
   try { def.render($(".wb", el), w, opts); } catch (e) { console.error(e); $(".wb", el).innerHTML = `<p style="padding:20px">This app crashed. Check the console.</p>`; }
+  window.TX_SIG?.(id, $(".wb", el), w);
+  try { window.TX_SCROLLFX?.attach(id, $(".wb", el), w); } catch (e) { console.warn(e); }
 
   if (def.counts !== false) {
     opened.add(id); store.set("opened", [...opened]);
@@ -310,22 +312,22 @@ const MAIN_APPS = ["fightclub", "world", "food", "music", "cinema", "about", "qu
 const DESK = [...MAIN_APPS, "settings", "bin"];
 const renderIcons = (cascade) => {
   const box = $("#icons");
-  box.innerHTML = DESK.filter((id) => apps[id]).map((id, i) => `
+  if (window.TX_HOME) {
+    box.innerHTML = window.TX_HOME(DESK.filter((id) => apps[id]));
+    const slot = $("#hmFact", box); if (slot) slot.append($("#widget"));
+    const nav = $("#mbNav");
+    if (nav) { nav.innerHTML = MAIN_APPS.filter((id) => apps[id]).map((id) => `<button data-id="${id}">${esc(apps[id].label || apps[id].title)}</button>`).join(""); $$("button", nav).forEach((b) => (b.onclick = () => { sound.click(); open(b.dataset.id); })); }
+  } else box.innerHTML = DESK.filter((id) => apps[id]).map((id, i) => `
     <button class="icon" role="listitem" data-id="${id}" style="--i:${i}">
       <span class="ic">${window.TX_ICONS?.[id] || ""}</span>
       <span class="il">${esc(apps[id].label || apps[id].title)}</span>
     </button>`).join("");
   if (cascade) { box.classList.remove("cascade"); void box.offsetWidth; box.classList.add("cascade"); }
   $$(".icon", box).forEach((b) => {
-    b.addEventListener("click", (e) => {
-      sound.click();
-      $$(".icon").forEach((x) => x.classList.toggle("sel", x === b));
-      if (matchMedia("(pointer: coarse)").matches || mobile()) open(b.dataset.id, { from: b });
-    });
-    b.addEventListener("dblclick", () => open(b.dataset.id, { from: b }));
-    b.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); open(b.dataset.id, { from: b }); } });
+    b.addEventListener("click", () => { sound.click(); open(b.dataset.id, { from: b }); });
   });
 };
+const appTitle = (id) => apps[id]?.title || id;
 
 /* ---------- Random fact widget ---------- */
 let factsRead = store.get("factsRead", 0);
@@ -491,5 +493,5 @@ const startShell = () => {
 };
 
 /* ---------- Public API ---------- */
-window.OS = { D, $, $$, esc, h, t, isPh, rand, clamp, store, settings, saveSettings, sound, unlock, unlocked: () => unlocked, ACH, toast, register, open, close, focus, minimise, apps, wins, applyMode, toggleMode, startShell, renderIcons, reduced, mobile, MAIN_APPS, resetAchievements() { unlocked = new Set(); store.set("ach", []); opened = new Set(); store.set("opened", []); factsRead = 0; store.set("factsRead", 0); } };
+window.OS = { appTitle, D, $, $$, esc, h, t, isPh, rand, clamp, store, settings, saveSettings, sound, unlock, unlocked: () => unlocked, ACH, toast, register, open, close, focus, minimise, apps, wins, applyMode, toggleMode, startShell, renderIcons, reduced, mobile, MAIN_APPS, resetAchievements() { unlocked = new Set(); store.set("ach", []); opened = new Set(); store.set("opened", []); factsRead = 0; store.set("factsRead", 0); } };
 })();

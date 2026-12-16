@@ -3,6 +3,7 @@
 const { settings, saveSettings, unlock, reduced } = OS;
 const wall = document.getElementById("wall");
 const LIST = [
+  { id: "midnight", name: "Midnight", desc: "Quiet dark glow. The calm default." },
   { id: "neural", name: "Neural", desc: "Thoughts firing between neurons" },
   { id: "synth", name: "Horizon", desc: "Retro grid racing into a sunset" },
   { id: "aurora", name: "Aurora", desc: "Slow drifting colour fields" },
@@ -105,10 +106,11 @@ const WALLS = {
     return stop;
   },
   solid() { return () => {}; },
+  midnight() { return () => {}; },
 };
 
 const set = (id, user) => {
-  if (!WALLS[id]) id = "neural";
+  if (!WALLS[id]) id = "midnight";
   stop(); wall.innerHTML = ""; wall.dataset.w = id;
   stop = WALLS[id]();
   if (user && settings.wallpaper !== id) unlock("decor");

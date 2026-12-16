@@ -16,16 +16,20 @@ OS.register({
     ];
     body.innerHTML = `
       <div class="qu">
-        <aside class="qu-side">
-          <div class="qu-lvl"><div class="qu-badge"><small>Level</small><b>${lvl}</b></div><div><small>${xp} XP</small><div class="qu-xp"><i style="--v:${into}%"></i></div><small>${400 - (xp % 400)} XP to next level</small></div></div>
+        <section class="qu-hero">
+          <h1 class="qu-big split"><span>Things</span><span class="b2">I want</span><span>to do.</span></h1>
+          <div class="qu-lvl" aria-label="Level ${lvl}"><div class="qu-badge"><b>${lvl}</b>${[1, 2, 3, 4].map((n) => `<i class="d${n}">${n}</i>`).join("")}</div></div>
+          <p class="qu-mani">A personal manifesto. <em>Main quests</em> are the big life goals, <em>side quests</em> are the bucket list. Progress is tracked, rewards are earned.</p>
+          <div class="qu-pts"><small>Progress — ${xp % 400} of 400 points · ${xp} total</small><div class="qu-xp"><i style="--v:${into}%"></i></div></div>
+        </section>
+        <header class="qu-qh"><h2 class="split">Quest log</h2>
           <div class="qu-filter" role="group" aria-label="Filter">
             ${["all", "main", "side"].map((f) => `<button data-f="${f}" aria-pressed="${f === "all"}">${f === "all" ? "All quests" : f === "main" ? "Main quests" : "Side quests"}</button>`).join("")}
-          </div>
-          <ul class="qu-list"></ul>
-          <div class="qu-ach"><h4>${D.questAchievements ? "Achievements" : "Milestones"}</h4>${MILESTONES.map((m) => `<div class="qu-m ${m[2] ? "on" : ""}"><span class="gem"></span><div><b>${m[0]}</b><small>${m[1]}</small></div></div>`).join("")}
-            <p class="qu-os">System achievements: <b class="qu-osn"></b></p></div>
-        </aside>
+          </div></header>
+        <ul class="qu-list"></ul>
         <section class="qu-detail" aria-live="polite"></section>
+        <div class="qu-ach">${MILESTONES.map((m) => `<div class="qu-m rv ${m[2] ? "on" : ""}"><small>${D.questAchievements ? "Achievement" : "Milestone"}${m[2] ? "" : " · Locked"}</small><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}
+          <p class="qu-os">System achievements: <b class="qu-osn"></b></p></div>
       </div>`;
     const osn = () => ($(".qu-osn", body).textContent = `${unlocked().size} / ${ACH.length}`);
     osn(); document.addEventListener("tx:ach", osn); win.onClose(() => document.removeEventListener("tx:ach", osn));
@@ -33,8 +37,8 @@ OS.register({
     let filter = "all", cur = Q.findIndex((q) => q.status === "active");
     const list = () => {
       $(".qu-list", body).innerHTML = Q.map((q, i) => ({ q, i })).filter(({ q }) => filter === "all" || q.type === filter)
-        .map(({ q, i }) => `<li><button class="qu-q ${q.status} ${i === cur ? "on" : ""}" data-i="${i}"><span class="ico"></span><span class="tt">${h(q.title)}</span><span class="pc">${q.status === "locked" || q.status === "bucket" ? "—" : (q.progress || 0) + "%"}</span></button></li>`).join("");
-      $$(".qu-q", body).forEach((b) => (b.onclick = () => { cur = +b.dataset.i; sound.tone(660, 0.1, "triangle", 0.2); sound.tone(990, 0.15, "triangle", 0.15, 0.06); unlock("quest"); list(); detail(); }));
+        .map(({ q, i }) => `<li><button class="qu-q ${q.status} ${i === cur ? "on" : ""}" data-i="${i}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="tt"><small>${q.type === "main" ? "Main quest" : "Side quest"} · ${STAT[q.status] || q.status}</small>${h(q.title)}</span><span class="pc"><small>${q.status === "locked" ? "Unlocks later" : q.status === "bucket" ? "Someday" : (q.status === "done" ? 100 : q.progress || 0) + "%"}</small><span class="pr"><i style="width:${q.status === "done" ? 100 : q.status === "locked" || q.status === "bucket" ? 0 : q.progress || 0}%"></i></span></span><span class="st">${q.status === "done" ? "Done ✓" : q.status === "locked" ? "Locked" : q.status === "bucket" ? "Bucket list" : "Active"}</span></button></li>`).join("");
+      $$(".qu-q", body).forEach((b) => (b.onclick = () => { cur = +b.dataset.i; sound.tone(660, 0.1, "triangle", 0.2); sound.tone(990, 0.15, "triangle", 0.15, 0.06); unlock("quest"); list(); detail(); $(".qu-detail", body).scrollIntoView({ behavior: "smooth", block: "nearest" }); }));
     };
     const detail = () => {
       const q = Q[cur], d = $(".qu-detail", body);

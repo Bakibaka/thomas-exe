@@ -2,12 +2,15 @@
 OS.register({
   id: "music", title: "In Rotation", sub: "Now spinning", w: 920, h: 600,
   render(body, win) {
-    const { D, h, t, esc, sound, unlock, settings, $, $$ } = OS;
+    const { D, h, t, esc, sound, unlock, settings, store, $, $$ } = OS;
     const M = D.music || {};
     const recs = M.records || [];
     let cur = 0, playing = false, rpm = 33, vibe = "chill";
 
     body.innerHTML = `
+      <header class="mu-hero"><div class="mu-hph" aria-hidden="true"><img data-par=".12" src="${window.TX_IMG?.vinyl || ""}" alt=""></div>
+        <div class="mu-htop"><span>Sound archive — ${esc(D.name || "Thomas")}.exe</span><span>Side A · 33⅓ rpm</span></div>
+        <h1 class="split">In<br>Rota<br>tion</h1></header>
       <div class="mu">
         <div class="mu-deck">
           <div class="mu-plinth">
@@ -20,7 +23,7 @@ OS.register({
             </div>
             <div class="mu-brand">THOMAS · HI-FI · MODEL TX-1</div>
           </div>
-          <div class="mu-now"><small>Now on the platter</small><b class="mu-nt"></b><span class="mu-na"></span><em class="mu-fav"></em><p class="mu-snd"></p></div>
+          <div class="mu-now"><div class="mu-cover" aria-hidden="true"></div><small>Now on the platter</small><b class="mu-nt"></b><span class="mu-na"></span><em class="mu-fav"></em><p class="mu-snd"></p></div>
         </div>
         <div class="mu-side">
           <nav class="mu-tabs"></nav>
@@ -37,7 +40,27 @@ OS.register({
       $(".mu-fav", body).innerHTML = `Favourite track: ${h(r.fav)}`;
       vinyl.classList.remove("drop"); void vinyl.offsetWidth; vinyl.classList.add("drop");
       $$(".mu-sleeve", body).forEach((s) => s.classList.toggle("on", +s.dataset.i === i));
+      const cv = $(".mu-cover", body); cv.style.setProperty("--c1", a); cv.style.setProperty("--c2", b); cv.innerHTML = `<em>${h(r.album)}</em>`;
+      cover(r).then((u) => { if (u && cur === i) cv.innerHTML = `<img src="${esc(u)}" alt="">`; });
     };
+    /* Real album covers: content can set records[].cover; otherwise look up the album's Wikipedia page image. */
+    const covers = store.get("mu.covers", {});
+    const cover = async (r) => {
+      if (r.cover) return r.cover;
+      const al = t(r.album, ""), ar = t(r.artist, ""); if (!al) return null;
+      if (al in covers) return covers[al];
+      const base = al.split("*").join("u").split("$").join("s");
+      for (const q of [`${base} (${ar} album)`, `${base} (album)`, base]) {
+        try {
+          const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(q)}`);
+          if (!res.ok) continue;
+          const j = await res.json();
+          if (j.thumbnail?.source && /album|mixtape|EP/i.test(j.description || "")) { covers[al] = j.originalimage?.source || j.thumbnail.source; store.set("mu.covers", covers); return covers[al]; }
+        } catch { break; }
+      }
+      return null;
+    };
+    const paintCovers = (root) => $$(".art[data-cv]", root).forEach((el) => cover(recs[+el.dataset.cv] || {}).then((u) => { if (u && !el.querySelector("img")) el.insertAdjacentHTML("afterbegin", `<img src="${esc(u)}" alt="">`); }));
 
     /* ---------- Lo-fi generator ---------- */
     const VIBES = {
@@ -115,14 +138,14 @@ OS.register({
 
     /* ---------- Side tabs ---------- */
     const TABS = {
-      Crate: () => `<div class="mu-crate">${recs.map((r, i) => `<button class="mu-sleeve" data-i="${i}" style="--c1:${esc((r.colors || [])[0] || "#e8553e")};--c2:${esc((r.colors || [])[1] || "#f4d35e")};--i:${i}"><span class="art"><i></i></span><b>${h(r.album)}</b><small>${h(r.artist)}</small></button>`).join("")}</div>`,
+      Crate: () => `<div class="mu-crate">${recs.map((r, i) => `<button class="mu-sleeve" data-i="${i}" style="--c1:${esc((r.colors || [])[0] || "#e8553e")};--c2:${esc((r.colors || [])[1] || "#f4d35e")};--i:${i}"><span class="art" data-cv="${i}"><em>${h(r.album)}</em><i></i></span><b>${h(r.album)}</b><small>${h(r.artist)}</small></button>`).join("")}</div>`,
       "Artists & songs": () => `<h4>Artists</h4><ul class="mu-list">${(M.artists || []).map((a, i) => `<li><span>${i + 1}</span>${h(a)}</li>`).join("")}</ul><h4>Songs</h4><ul class="mu-list">${(M.songs || []).map((a, i) => `<li><span>A${i + 1}</span>${h(a)}</li>`).join("")}</ul>`,
       Moods: () => `<div class="mu-moods">${(M.playlists || []).map((p, i) => `<article class="mu-tape" data-v="${esc(p.vibe)}"><div class="reel"><i></i><i></i></div><div><b>${h(p.mood)}</b><ol>${p.songs.map((s) => `<li>${h(s)}</li>`).join("")}</ol>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Open playlist</a>` : ""}<button class="mu-vibe" data-v="${esc(p.vibe)}">Play this mood</button></div></article>`).join("")}</div>`,
     };
     const tabs = $(".mu-tabs", body), panel = $(".mu-panel", body);
     const show = (k) => {
       $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", b.dataset.t === k));
-      panel.innerHTML = TABS[k](); panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
+      panel.innerHTML = TABS[k](); panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in"); paintCovers(panel);
       $$(".mu-sleeve", panel).forEach((s) => { s.classList.toggle("on", +s.dataset.i === cur); s.onclick = () => { const was = playing; if (was) setPlay(false); sound.whoosh(); load(+s.dataset.i); if (was) setTimeout(() => setPlay(true), 500); }; });
       $$(".mu-vibe", panel).forEach((b) => (b.onclick = () => { vibe = b.dataset.v; $$(".mu-tape", panel).forEach((x) => x.classList.toggle("on", x.dataset.v === vibe)); if (playing) { stopAudio(); startAudio(); } else setPlay(true); }));
     };

@@ -12,12 +12,17 @@ OS.register({
     body.innerHTML = `
       <div class="fa">
         <header class="fa-hero">
-          <div class="fa-lanterns" aria-hidden="true">${[0, 1, 2, 3, 4].map((i) => `<span style="--i:${i}"></span>`).join("")}</div>
-          <div class="fa-sign"><span class="fa-cjk">美食档案</span><h1>Food<br>Archives</h1></div>
-          <div class="fa-steam" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p class="fa-dek">An ongoing record of everything worth eating twice. Open late. Cash and card. No reservations.</p>
-          <button class="fa-bell" aria-label="Ring the order bell"><svg viewBox="0 0 48 48"><path d="M8 36h32M24 10v4M12 34a12 12 0 0 1 24 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="9" r="2.5" fill="currentColor"/></svg><span>Order up!</span></button>
+          <div class="fa-hl">
+            <span class="fa-est">Est. by ${h(D.name || "Thomas")} · Open late · Cash &amp; card</span>
+            <span class="fa-cjk" aria-hidden="true">美食档案</span>
+            <div class="fa-sign"><h1 class="split">Food<br><em>Archives</em></h1></div>
+            <p class="fa-dek rv">An ongoing record of everything worth eating twice. Open late. Cash and card. No reservations.</p>
+          </div>
+          <div class="fa-hr wipe"><img data-par=".08" src="${window.TX_IMG?.food || ""}" alt="">
+            <button class="fa-bell" aria-label="Ring the order bell"><svg viewBox="0 0 48 48"><path d="M8 36h32M24 10v4M12 34a12 12 0 0 1 24 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="9" r="2.5" fill="currentColor"/></svg><span>Order up!</span></button>
+          </div>
         </header>
+        <div class="fa-tick" aria-hidden="true"><div>${[0, 1].map(() => (F.dishes || []).map((d) => `<span>${h(d.name.split(" with ")[0])} ✺</span>`).join("") + (F.specialMention ? `<span>${h(F.specialMention.name)} ✺</span>` : "")).join("")}</div></div>
         <nav class="fa-tabs"></nav>
         <div class="fa-panel"></div>
       </div>`;
@@ -25,11 +30,11 @@ OS.register({
       Menu: () => `
         <div class="fa-menu">
           <div class="fa-board">${(F.dishes || []).map((d, i) => `
-            <article class="fa-dish" style="--i:${i}"><div class="fa-no">${String(i + 1).padStart(2, "0")}</div>
-              <div><h3>${h(d.name)}</h3><small>${h(d.cuisine)}</small><p>${h(d.note)}</p></div></article>`).join("")}</div>
+            <article class="fa-dish wipe" style="--i:${i}" data-d="${i * 90}"><div class="fa-dph">${d.photo || window.TX_IMG?.dishes?.[i] ? `<img src="${esc(d.photo || window.TX_IMG.dishes[i])}" alt="">` : ""}<div class="fa-no">${String(i + 1).padStart(2, "0")}</div></div>
+              <div class="fa-dbd"><small>${h(d.cuisine)}</small><h3>${h(d.name)}</h3><p>${h(d.note)}</p></div></article>`).join("")}</div>
           <aside class="fa-cuisines"><h4>House favourites</h4><ol>${(F.cuisines || []).map((c) => `<li>${h(c)}</li>`).join("")}</ol>
             ${F.obsessions ? `<h4 class="fa-obs">Current obsessions</h4><ul>${F.obsessions.map((o) => `<li>${h(o)}</li>`).join("")}</ul>` : ""}</aside>
-          ${F.specialMention ? `<article class="fa-special"><small>Special mention</small><h3>${h(F.specialMention.name)}</h3><p>${h(F.specialMention.note)}</p></article>` : ""}
+          ${F.specialMention ? `<article class="fa-special"><div class="fa-sl"><small>Special mention</small><h3 class="split">${h(F.specialMention.name)}</h3><p class="rv">${h(F.specialMention.note)}</p></div><div class="fa-sr wipe">${window.TX_IMG?.grandma ? `<img src="${window.TX_IMG.grandma}" alt="">` : ""}<span>UNDEFEATED</span></div></article>` : ""}
         </div>${F.outro ? `<p class="fa-note">${h(F.outro)}</p>` : ""}`,
       Reviews: () => `<div class="fa-receipts">${(F.reviews || []).map((r, i) => `
         <article class="fa-receipt" style="--r:${(i % 2 ? 1 : -1) * (1 + i)}deg">

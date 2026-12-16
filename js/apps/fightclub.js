@@ -69,14 +69,15 @@ OS.register({
 
     /* ---------- shell ---------- */
     body.innerHTML = `
-      <div class="fc-intro"><div class="fc-oct"></div><div class="fc-flash"></div><span>FIGHT</span><span>NIGHT</span></div>
+      <div class="fc-intro"></div>
       <div class="fc">
         <header class="fc-hero">
-          <div class="fc-bug"><i></i>LIVE <span>Fight Club · MMA &amp; UFC</span></div>
+          <div class="fc-ph" aria-hidden="true"><img data-par=".1" src="${window.TX_IMG?.fight || ""}" alt=""></div>
+          <div class="fc-band" aria-hidden="true"><span>MAIN EVENT</span><small>${h(P.gym || "")}${P.years ? ` · ${P.years} yrs` : ""}</small></div>
+          <div class="fc-bug"><i></i>LIVE <span>Main event · tonight · no rules except these</span></div>
           <div class="fc-title">
-            <div class="fc-kicker">Main event · tonight · no rules except these</div>
-            <h1>FIGHT <em>CLUB</em></h1>
-            <p class="fc-rule">Rule one: you always talk about Fight Club.</p>
+            <h1 class="split">FIGHT<br><em>CLUB</em></h1>
+            <p class="fc-rule rv">Rule one: you <b>always</b> talk about Fight Club. <span>${(P.disciplines || []).map(h).join(" · ")}</span></p>
           </div>
           <div class="fc-bagwrap">
             <div class="fc-chain"></div>
@@ -91,8 +92,20 @@ OS.register({
         <nav class="fc-tabs" role="tablist"></nav>
         <div class="fc-panel"></div>
       </div>`;
-    setTimeout(() => $(".fc-intro", body)?.remove(), 1700);
-    sfx.slam(); setTimeout(() => sfx.slam(), 450);
+    // Opening: Thomas's own animated cage fight ("Octagon Ink"), ending in a punch that cracks the lens. Click to skip.
+    const intro = $(".fc-intro", body);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) intro.remove();
+    else {
+      intro.classList.add("fc-film");
+      intro.innerHTML = `<video src="assets/fight/octagon-ink.mp4" poster="assets/fight/octagon-ink.jpg" muted playsinline autoplay preload="auto"></video><button class="fc-skip" type="button">Skip intro</button>`;
+      const v = intro.querySelector("video");
+      let hit = false, done = false;
+      const end = () => { if (done) return; done = true; intro.classList.add("out"); setTimeout(() => intro.remove(), 700); };
+      v.addEventListener("timeupdate", () => { if (!hit && v.currentTime > 6.9) { hit = true; sfx.slam(); burst(0.5, 0.6, "highpass", 2500); } });
+      v.addEventListener("ended", end); v.addEventListener("error", end);
+      intro.addEventListener("click", end);
+      v.play()?.catch(end);
+    }
 
     /* ---------- heavy bag ---------- */
     const bag = $(".fc-bag", body), bagwrap = $(".fc-bagwrap", body);
@@ -150,7 +163,7 @@ OS.register({
             <div class="fc-spot-meta">${record(one.record)}<div class="fc-div"><i>Division</i><b>${h(one.division)}</b></div></div>
             <blockquote>${h(one.note)}</blockquote>
           </div>
-          <div class="fc-spot-num">1</div>
+          <div class="fc-spot-num">01</div>
         </section>
         <ol class="fc-goat" start="2">${rest.map((f, i) => `
           <li style="--i:${i}">
