@@ -6,6 +6,7 @@ OS.register({
     const M = D.music || {};
     const recs = M.records || [];
     let cur = 0, playing = false, rpm = 33, vibe = "chill", mood = false, audio = null;
+    const player = new Audio(); player.preload = "auto"; /* one reusable element, unlocked inside the click so Safari/iOS allow playback */
 
     body.innerHTML = `
       <header class="mu-hero"><div class="mu-hph" aria-hidden="true"><img data-par=".12" src="${window.TX_IMG?.vinyl || ""}" alt=""></div>
@@ -78,7 +79,7 @@ OS.register({
       if (q in previews) return previews[q];
       try {
         const j = await new Promise((ok, no) => { /* JSONP: the iTunes API does not reliably send CORS headers */
-          const cb = "txIt" + Date.now(), sc = document.createElement("script"), done = (v) => { delete window[cb]; sc.remove(); v ? ok(v) : no(); };
+          const cb = "txIt" + Math.random().toString(36).slice(2), sc = document.createElement("script"), done = (v) => { delete window[cb]; sc.remove(); v ? ok(v) : no(); };
           window[cb] = done; sc.onerror = () => done(); setTimeout(() => window[cb] && done(), 6000);
           sc.src = `https://itunes.apple.com/search?media=music&entity=song&limit=5&callback=${cb}&term=${encodeURIComponent(q)}`; document.head.appendChild(sc);
         });
@@ -91,10 +92,10 @@ OS.register({
         const i = cur, u = await preview(recs[i] || {});
         if (!playing || cur !== i || mood) return;
         if (u) {
-          audio = new Audio(u); audio.volume = Math.min(1, sound.vol() * 2);
+          audio = player; if (audio.src !== u) audio.src = u; audio.currentTime = 0; audio.volume = Math.min(1, sound.vol() * 2);
           audio.playbackRate = rpm === 45 ? 1.36 : 1; audio.preservesPitch = false;
           audio.onended = () => { if (playing) setPlay(false); };
-          audio.play().catch(() => {});
+          audio.play().catch(() => { $(".mu-snd", body).textContent = "Your browser blocked autoplay. Press Stop, then Start to hear the record."; });
           $(".mu-snd", body).innerHTML = `Playing a 30-second preview of ${h(recs[i].fav)}. Preview courtesy of Apple Music.`;
           return;
         }
@@ -142,7 +143,7 @@ OS.register({
       };
       timer = setInterval(sched, 40); sched();
     };
-    const stopAudio = () => { if (audio) { audio.pause(); audio.src = ""; audio = null; } clearInterval(timer); timer = null; if (bus) { const b = bus; b.gain.setTargetAtTime(0, sound.ctx.currentTime, 0.08); setTimeout(() => b.disconnect(), 400); } bus = null; analyser = null; };
+    const stopAudio = () => { if (audio) { audio.pause(); audio = null; } clearInterval(timer); timer = null; if (bus) { const b = bus; b.gain.setTargetAtTime(0, sound.ctx.currentTime, 0.08); setTimeout(() => b.disconnect(), 400); } bus = null; analyser = null; };
 
     let vuRaf;
     const vu = () => {
@@ -160,7 +161,13 @@ OS.register({
       if (on) { sound.noise(0.15, 0.3, 600); setTimeout(() => { if (playing) startAudio(); }, 700); unlock("vinyl"); cancelAnimationFrame(vuRaf); vu(); }
       else { stopAudio(); setTimeout(() => cancelAnimationFrame(vuRaf), 600); needle.style.transform = "rotate(-45deg)"; }
     };
-    playBtn.onclick = () => setPlay(!playing);
+    const prime = (i) => { /* called inside the click: start (muted) the track now so later play() is allowed */
+      const q = recs[i] && `${t(recs[i].fav, "")} ${t(recs[i].artist, "")}`.trim(), u = q && previews[q];
+      if (!u || mood) return; player.src = u; player.muted = true;
+      player.play().then(() => { if (audio !== player) player.pause(); player.muted = false; }).catch(() => { player.muted = false; });
+    };
+    recs.forEach((r) => preview(r)); /* look up all previews up front */
+    playBtn.onclick = () => { if (!playing) prime(cur); setPlay(!playing); };
     $$(".mu-rpm button", body).forEach((b) => (b.onclick = () => { rpm = +b.dataset.r; $$(".mu-rpm button", body).forEach((x) => x.setAttribute("aria-pressed", x === b)); vinyl.style.setProperty("--spd", rpm === 45 ? "1.33s" : "1.8s"); if (audio) audio.playbackRate = rpm === 45 ? 1.36 : 1; sound.click(); }));
     const onSound = () => { if (playing) { stopAudio(); startAudio(); } };
     document.addEventListener("tx:sound", onSound);
@@ -176,7 +183,7 @@ OS.register({
     const show = (k) => {
       $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", b.dataset.t === k));
       panel.innerHTML = TABS[k](); panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in"); paintCovers(panel);
-      $$(".mu-sleeve", panel).forEach((s) => { s.classList.toggle("on", +s.dataset.i === cur); s.onclick = () => { if (playing) setPlay(false); mood = false; sound.whoosh(); load(+s.dataset.i); setTimeout(() => setPlay(true), 500); }; });
+      $$(".mu-sleeve", panel).forEach((s) => { s.classList.toggle("on", +s.dataset.i === cur); s.onclick = () => { if (playing) setPlay(false); mood = false; prime(+s.dataset.i); sound.whoosh(); load(+s.dataset.i); setTimeout(() => setPlay(true), 500); }; });
       $$(".mu-vibe", panel).forEach((b) => (b.onclick = () => { vibe = b.dataset.v; mood = true; $$(".mu-tape", panel).forEach((x) => x.classList.toggle("on", x.dataset.v === vibe)); if (playing) { stopAudio(); startAudio(); } else setPlay(true); }));
     };
     tabs.innerHTML = Object.keys(TABS).map((k) => `<button data-t="${k}">${k}</button>`).join("");
