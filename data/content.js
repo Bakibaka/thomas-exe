@@ -45,7 +45,30 @@ window.THOMAS = {
     training: "I train MMA myself: 11 years at Ruthless Fight Company, both striking and grappling.",
     // "My Fighter Profile" tab
     profile: { name: "Thomas", photo: "assets/photos/about.jpg", gym: "Ruthless Fight Company", years: 11, disciplines: ["Striking", "Grappling"] },
-    // Optional: add photo: "assets/photos/petr-yan.jpg" to any GOAT entry below for a real portrait.
+    // Fighter portraits, by exact name: official full-body photos from each fighter's page on ufc.com (loaded from ufc.com).
+    // A fighter without a photo here gets a silhouette. A GOAT entry can also set its own photo: "...".
+    photos: {
+      "Petr Yan": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-10/YAN_PETR_L_BELT_10-24.png?itok=emxapDGh",
+      "Ilia Topuria": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-06/TOPURIA_ILIA_L_06-28.png?itok=DRPWPNCZ",
+      "Conor McGregor": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/MCGREGOR_CONOR_L_07-11.png?itok=oPFhXwIA",
+      "Alexander Volkanovski": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-10/VOLKANOVSKI_ALEXANDER_L_BELT_10-24.png?itok=voGYsH6L",
+      "Carlos Prates": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-01/5/PRATES_CARLOS_L_08-17.png?itok=_Hqd6Xfd",
+      "Max Holloway": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-04/HOLLOWAY_MAX_L_04-13.png?itok=mcRfmIq0",
+      "Islam Makhachev": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-01/7/MAKHACHEV_ISLAM_L_BELT_01-18.png?itok=crqbSRmt",
+      "Justin Gaethje": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-06/GAETHJE_JUSTIN_R_BELT_06-14.png?itok=cyzUtrXX",
+      "Dustin Poirier": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-01/5/POIRIER_DUSTIN_L_06-01.png?itok=VHXq-Y5g",
+      "José Aldo": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-05/ALDO_JOSE_L_05-10.png?itok=fpmGp-Kn",
+      "Dan Hooker": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-11/HOOKER_DAN_L_11-21.png?itok=g9Q7cL3y",
+      "Alex Pereira": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-03/PEREIRA_ALEX_L.png?itok=AMZ6OfEA",
+      "Jon Jones": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-10/JONES_JON_L.png?itok=ZKUJM0wq",
+      "Khabib Nurmagomedov": "https://ufc.com/images/styles/athlete_bio_full_body/s3/image/fighter_images/Khabib_Nurmagomedov/1NURMAGOMEDOV_KHABIB_L.png?itok=CcyXygi6",
+      "Georges St-Pierre": "https://ufc.com/images/styles/athlete_bio_full_body/s3/image/ufc-fighter-container/68009/profile-galery/fullbodyleft-picture/Georges-St-Pierre_318_LeftFullBodyImage.png?itok=-3ZclHf1",
+      "Israel Adesanya": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-12/ADESANYA_ISRAEL_L_12-05.png?itok=8dUT83Mz",
+      "Merab Dvalishvili": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2022-08/DVALISHVILI_MERAB_L_08-20.png?itok=UNfxCucB",
+      "Joshua Van": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-09/VAN_JOSHUA_L_BELT_09-19.png?itok=wZMR9MdV",
+      "Manel Kape": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-06/KAPE_MANEL_L_06-20.png?itok=hx-69Gee",
+      "Michael Morales": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-01/5/MORALES_MICHAEL_L_08-24.png?itok=CCXil9g6",
+    },
     goat: [
       // GOAT ranking, #1 first. note = why they're on the list
       { name: "Petr Yan", nickname: "No Mercy", record: "21-5-0", division: "Bantamweight", note: "An amazing style and he really knows how to defend a title. It's the style I look up to most. Just beautiful to watch." },

@@ -44,8 +44,9 @@ OS.register({
     // Stylised fighter silhouette in an octagon frame, or a real photo if one is set in content.js
     const portrait = (f, cls = "", flip = false) => {
       const name = t(f.name || "");
-      const inner = f.photo
-        ? `<img src="${esc(f.photo)}" alt="${esc(name)}" loading="lazy">`
+      const src = f.photo || (F.photos || {})[name];
+      const inner = src
+        ? `<img src="${esc(src)}" alt="${esc(name)}" loading="lazy">`
         : `<svg viewBox="0 0 200 240" aria-hidden="true" ${flip ? 'style="transform:scaleX(-1)"' : ""}>
             <text x="100" y="150" text-anchor="middle" class="pt-ini">${esc(initials(name))}</text>
             <g class="pt-sil">
@@ -204,7 +205,7 @@ OS.register({
         const tiers = saved || JSON.parse(JSON.stringify(F.tiers || { S: [], A: [], B: [], C: [], D: [] }));
         const placed = new Set(Object.values(tiers).flat());
         const pool = (F.tierPool || []).map((p) => t(p)).filter((p) => !placed.has(p));
-        const chip = (n) => `<button class="fc-chip" data-n="${esc(n)}"><span class="ini">${esc(initials(n))}</span>${esc(n)}</button>`;
+        const chip = (n) => `<button class="fc-chip" data-n="${esc(n)}"><span class="ini">${(F.photos || {})[n] ? `<img src="${esc(F.photos[n])}" alt="">` : esc(initials(n))}</span>${esc(n)}</button>`;
         return `<p class="fc-help">Drag fighters between tiers, or tap a fighter and then tap a tier. Your list is saved in this browser.</p>
           <div class="fc-tiers">${Object.keys(tiers).map((k) => `<div class="fc-row" data-t="${k}"><div class="fc-tl t-${k}"><span>${k}</span></div><div class="fc-drop" data-t="${k}">${tiers[k].map(chip).join("")}</div></div>`).join("")}</div>
           <div class="fc-poolhead">Unranked</div>
