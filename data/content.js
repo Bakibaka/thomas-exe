@@ -45,7 +45,28 @@ window.THOMAS = {
     training: "I train MMA myself: 11 years at Ruthless Fight Company, both striking and grappling.",
     // "My Fighter Profile" tab
     profile: { name: "Thomas", photo: "assets/photos/about.jpg", gym: "Ruthless Fight Company", years: 11, disciplines: ["Striking", "Grappling"] },
-    // Optional: add photo: "assets/photos/petr-yan.jpg" to any GOAT entry below for a real portrait.
+    // Fighter portraits, by exact name. Photos from Wikimedia Commons (free licences); see assets/fighters/CREDITS.md.
+    // A fighter without a photo here gets a silhouette. A GOAT entry can also set its own photo: "...".
+    photos: {
+      "Alex Pereira": "assets/fighters/alex-pereira.jpg",
+      "Carlos Prates": "assets/fighters/carlos-prates.jpg",
+      "Conor McGregor": "assets/fighters/conor-mcgregor.jpg",
+      "Dan Hooker": "assets/fighters/dan-hooker.jpg",
+      "Dustin Poirier": "assets/fighters/dustin-poirier.jpg",
+      "Georges St-Pierre": "assets/fighters/georges-st-pierre.jpg",
+      "Ilia Topuria": "assets/fighters/ilia-topuria.jpg",
+      "Islam Makhachev": "assets/fighters/islam-makhachev.jpg",
+      "Israel Adesanya": "assets/fighters/israel-adesanya.jpg",
+      "Jon Jones": "assets/fighters/jon-jones.jpg",
+      "Joshua Van": "assets/fighters/joshua-van.jpg",
+      "Justin Gaethje": "assets/fighters/justin-gaethje.jpg",
+      "Khabib Nurmagomedov": "assets/fighters/khabib-nurmagomedov.jpg",
+      "Manel Kape": "assets/fighters/manel-kape.jpg",
+      "Max Holloway": "assets/fighters/max-holloway.jpg",
+      "Merab Dvalishvili": "assets/fighters/merab-dvalishvili.jpg",
+      "Michael Morales": "assets/fighters/michael-morales.jpg",
+      "Petr Yan": "assets/fighters/petr-yan.jpg",
+    },
     goat: [
       // GOAT ranking, #1 first. note = why they're on the list
       { name: "Petr Yan", nickname: "No Mercy", record: "21-5-0", division: "Bantamweight", note: "An amazing style and he really knows how to defend a title. It's the style I look up to most. Just beautiful to watch." },
