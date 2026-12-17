@@ -96,6 +96,7 @@
 .fc-pt{position:relative;clip-path:var(--oct);background:#151517;overflow:hidden;flex:none}
 .fc-pt::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 0%,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
 .fc-pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.15)}
+.fc-pt img[src*="ufc.com"]{top:6%;height:190%;object-position:50% 0;filter:contrast(1.05)}
 .fc-pt svg{display:block;width:100%;height:100%}
 .pt-ini{font:150px/1 var(--h-fight);fill:rgba(227,18,27,.22)}
 .pt-sil{fill:#030303}
@@ -179,7 +180,7 @@
 .fc-pool{min-height:56px;border:1px dashed #333;background:#0c0c0d}
 .fc-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;background:#f1ebe0;color:#000;border:0;font:15px/1 var(--h-fight);text-transform:uppercase;letter-spacing:.02em;cursor:grab;touch-action:none;user-select:none;transition:transform .15s,box-shadow .15s,opacity .15s}
 .fc-chip .ini{overflow:hidden;width:26px;height:26px;display:grid;place-items:center;background:#0a0a0a;color:var(--fc);font-size:12px;clip-path:var(--oct)}
-.fc-chip .ini img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.1)}
+.fc-chip .ini img{width:100%;height:300%;object-fit:cover;object-position:50% 0;align-self:start}
 .fc-chip:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--fc)}
 .fc-chip.picked{box-shadow:0 0 0 3px var(--fc);transform:scale(1.05)}
 .fc-chip.dragging{opacity:.25}
