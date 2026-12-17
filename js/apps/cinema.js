@@ -5,6 +5,7 @@ OS.register({
     const { D, h, t, esc, store, sound, unlock, rand, $, $$ } = OS;
     const C = D.cinema || {};
     const rating = (r, max = 10) => r === null || r === undefined ? `<span class="ph">rating</span>` : `<span class="ci-rt"><b>${esc(r)}</b>/${max}</span>`;
+    const img = (src) => (src ? ` style="background-image:url('${esc(src)}')!important"` : "");
     body.innerHTML = `
       <div class="ci">
         <div class="ci-show">
@@ -32,11 +33,11 @@ OS.register({
 
     const TABS = {
       "Top films": () => `<ol class="ci-films">${(C.films || []).map((f, i) => `
-        <li class="ci-ticket" style="--i:${i}"><div class="ci-stub"><small>No.</small><b>${i + 1}</b></div>
+        <li class="ci-ticket" style="--i:${i}"><div class="ci-stub${f.poster ? " has-img" : ""}"${img(f.poster)}><small>No.</small><b>${i + 1}</b></div>
           <div class="ci-body"><h3>${h(f.title)} ${f.year ? `<small>(${esc(f.year)})</small>` : ""}</h3><div class="ci-meta">${h(f.genre)} · ${rating(f.rating)}</div><p>${h(f.review)}</p></div></li>`).join("")}</ol>`,
       Series: () => `<div class="ci-series">${(C.series || []).map((s, i) => `
-        <article class="ci-tv"><div class="ci-scr"><span>${i + 1}</span></div><div><h3>${h(s.title)}</h3><div class="ci-meta">${s.seasons ? esc(s.seasons) + " seasons · " : ""}${rating(s.rating)}</div><p>${h(s.review)}</p></div></article>`).join("")}</div>`,
-      Characters: () => `<div class="ci-chars">${(C.characters || []).map((c) => `<figure class="ci-char"><blockquote>“${h(c.quote)}”</blockquote><figcaption><b>${h(c.name)}</b><span>${h(c.from)}</span></figcaption></figure>`).join("")}</div>`,
+        <article class="ci-tv"><div class="ci-scr${s.poster ? " has-img" : ""}"${img(s.poster)}><span>${i + 1}</span></div><div><h3>${h(s.title)}</h3><div class="ci-meta">${s.seasons ? esc(s.seasons) + " seasons · " : ""}${rating(s.rating)}</div><p>${h(s.review)}</p></div></article>`).join("")}</div>`,
+      Characters: () => `<div class="ci-chars">${(C.characters || []).map((c) => `<figure class="ci-char${c.photo ? " has-img" : ""}">${c.photo ? `<img class="ci-face" src="${esc(c.photo)}" alt="${esc(t(c.name))}" loading="lazy">` : ""}<blockquote>“${h(c.quote)}”</blockquote><figcaption><b>${h(c.name)}</b><span>${h(c.from)}</span></figcaption></figure>`).join("")}</div>`,
       Watchlist: () => {
         const seen = store.get("ci.seen", {});
         return `<ul class="ci-watch">${(C.watchlist || []).map((w, i) => `<li><button class="${seen[i] ? "seen" : ""}" data-i="${i}"><span class="ck"></span>${h(w)}</button></li>`).join("")}</ul><p class="ci-note">Tick off what you've seen (saved in this browser).</p>`;

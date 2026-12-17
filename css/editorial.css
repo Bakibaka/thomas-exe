@@ -766,3 +766,10 @@
 .st-open{padding:12px 18px;border:1px solid transparent;color:#f1ece4;background:#c8321f;font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .st-open:hover{background:#e0412c}.st-open[hidden]{display:none}
 .st-cap.in .st-btns{animation:stIn .7s .12s cubic-bezier(.2,.8,.2,1) both}
+
+/* Real posters / character stills */
+.ci-stub.has-img{filter:none!important;background-size:cover!important;background-position:center top!important}
+.ci-tv:has(.ci-scr.has-img){grid-template-columns:160px minmax(0,1fr)!important}
+.ci-scr.has-img{aspect-ratio:16/9!important;background-size:cover!important;background-position:center!important}
+.ci-scr.has-img span{display:none}
+.ci-face{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center top;margin:0 0 18px;border:2px solid currentColor}
