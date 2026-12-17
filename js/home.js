@@ -24,33 +24,49 @@
     const no = (id) => String(main.indexOf(id) + 1).padStart(2, "0");
     const tile = (id, cls, inner, d = 0) => `<button class="icon tile t-${id} ${cls} wipe" data-id="${id}" data-d="${d}" aria-label="Open ${esc(OS.appTitle(id))}"><span class="no">${no(id)}</span>${inner}</button>`;
     const quests = (D.quests || []).slice(0, 3);
+    const cin = D.cinema || {}, qs = D.quests || [], q0 = qs.find((q) => q.status === "active") || qs[0] || {};
+    const n = (a) => (Array.isArray(a) ? a.length : 0);
+    const artists = [...new Set((mu.records || []).map((r) => r.artist))].slice(0, 3);
+    const upd = cu.updated ? new Date(cu.updated + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+    // The story: one chapter per app, in the order of a life. Each chapter = kicker, a headline that says something, one image, a short story, one number, one way in.
+    const CH = [
+      ["about", "Who I am", "Three roots,<br>one person.", "", txt(ab.bio, "A short bio goes here."), `Level ${ab.level || "?"}`, (ab.traits || []).join(" · "), "Meet me"],
+      ["fightclub", "On the mat", `${fc.profile?.years || "Years"} years<br>in the cage.`, IMG.fight, `${txt(fc.training)} ${fc.goat?.[0] ? `${esc(fc.goat[0].name)} is the style I look up to most.` : ""}`, `${fc.profile?.years || "—"} years`, esc(fc.profile?.gym || ""), "Enter Fight Club"],
+      ["world", "On the road", `${esc(w.home || "Home")}<br>→ ${esc((cu.location || "Kuala Lumpur").split(",")[0])}.`, IMG.w1, `Home is ${esc(w.home || "the Netherlands")}, but I keep leaving. ${n(w.visited)} countries so far, and right now I live in ${esc(cu.location || "Kuala Lumpur")}.`, `${n(w.visited)} countries`, "and counting", "See the map"],
+      ["food", "At the table", "I travel<br>for the food.", IMG.food, `${f.dishes?.[0] ? `${esc(f.dishes[0].name)} is my weak spot. ` : ""}${cu.eating?.note ? esc(cu.eating.note) + "." : ""} Every dish worth remembering goes in the archive.`, `${n(f.dishes)} dishes`, "eaten, rated, remembered", "Open the archive"],
+      ["music", "In my headphones", `${esc(artists[0] || "Music")}<br>on repeat.`, IMG.vinyl, `The soundtrack to all of this: ${artists.map(esc).join(", ")} and more. Every record here has one track I always come back to.`, `${n(mu.records)} records`, "in rotation", "Drop the needle"],
+      ["cinema", "On the screen", "Raised on<br>Revenge of the Sith.", IMG.cinema, `Films and series that stuck with me, rated honestly. ${cin.films?.[1]?.review ? `"${esc(cin.films[1].review)}"` : ""}`, `${n(cin.films) + n(cin.series)} titles`, "films &amp; series", "Roll the reel"],
+      ["quests", "What's next", `${esc(q0.title || "The next level")}.`, IMG.w2, `Main quests are the big goals: ${qs.filter((q) => q.type === "main").slice(0, 3).map((q) => esc(q.title).toLowerCase()).join(", ")}. Side quests are the bucket list.`, `${q0.progress || 0}%`, "of the main quest done", "Read the quest log"],
+      ["currently", "Right now", `${esc(cu.doing || "Right now")}.`, "", `Listening to ${esc(cu.listening?.artist || "something good")}, eating ${esc((cu.eating?.title || "well").toLowerCase())}, building ${esc(cu.building || "things")}.${cu.next ? ` Next stop: ${esc(cu.next)}.` : ""}`, upd || "Live", "last updated", "See the snapshot"],
+      ["classified", "One more thing", "Some files<br>stay closed.", null, "Three fragments of a code are hidden in the chapters above. Find them all and this file opens.", "Access denied", "clearance: civilian", "Try the code"],
+    ].filter((c) => main.includes(c[0]));
+    const font = { about: "--h-about", fightclub: "--h-fight", world: "--h-world", food: "--h-food", music: "--h-music", cinema: "--h-cinema", quests: "--h-quests", currently: "--h-currently", classified: "--h-classified" };
     return `
-<section class="hm-cover">
-  <div class="hm-cl">
-    <div class="hm-issue"><span>Issue Nº 01 — ${new Date().getFullYear()}</span><span>A computer inside my head</span><span>${main.length} chapters</span></div>
-    <h1 class="hm-mast"><span class="split">${esc(D.name || "Thomas")}</span><span class="hm-exe split">.exe</span></h1>
-    <ol class="hm-idx">${main.map((id, i) => `<li class="rv" data-d="${300 + i * 50}"><button class="icon" data-id="${id}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(OS.appTitle(id))}</button></li>`).join("")}</ol>
-    <div class="hm-dek">
-      <p class="hm-lead rv">Fighter, builder, eater, traveller. Nine rooms, one person.</p>
-      <div class="rv" data-d="120"><h4>In this issue</h4><p>${fc.profile?.years ? `${fc.profile.years} years at ${esc(fc.profile.gym || "the gym")}. ` : ""}${w.visited?.length ? `${w.visited.length} countries. ` : ""}${f.dishes?.[0] ? `The best ${esc(f.dishes[0].name.split(" with ")[0].toLowerCase())} alive. ` : ""}A turntable that never stops.</p></div>
+<article class="hs">
+  <header class="hs-intro">
+    <h1 class="split">${esc(D.name || "Thomas")}.</h1>
+    <p class="rv">23, with Chinese-Malaysian, Dutch and Indonesian roots. I train MMA, build with AI and live in ${esc(cu.location || "Kuala Lumpur")} right now. This is my story in ${CH.length} chapters.</p>
+    <small class="rv" data-d="120">${esc(w.home || "Netherlands")} / ${esc((cu.location || "Kuala Lumpur").split(",")[0])}</small>
+    <figure class="hs-hero hs-rev"><img data-par=".06" src="${esc(portrait)}" alt="Portrait of ${esc(D.name || "Thomas")}"></figure>
+    <nav class="hs-toc rv" aria-label="Chapters">${CH.map((c, i) => `<a href="#hs-${c[0]}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(OS.appTitle(c[0]))}</a>`).join("")}</nav>
+  </header>
+  ${CH.map(([id, kick, head, img, story, stat, statSub, cta], i) => `
+  <section class="hs-ch hs-${id}" id="hs-${id}">
+    <small class="hs-k rv"><b>${String(i + 1).padStart(2, "0")}</b> / ${esc(OS.appTitle(id))} — ${kick}</small>
+    <h2 class="split" style="font-family:var(${font[id]})">${head}</h2>
+    ${img === "" ? "" : img ? `<figure class="hs-img hs-rev"><img data-par=".08" src="${esc(img)}" alt="" loading="lazy"></figure>` : `<div class="hs-lock hs-rev"><span>FILE T-0001 · ${esc((D.name || "Thomas").toUpperCase())}</span><b>CLASSIFIED</b></div>`}
+    <div class="hs-body">
+      <p class="rv">${story}</p>
+      <div class="hs-stat rv" data-d="80"><b>${stat}</b><span>${statSub}</span></div>
+      <button class="icon hs-go rv" data-d="140" data-id="${id}">${cta} ↗</button>
     </div>
-  </div>
-  <figure class="hm-cr"><img data-par=".08" src="${esc(portrait)}" alt="Portrait of ${esc(D.name || "Thomas")}"><figcaption><span>${esc(D.name || "Thomas")}</span><span>${esc(ab.origin?.split("·")[0]?.trim() || "")}</span></figcaption></figure>
-</section>
-<div class="hm-mq" aria-hidden="true"><div>${[0, 1].map(() => main.map((id) => `${esc(OS.appTitle(id))} ✺ `).join("")).join("")}</div></div>
-<section class="hm-story" aria-label="The story so far: every chapter in 3D"></section>
-<div class="hm-toc-h rv"><h2>Contents</h2><p>Nine chapters, each designed as its own publication. The operating system stays out of the way; the work does the talking.</p></div>
-<section class="hm-grid">
-  ${tile("fightclub", "", `<img src="${IMG.fight}" alt=""><span class="big">FIGHT</span><span class="t"><b>Fight<br>Club</b><small>Main event${fc.profile?.years ? ` · ${fc.profile.years} years` : ""} · ${esc((fc.profile?.disciplines || []).join(" & "))}</small></span>`)}
-  ${tile("world", "", `<img class="pl" style="left:6%;top:12%;--r:-6deg" src="${IMG.w1}" alt=""><img class="pl" style="left:38%;top:8%;--r:5deg" src="${IMG.w2}" alt=""><img class="pl" style="left:66%;top:16%;--r:-2deg" src="${esc(portrait)}" alt=""><span class="stamp">ADMITTED<br>${w.visited?.length || 0} COUNTRIES</span><span class="t"><b>My World</b><small>A personal travel archive</small></span>`, 60)}
-  ${tile("food", "", `<span class="t"><span class="cjk">美食档案</span><b>Food<br>Archives</b><small>Eaten, rated, remembered</small></span><img src="${IMG.food}" alt="">`, 120)}
-  ${tile("music", "", `<img src="${IMG.vinyl}" alt=""><span class="now">Now on the platter<em>${txt(rec.album, "Your record")}</em>${txt(rec.artist)}${rec.year ? ` · ${rec.year}` : ""}<br>Side A · 33⅓ rpm</span><span class="t"><b>In<br>Rotation</b></span>`, 60)}
-  ${tile("cinema", "", `<span class="side">Thomas Film Archive</span><span class="txt"><small>◯ Now showing</small><b>The<br>Cinema</b><small>Films, series &amp; characters</small></span><img src="${IMG.cinema}" alt="">`)}
-  ${tile("about", "", `<span class="vert">About</span><img src="${esc(portrait)}" alt=""><span class="t"><b>${esc(D.name || "Thomas")}</b><small>${esc(ab.origin || "")}</small></span>`)}
-  ${tile("quests", "", `<span class="mani">SIDE<br>QUESTS</span><span class="list">${quests.map((q, i) => `<span><span>${i + 1}</span>${typeof q.title === "string" ? esc(q.title) : "A quest to fill in"}</span>`).join("")}</span>`, 60)}
-  ${tile("classified", "", `<span class="doc">FILE: T-0001<br>SUBJECT: ${esc((D.name || "Thomas").toUpperCase())}<br>STATUS: RESTRICTED<br><br><i style="width:70%"></i><br><i style="width:45%"></i><br><i style="width:60%"></i><br><br><b>CLASSIFIED</b> — access denied</span><span class="rs">SECRET</span>`, 120)}
-  ${tile("currently", "", `<span class="c1"><small>Live</small><b>Currently<i>.</i></b></span>${[["Listening", cu.listening?.artist], ["Eating", cu.eating?.title], ["Building", cu.building], ["Mood", cu.mood]].map(([k, v]) => `<span class="c2"><small>${k}</small><em>${typeof v === "string" ? esc(v) : "To be filled in"}</em></span>`).join("")}`)}
-</section>
+  </section>`).join("")}
+  <section class="hs-end">
+    <h2 class="split">That's me,<br>so far.</h2>
+    <p class="rv">Every chapter is its own little world. Open any of them.</p>
+    <div class="hs-idx">${CH.map((c, i) => `<button class="icon" data-id="${c[0]}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(OS.appTitle(c[0]))}</button>`).join("")}</div>
+  </section>
+</article>
 <section class="hm-foot">
   <div class="hm-fact" id="hmFact"></div>
   <div class="hm-sys">${ids.filter((id) => ["settings", "bin"].includes(id)).concat(["terminal"]).map((id) => `<button class="icon" data-id="${id}">${esc(OS.appTitle(id))} →</button>`).join("")}</div>
