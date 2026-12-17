@@ -40,6 +40,7 @@
       ["currently", "Right now", `${esc(cu.doing || "Right now")}.`, "", `Listening to ${esc(cu.listening?.artist || "something good")}, eating ${esc((cu.eating?.title || "well").toLowerCase())}, building ${esc(cu.building || "things")}.${cu.next ? ` Next stop: ${esc(cu.next)}.` : ""}`, upd || "Live", "last updated", "See the snapshot"],
       ["classified", "One more thing", "Some files<br>stay closed.", null, "Three fragments of a code are hidden in the chapters above. Find them all and this file opens.", "Access denied", "clearance: civilian", "Try the code"],
     ].filter((c) => main.includes(c[0]));
+    window.TX_CHAPTERS = Object.fromEntries(CH.map((c) => [c[0], { kick: c[1], head: c[2] }]));
     const font = { about: "--h-about", fightclub: "--h-fight", world: "--h-world", food: "--h-food", music: "--h-music", cinema: "--h-cinema", quests: "--h-quests", currently: "--h-currently", classified: "--h-classified" };
     return `
 <article class="hs">
@@ -50,6 +51,9 @@
     <figure class="hs-hero hs-rev"><img data-par=".06" src="${esc(portrait)}" alt="Portrait of ${esc(D.name || "Thomas")}"></figure>
     <nav class="hs-toc rv" aria-label="Chapters">${CH.map((c, i) => `<a href="#hs-${c[0]}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(OS.appTitle(c[0]))}</a>`).join("")}</nav>
   </header>
+</article>
+<section class="hm-story" aria-label="My story in 3D: fly through every chapter"></section>
+<article class="hs">
   ${CH.map(([id, kick, head, img, story, stat, statSub, cta], i) => `
   <section class="hs-ch hs-${id}" id="hs-${id}">
     <small class="hs-k rv"><b>${String(i + 1).padStart(2, "0")}</b> / ${esc(OS.appTitle(id))} — ${kick}</small>

@@ -573,7 +573,7 @@
 .st-intro h2 em{font:italic 400 1.04em/.86 var(--serif);letter-spacing:-.02em;color:#e8392b}
 .st-intro p{margin:0;font:400 15px var(--body);color:#b9b2a7}
 .st-cap{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(24px,6vh,64px);max-width:min(560px,70%);opacity:0}
-.st-cap .st-t{display:block;margin:10px 0 6px;font-size:clamp(40px,6vw,92px);line-height:.92;font-weight:600;letter-spacing:-.03em}
+.st-cap .st-t{display:block;margin:10px 0 6px;font-size:clamp(34px,4.6vw,70px);line-height:.92;font-weight:600;letter-spacing:-.03em}
 .st-cap .st-s{display:block;color:#b9b2a7}
 .st-cap.in .st-t,.st-cap.in .st-s,.st-cap.in .st-go{animation:stIn .7s cubic-bezier(.2,.8,.2,1) both}
 .st-cap.in .st-s{animation-delay:.06s}.st-cap.in .st-go{animation-delay:.12s}
@@ -760,3 +760,9 @@
 .rm .hs-rev,.rm .hs-rev img{clip-path:none!important;scale:1!important}
 @media (prefers-reduced-motion:reduce){.hs-rev,.hs-rev img{clip-path:none!important;scale:1!important}}
 .hs-mark{display:block;height:1px;margin-bottom:-1px}
+/* 3D flight as the trailer of the story: chapter headline + two ways forward */
+.st-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.st-btns .st-go{margin-top:0}
+.st-open{padding:12px 18px;border:1px solid transparent;color:#f1ece4;background:#c8321f;font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.st-open:hover{background:#e0412c}.st-open[hidden]{display:none}
+.st-cap.in .st-btns{animation:stIn .7s .12s cubic-bezier(.2,.8,.2,1) both}
