@@ -101,6 +101,8 @@ OS.register({
       // Opening films, one picked at random each time. Each has its own soundtrack.
       const FILMS = [
         { src: "assets/fight/octagon-ink.mp4", poster: "assets/fight/octagon-ink.jpg" },
+        { src: "assets/fight/cage-storm.mp4", poster: "assets/fight/cage-storm.jpg" },
+        { src: "assets/fight/iron-hook.mp4", poster: "assets/fight/iron-hook.jpg" },
       ];
       const clip = FILMS[Math.floor(Math.random() * FILMS.length)];
       intro.innerHTML = `<video src="${clip.src}" poster="${clip.poster}" playsinline preload="auto"></video><button class="fc-unmute" type="button" hidden>🔊 Sound on</button><button class="fc-skip" type="button">Skip intro</button>`;
