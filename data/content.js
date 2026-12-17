@@ -87,9 +87,10 @@ window.THOMAS = {
       { title: "Alexander Volkanovski vs Islam Makhachev", event: "UFC 284, February 2023", result: "Makhachev, unanimous decision", why: "Pound-for-pound #1 vs #2, and Volk took the bigger champion to the wire." },
     ],
     knockouts: [
-      { title: "Max Holloway KOs Justin Gaethje", detail: "UFC 300, 2024. Right hand in the final second of round 5." },
-      { title: "Ilia Topuria KOs Alexander Volkanovski", detail: "UFC 298, 2024. Right hand in round 2 to take the featherweight title." },
-      { title: "Conor McGregor KOs José Aldo", detail: "UFC 194, 2015. One left hand, 13 seconds, new featherweight champion." },
+      // video = YouTube video id, played in the Knockout reel when you press replay
+      { title: "Max Holloway KOs Justin Gaethje", detail: "UFC 300, 2024. Right hand in the final second of round 5.", video: "Q-VCaTt_5jQ" },
+      { title: "Ilia Topuria KOs Alexander Volkanovski", detail: "UFC 298, 2024. Right hand in round 2 to take the featherweight title.", video: "ruShsUQy9NM" },
+      { title: "Conor McGregor KOs José Aldo", detail: "UFC 194, 2015. One left hand, 13 seconds, new featherweight champion.", video: "CI2N1-7tmYc" },
     ],
     predictions: [
       // Upcoming fights. Visitors can pick a winner; your pick is shown after they vote.

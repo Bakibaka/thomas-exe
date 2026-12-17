@@ -716,6 +716,20 @@
 .fc-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .fc-film .fc-skip{position:absolute;right:18px;bottom:16px;font:600 11px/1 var(--f-ui,Inter,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;cursor:pointer;backdrop-filter:blur(6px)}
 .fc-film.out{opacity:0;transform:scale(1.06);pointer-events:none!important}
+.fc-film .fc-unmute{position:absolute;left:18px;bottom:16px;font:600 11px/1 var(--f-ui,Inter,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#000;background:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.fc-reel{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:4%;background:rgba(0,0,0,.86);backdrop-filter:blur(4px);animation:fcReelIn .35s cubic-bezier(.2,.9,.3,1)}
+.fc-reel-box{width:min(100%,960px);background:#000;border:1px solid #2a2a2a;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.fc-reel-top{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:3px solid var(--fc,#e3121b);font:600 11px/1 "Chakra Petch",monospace;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.fc-reel-top span{display:flex;align-items:center;gap:6px;color:var(--fc,#e3121b)}
+.fc-reel-top span i{width:8px;height:8px;border-radius:50%;background:var(--fc,#e3121b);animation:fcLive 1.2s infinite}
+.fc-reel-top b{flex:1;font:20px/1 Anton,sans-serif;letter-spacing:.02em;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-reel-top button{background:none;border:1px solid #444;color:#fff;width:32px;height:32px;cursor:pointer}
+.fc-reel-top button:hover{background:var(--fc,#e3121b);border-color:var(--fc,#e3121b)}
+.fc-reel-vid{position:relative;aspect-ratio:16/9;background:#050505}
+.fc-reel-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fc-reel-foot{padding:10px 12px;font-size:13px;color:#aaa;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fc-reel-foot a{color:#fff}
+@keyframes fcReelIn{from{opacity:0;transform:scale(1.04)}}
 /* Story dive: camera flies into the screen, then the app opens */
 .st-pin.st-dive .st-cap,.st-pin.st-dive .st-rail{opacity:0!important;transition:opacity .25s}
 .st-pin.st-dive::after{content:"";position:absolute;inset:0;background:#f4efe6;opacity:var(--dv,0);pointer-events:none}

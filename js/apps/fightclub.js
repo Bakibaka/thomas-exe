@@ -98,14 +98,22 @@ OS.register({
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) intro.remove();
     else {
       intro.classList.add("fc-film");
-      intro.innerHTML = `<video src="assets/fight/octagon-ink.mp4" poster="assets/fight/octagon-ink.jpg" muted playsinline autoplay preload="auto"></video><button class="fc-skip" type="button">Skip intro</button>`;
+      // Opening films, one picked at random each time. Each has its own soundtrack.
+      const FILMS = [
+        { src: "assets/fight/octagon-ink.mp4", poster: "assets/fight/octagon-ink.jpg" },
+      ];
+      const clip = FILMS[Math.floor(Math.random() * FILMS.length)];
+      intro.innerHTML = `<video src="${clip.src}" poster="${clip.poster}" playsinline preload="auto"></video><button class="fc-unmute" type="button" hidden>🔊 Sound on</button><button class="fc-skip" type="button">Skip intro</button>`;
       const v = intro.querySelector("video");
-      let hit = false, done = false;
+      let done = false;
       const end = () => { if (done) return; done = true; intro.classList.add("out"); setTimeout(() => intro.remove(), 700); };
-      v.addEventListener("timeupdate", () => { if (!hit && v.currentTime > 6.9) { hit = true; sfx.slam(); burst(0.5, 0.6, "highpass", 2500); } });
       v.addEventListener("ended", end); v.addEventListener("error", end);
+      const um = intro.querySelector(".fc-unmute");
+      um.addEventListener("click", (e) => { e.stopPropagation(); v.muted = false; um.hidden = true; });
       intro.addEventListener("click", end);
-      v.play()?.catch(end);
+      // Play with sound (the window was opened by a click, so browsers allow it). If a browser refuses, play muted with a "Sound on" button.
+      v.muted = !settings.sound; v.volume = Math.min(1, settings.volume * 1.6 || 0.8);
+      v.play()?.catch(() => { v.muted = true; if (settings.sound) um.hidden = false; v.play()?.catch(end); });
     }
 
     /* ---------- heavy bag ---------- */
@@ -224,7 +232,7 @@ OS.register({
           </article>`;
         }).join("")}</div>
         <h3 class="fc-h3"><span>Knockout reel</span></h3>
-        <div class="fc-kos">${(F.knockouts || []).map((k, i) => `<button class="fc-koc" style="--i:${i}"><span class="n">0${i + 1}</span><b>${h(k.title)}</b><span class="d">${h(k.detail)}</span><i>▶ replay</i></button>`).join("")}</div>`,
+        <div class="fc-kos">${(F.knockouts || []).map((k, i) => `<button class="fc-koc" style="--i:${i}"><span class="n">0${i + 1}</span><b>${h(k.title)}</b><span class="d">${h(k.detail)}</span><i>▶ ${k.video ? "watch the KO" : "replay"}</i></button>`).join("")}</div>`,
       Predictions: () => {
         const picks = store.get("fc.picks", {});
         return `<p class="fc-help">Pick a winner. Then see who Thomas picked.</p><div class="fc-preds">${(F.predictions || []).map((p, i) => {
@@ -269,6 +277,8 @@ OS.register({
       if (name === "Fights & KOs") {
         $$(".fc-koc", panel).forEach((b) => (b.onclick = () => {
           b.classList.remove("boom"); void b.offsetWidth; b.classList.add("boom");
+          const k = (F.knockouts || [])[+b.style.getPropertyValue("--i")];
+          if (k && k.video) setTimeout(() => reel(k), 450);
           sfx.power(); setTimeout(sfx.crowd, 120); unlock("ko");
           win.el.classList.remove("shake"); void win.el.offsetWidth; win.el.classList.add("shake");
         }));
@@ -279,6 +289,19 @@ OS.register({
           sfx.slam(); setTimeout(sfx.bell, 120); show("Predictions");
         })));
       }
+    };
+
+    /* ---------- knockout reel: plays the real KO in a broadcast-style player ---------- */
+    const reel = (k) => {
+      const m = document.createElement("div"); m.className = "fc-reel"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", t(k.title));
+      m.innerHTML = `<div class="fc-reel-box"><div class="fc-reel-top"><span><i></i>Replay</span><b>${h(k.title)}</b><button type="button" aria-label="Close">✕</button></div>
+        <div class="fc-reel-vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(k.video)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(t(k.title))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <div class="fc-reel-foot">${h(k.detail)} <a href="https://www.youtube.com/watch?v=${encodeURIComponent(k.video)}" target="_blank" rel="noopener">Open on YouTube ↗</a></div></div>`;
+      const close = () => { m.remove(); removeEventListener("keydown", esc_); };
+      const esc_ = (e) => { if (e.key === "Escape") close(); };
+      m.addEventListener("click", (e) => { if (e.target === m || e.target.closest(".fc-reel-top button")) close(); });
+      addEventListener("keydown", esc_);
+      win.el.append(m);
     };
 
     /* ---------- tier list: pointer drag (mouse + touch) and tap-to-place ---------- */

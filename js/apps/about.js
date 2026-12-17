@@ -1,7 +1,7 @@
 /* 7. ABOUT ME — video-game character select + profile */
 OS.register({
   id: "about", title: "About Me", sub: "Player 1", w: 900, h: 640,
-  render(body) {
+  render(body, win) {
     const { D, h, t, esc, sound, unlock, $, $$ } = OS;
     const A = D.about || {};
     // 16×20 pixel sprite. Letters map to palette keys.
@@ -88,9 +88,48 @@ OS.register({
       say(lines[Math.min(pokes - 1, lines.length - 1)]);
       if (pokes === 5) unlock("poke");
     };
+    // Press start: a retro "player select, stats, main quest, GO" sequence for the selected character.
     $(".ab-start", body).onclick = () => {
-      [523, 659, 784, 1047, 1319].forEach((f, i) => sound.tone(f, 0.12, "square", 0.12, i * 0.08));
-      say("Player 1 ready!");
+      const c = chars[sel];
+      const stats = A.stats || [];
+      const main = (D.quests || []).find((q) => q.type === "main" && q.status === "active");
+      const g = document.createElement("div"); g.className = "ab-game"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Player 1");
+      g.innerHTML = `<div class="ab-g-scan"></div>
+        <div class="ab-g-stage s1"><small>Player 1</small><div class="ab-g-spr">${sprite(c.pal || PAL[0])}</div>
+          <h3>${h(c.name)}</h3><p>${sel === 0 ? h(A.class) : h(c.blurb)}</p>${sel === 0 && A.level ? `<b class="ab-g-lv">LV ${esc(String(A.level))}</b>` : ""}</div>
+        <div class="ab-g-stage s2"><small>Stats</small>${stats.map((s) => `<div class="ab-g-st"><span>${esc(s.label)}</span><div><i style="--v:${s.value ?? 0}%"></i></div><b>${s.value ?? "??"}</b></div>`).join("")}</div>
+        ${main ? `<div class="ab-g-stage s3"><small>Main quest</small><h3>${h(main.title)}</h3><div class="ab-g-q"><i style="--v:${main.progress || 0}%"></i></div><p>${main.progress || 0}% complete${main.reward ? ` · Reward: ${h(main.reward)}` : ""}</p></div>` : ""}
+        <div class="ab-g-stage s4"><div class="ab-g-ready">READY?</div><div class="ab-g-go">GO!</div>
+          <div class="ab-g-btns">${OS.apps.quests ? `<button class="ab-g-quest">Open quest log ▸</button>` : ""}<button class="ab-g-back">Back</button></div></div>
+        <button class="ab-g-skip" aria-label="Skip">Skip ▸▸</button>`;
+      (win && win.el ? win.el : body).append(g);
+      const stages = $$(".ab-g-stage", g);
+      let i = -1, timer = 0;
+      const blip = (f, n = 1) => { for (let k = 0; k < n; k++) sound.tone(f + k * 120, 0.09, "square", 0.12, k * 0.07); };
+      const next = () => {
+        clearTimeout(timer);
+        if (i >= 0) stages[i].classList.remove("on");
+        i = Math.min(i + 1, stages.length - 1);
+        const st = stages[i]; st.classList.add("on");
+        if (st.classList.contains("s1")) sound.coin();
+        if (st.classList.contains("s2")) $$(".ab-g-st", st).forEach((r, k) => setTimeout(() => { r.classList.add("go"); blip(440 + k * 60); }, 200 + k * 260));
+        if (st.classList.contains("s3")) { setTimeout(() => $(".ab-g-q", st).classList.add("go"), 250); blip(660, 3); }
+        if (st.classList.contains("s4")) {
+          $(".ab-g-skip", g).hidden = true;
+          blip(392); setTimeout(() => blip(392), 500);
+          setTimeout(() => { st.classList.add("go"); [523, 659, 784, 1047, 1319].forEach((f, k) => sound.tone(f, 0.14, "square", 0.13, k * 0.07)); }, 1000);
+          return;
+        }
+        timer = setTimeout(next, st.classList.contains("s2") ? 600 + stats.length * 260 + 900 : 2200);
+      };
+      const key = (e) => { if (e.key === "Escape") close(); else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (i < stages.length - 1) next(); } };
+      const close = () => { clearTimeout(timer); removeEventListener("keydown", key); g.classList.add("out"); setTimeout(() => g.parentNode && g.parentNode.removeChild(g), 350); };
+      addEventListener("keydown", key);
+      $(".ab-g-skip", g).onclick = (e) => { e.stopPropagation(); i = stages.length - 2; next(); };
+      g.addEventListener("click", (e) => { if (!e.target.closest("button") && i < stages.length - 1) next(); });
+      $(".ab-g-back", g).onclick = close;
+      const qb = $(".ab-g-quest", g); if (qb) qb.onclick = () => { close(); OS.open("quests"); };
+      next();
     };
     pick(0);
   },
