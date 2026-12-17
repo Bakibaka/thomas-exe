@@ -1086,3 +1086,37 @@
 .fa-special small{text-transform:uppercase;letter-spacing:.1em;color:var(--fr)}
 .fa-special h3{margin:4px 0}
 .fa-special p{margin:0}
+
+/* About: Press start sequence */
+.ab-game{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:#0d0b1f;color:#fff;font-family:"Press Start 2P",monospace;overflow:hidden;cursor:pointer;animation:abGIn .35s steps(6)}
+.ab-game.out{animation:abGOut .35s steps(6) forwards}
+.ab-g-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
+.ab-g-stage{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.ab-g-stage.on{display:flex;animation:abGStage .4s steps(5)}
+.ab-g-stage small{font-size:11px;letter-spacing:.2em;color:var(--p1,#00f5d4)}
+.ab-g-stage h3{margin:0;font:400 clamp(20px,4vw,34px)/1.2 "Press Start 2P",monospace;color:#ffd23f;text-shadow:4px 4px 0 var(--p2,#f15bb5)}
+.ab-g-stage p{margin:0;max-width:46ch;font:13px/1.6 var(--body,Inter,sans-serif);color:#c7c2ff}
+.ab-g-spr{width:120px;animation:abGBob .6s steps(2) infinite}
+.ab-g-spr svg{width:100%;height:auto;display:block}
+.ab-g-lv{font-size:12px;color:#fff;background:var(--p2,#f15bb5);padding:8px 10px;box-shadow:4px 4px 0 #000}
+.ab-g-st{display:grid;grid-template-columns:130px 1fr 40px;align-items:center;gap:12px;width:min(520px,90%);font-size:10px;opacity:0}
+.ab-g-st.go{opacity:1;animation:abGStage .2s steps(3)}
+.ab-g-st span{text-align:right;color:#c7c2ff}
+.ab-g-st div,.ab-g-q{height:14px;background:#221d45;border:2px solid #fff;box-shadow:3px 3px 0 #000}
+.ab-g-st i,.ab-g-q i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--p1,#00f5d4) 0 8px,#00c9ad 8px 10px);transition:width .8s steps(12)}
+.ab-g-st.go i,.ab-g-q.go i{width:var(--v)}
+.ab-g-q{width:min(420px,90%)}
+.ab-g-ready,.ab-g-go{font-size:clamp(34px,8vw,72px);color:#ffd23f;text-shadow:6px 6px 0 var(--p2,#f15bb5)}
+.ab-g-ready{animation:blink .5s steps(1) infinite}
+.ab-g-go,.ab-g-btns{display:none}
+.s4.go .ab-g-ready{display:none}
+.s4.go .ab-g-go{display:block;animation:abGGo .5s cubic-bezier(.2,2,.4,1)}
+.s4.go .ab-g-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:abGStage .4s .3s steps(4) both}
+.ab-g-btns button,.ab-g-skip{font:400 11px/1 "Press Start 2P",monospace;padding:12px 14px;background:var(--p2,#f15bb5);color:#fff;border:3px solid #fff;box-shadow:4px 4px 0 #000;cursor:pointer}
+.ab-g-btns .ab-g-back{background:#221d45}
+.ab-g-skip{position:absolute;right:16px;bottom:16px;z-index:2;background:transparent;font-size:9px;padding:8px 10px}
+@keyframes abGIn{from{clip-path:inset(50% 0 50% 0)}}
+@keyframes abGOut{to{clip-path:inset(50% 0 50% 0)}}
+@keyframes abGStage{from{opacity:0;transform:translateY(10px)}}
+@keyframes abGBob{50%{transform:translateY(-6px)}}
+@keyframes abGGo{from{transform:scale(3);opacity:0}}
