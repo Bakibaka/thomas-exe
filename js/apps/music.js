@@ -5,7 +5,7 @@ OS.register({
     const { D, h, t, esc, sound, unlock, settings, store, $, $$ } = OS;
     const M = D.music || {};
     const recs = M.records || [];
-    let cur = 0, playing = false, rpm = 33, vibe = "chill";
+    let cur = 0, playing = false, rpm = 33, vibe = "chill", mood = false, audio = null;
 
     body.innerHTML = `
       <header class="mu-hero"><div class="mu-hph" aria-hidden="true"><img data-par=".12" src="${window.TX_IMG?.vinyl || ""}" alt=""></div>
@@ -71,7 +71,37 @@ OS.register({
     };
     const mf = (m) => 440 * 2 ** ((m - 69) / 12);
     let timer, step = 0, nextT = 0, analyser, bus;
-    const startAudio = () => {
+    /* Real 30s preview of the record's favourite track via the iTunes Search API; falls back to the lo-fi loop. */
+    const previews = store.get("mu.prev", {});
+    const preview = async (r) => {
+      const q = `${t(r.fav, "")} ${t(r.artist, "")}`.trim(); if (!t(r.fav, "")) return null;
+      if (q in previews) return previews[q];
+      try {
+        const j = await new Promise((ok, no) => { /* JSONP: the iTunes API does not reliably send CORS headers */
+          const cb = "txIt" + Date.now(), sc = document.createElement("script"), done = (v) => { delete window[cb]; sc.remove(); v ? ok(v) : no(); };
+          window[cb] = done; sc.onerror = () => done(); setTimeout(() => window[cb] && done(), 6000);
+          sc.src = `https://itunes.apple.com/search?media=music&entity=song&limit=5&callback=${cb}&term=${encodeURIComponent(q)}`; document.head.appendChild(sc);
+        });
+        const hit = (j.results || []).find((x) => x.previewUrl); previews[q] = hit ? hit.previewUrl : null; store.set("mu.prev", previews); return previews[q];
+      } catch { return null; }
+    };
+    const startAudio = async () => {
+      if (!settings.sound) { $(".mu-snd", body).textContent = "Sound is muted. Unmute in the taskbar to hear the record."; return; }
+      if (!mood) {
+        const i = cur, u = await preview(recs[i] || {});
+        if (!playing || cur !== i || mood) return;
+        if (u) {
+          audio = new Audio(u); audio.volume = Math.min(1, sound.vol() * 2);
+          audio.playbackRate = rpm === 45 ? 1.36 : 1; audio.preservesPitch = false;
+          audio.onended = () => { if (playing) setPlay(false); };
+          audio.play().catch(() => {});
+          $(".mu-snd", body).innerHTML = `Playing a 30-second preview of ${h(recs[i].fav)}. Preview courtesy of Apple Music.`;
+          return;
+        }
+      }
+      startLoop();
+    };
+    const startLoop = () => {
       if (!settings.sound) { $(".mu-snd", body).textContent = "Sound is muted. Unmute in the taskbar to hear the generated loop."; return; }
       const ctx = sound.ctx; if (!ctx) return;
       if (ctx.state === "suspended") ctx.resume();
@@ -112,7 +142,7 @@ OS.register({
       };
       timer = setInterval(sched, 40); sched();
     };
-    const stopAudio = () => { clearInterval(timer); timer = null; if (bus) { const b = bus; b.gain.setTargetAtTime(0, sound.ctx.currentTime, 0.08); setTimeout(() => b.disconnect(), 400); } bus = null; analyser = null; };
+    const stopAudio = () => { if (audio) { audio.pause(); audio.src = ""; audio = null; } clearInterval(timer); timer = null; if (bus) { const b = bus; b.gain.setTargetAtTime(0, sound.ctx.currentTime, 0.08); setTimeout(() => b.disconnect(), 400); } bus = null; analyser = null; };
 
     let vuRaf;
     const vu = () => {
@@ -131,7 +161,7 @@ OS.register({
       else { stopAudio(); setTimeout(() => cancelAnimationFrame(vuRaf), 600); needle.style.transform = "rotate(-45deg)"; }
     };
     playBtn.onclick = () => setPlay(!playing);
-    $$(".mu-rpm button", body).forEach((b) => (b.onclick = () => { rpm = +b.dataset.r; $$(".mu-rpm button", body).forEach((x) => x.setAttribute("aria-pressed", x === b)); vinyl.style.setProperty("--spd", rpm === 45 ? "1.33s" : "1.8s"); sound.click(); }));
+    $$(".mu-rpm button", body).forEach((b) => (b.onclick = () => { rpm = +b.dataset.r; $$(".mu-rpm button", body).forEach((x) => x.setAttribute("aria-pressed", x === b)); vinyl.style.setProperty("--spd", rpm === 45 ? "1.33s" : "1.8s"); if (audio) audio.playbackRate = rpm === 45 ? 1.36 : 1; sound.click(); }));
     const onSound = () => { if (playing) { stopAudio(); startAudio(); } };
     document.addEventListener("tx:sound", onSound);
     win.onClose(() => { stopAudio(); cancelAnimationFrame(vuRaf); document.removeEventListener("tx:sound", onSound); });
@@ -146,8 +176,8 @@ OS.register({
     const show = (k) => {
       $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", b.dataset.t === k));
       panel.innerHTML = TABS[k](); panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in"); paintCovers(panel);
-      $$(".mu-sleeve", panel).forEach((s) => { s.classList.toggle("on", +s.dataset.i === cur); s.onclick = () => { const was = playing; if (was) setPlay(false); sound.whoosh(); load(+s.dataset.i); if (was) setTimeout(() => setPlay(true), 500); }; });
-      $$(".mu-vibe", panel).forEach((b) => (b.onclick = () => { vibe = b.dataset.v; $$(".mu-tape", panel).forEach((x) => x.classList.toggle("on", x.dataset.v === vibe)); if (playing) { stopAudio(); startAudio(); } else setPlay(true); }));
+      $$(".mu-sleeve", panel).forEach((s) => { s.classList.toggle("on", +s.dataset.i === cur); s.onclick = () => { if (playing) setPlay(false); mood = false; sound.whoosh(); load(+s.dataset.i); setTimeout(() => setPlay(true), 500); }; });
+      $$(".mu-vibe", panel).forEach((b) => (b.onclick = () => { vibe = b.dataset.v; mood = true; $$(".mu-tape", panel).forEach((x) => x.classList.toggle("on", x.dataset.v === vibe)); if (playing) { stopAudio(); startAudio(); } else setPlay(true); }));
     };
     tabs.innerHTML = Object.keys(TABS).map((k) => `<button data-t="${k}">${k}</button>`).join("");
     $$("button", tabs).forEach((b) => (b.onclick = () => { sound.click(); show(b.dataset.t); }));
