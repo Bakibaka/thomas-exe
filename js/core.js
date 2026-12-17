@@ -162,6 +162,9 @@ const focus = (id) => {
 const open = (id, opts = {}) => {
   const def = apps[id]; if (!def) return;
   closeMenus();
+  // Chapters read like pages: one at a time, full-screen. Opening another chapter closes the previous one.
+  const page = MAIN_APPS.includes(id);
+  if (page) Object.keys(wins).forEach((k) => { if (k !== id && MAIN_APPS.includes(k)) close(k); });
   if (wins[id]) {
     const w = wins[id];
     if (w.min) restore(id); else focus(id);
@@ -213,7 +216,7 @@ const open = (id, opts = {}) => {
   const w = (wins[id] = { el, task, min: false, max: false, cleanup: [] });
   w.onClose = (fn) => w.cleanup.push(fn);
   bindWindow(id, w);
-  if (mobile()) el.classList.add("max");
+  if (mobile() || page) { el.classList.add("max"); w.max = true; }
   focus(id);
   sound.open();
 
