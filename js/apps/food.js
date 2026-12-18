@@ -47,7 +47,7 @@ OS.register({
         </article>`).join("")}</div>`,
       Rankings: () => `<ol class="fa-rank">${(F.dishes || []).map((d, i) => `<li><span class="n">${i + 1}</span><b>${h(d.name)}</b><span class="c">${h(d.cuisine)}</span></li>`).join("")}</ol>
         <p class="fa-note">Ranking follows the order of <code>food.dishes</code> in data/content.js.</p>`,
-      Photos: () => `<div class="fa-roll">${(F.photos || []).map((src, i) => `<figure style="--r:${(i % 3 - 1) * 1.5}deg"><img src="${esc(src)}" alt="Food photo by Thomas" loading="lazy"></figure>`).join("")}</div>`,
+      Photos: () => `<div class="fa-roll">${(F.photos || []).map((src, i) => `<button class="fa-ph" style="--i:${i}" data-src="${esc(src)}" aria-label="Enlarge photo ${i + 1}"><img src="${esc(src)}" alt="Food photo by Thomas" loading="lazy" decoding="async"><span>Nº ${String(i + 1).padStart(2, "0")}</span></button>`).join("")}</div>`,
       "Bucket list": () => `<div class="fa-tickets">${(F.bucketList || []).map((b, i) => {
         const on = b.done || ticks[i];
         return `<button class="fa-ticket ${on ? "done" : ""}" data-i="${i}"><small>Order #${String(i + 101)}</small><b>${h(b.dish)}</b><span>${h(b.where)}</span><i>${on ? "Served" : "Pending"}</i></button>`;
@@ -58,6 +58,10 @@ OS.register({
       $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", b.dataset.t === k));
       panel.innerHTML = TABS[k](); panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
       $$(".fa-ticket", panel).forEach((b) => (b.onclick = () => { ticks[b.dataset.i] = !ticks[b.dataset.i]; store.set("food.ticks", ticks); sound.stamp(); show(k); }));
+      $$(".fa-ph", panel).forEach((b) => (b.onclick = () => {
+        const lb = document.createElement("div"); lb.className = "fa-lb"; lb.innerHTML = `<img src="${esc(b.dataset.src)}" alt="Food photo by Thomas">`;
+        lb.onclick = () => lb.remove(); body.querySelector(".fa").appendChild(lb); sound.click();
+      }));
     };
     tabs.innerHTML = Object.keys(TABS).map((k) => `<button data-t="${k}">${k}</button>`).join("");
     $$("button", tabs).forEach((b) => (b.onclick = () => { sound.click(); show(b.dataset.t); }));
