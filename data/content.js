@@ -43,6 +43,14 @@ window.THOMAS = {
      ================================================================ */
   fightClub: {
     training: "I train MMA myself: 11 years at Ruthless Fight Company, both striking and grappling.",
+    gym: {
+      videos: [
+        { src: "assets/fight/me/sparring.mp4", poster: "assets/fight/me/sparring.jpg", label: "Sparring" },
+        { src: "assets/fight/me/padwork.mp4", poster: "assets/fight/me/padwork.jpg", label: "Pad work" },
+      ],
+      photos: ["assets/fight/me/photo-1.jpg", "assets/fight/me/photo-2.jpg", "assets/fight/me/photo-3.jpg",
+        "assets/fight/me/photo-4.jpg", "assets/fight/me/photo-5.jpg", "assets/fight/me/photo-6.jpg"],
+    },
     // "My Fighter Profile" tab
     profile: { name: "Thomas", photo: "assets/photos/about.jpg", gym: "Ruthless Fight Company", years: 11, disciplines: ["Striking", "Grappling"] },
     // Fighter portraits, by exact name: official full-body photos from each fighter's page on ufc.com (loaded from ufc.com).
