@@ -43,6 +43,7 @@ window.THOMAS = {
      ================================================================ */
   fightClub: {
     training: "I train MMA myself: 11 years at Ruthless Fight Company, both striking and grappling.",
+    hero: "assets/fight/me/hero.jpg",   // Fight Club header photo
     gym: {
       videos: [
         { src: "assets/fight/me/sparring.mp4", poster: "assets/fight/me/sparring.jpg", label: "Sparring" },
@@ -52,7 +53,7 @@ window.THOMAS = {
         "assets/fight/me/photo-4.jpg", "assets/fight/me/photo-5.jpg", "assets/fight/me/photo-6.jpg"],
     },
     // "My Fighter Profile" tab
-    profile: { name: "Thomas", photo: "assets/photos/about.jpg", gym: "Ruthless Fight Company", years: 11, disciplines: ["Striking", "Grappling"] },
+    profile: { name: "Thomas", photo: "assets/fight/me/photo-1.jpg", gym: "Ruthless Fight Company", years: 11, disciplines: ["Striking", "Grappling"] },
     // Fighter portraits, by exact name: official full-body photos from each fighter's page on ufc.com (loaded from ufc.com).
     // A fighter without a photo here gets a silhouette. A GOAT entry can also set its own photo: "...".
     photos: {

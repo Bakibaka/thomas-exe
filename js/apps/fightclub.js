@@ -73,7 +73,7 @@ OS.register({
       <div class="fc-intro"></div>
       <div class="fc">
         <header class="fc-hero">
-          <div class="fc-ph" aria-hidden="true"><img data-par=".1" src="${window.TX_IMG?.fight || ""}" alt=""></div>
+          <div class="fc-ph" aria-hidden="true"><img data-par=".1" src="${esc(F.hero || window.TX_IMG?.fight || "")}" alt=""></div>
           <div class="fc-band" aria-hidden="true"><span>MAIN EVENT</span><small>${h(P.gym || "")}${P.years ? ` · ${P.years} yrs` : ""}</small></div>
           <div class="fc-bug"><i></i>LIVE <span>Main event · tonight · no rules except these</span></div>
           <div class="fc-title">
