@@ -99,12 +99,14 @@ OS.register({
     else {
       intro.classList.add("fc-film");
       // Opening films, one picked at random each time. Each has its own soundtrack.
+      // Moonfall Rush is the intro; the older films stay listed for rotation later.
       const FILMS = [
+        { src: "assets/fight/moonfall-rush.mp4", poster: "assets/fight/moonfall-rush.jpg" },
         { src: "assets/fight/octagon-ink.mp4", poster: "assets/fight/octagon-ink.jpg" },
         { src: "assets/fight/cage-storm.mp4", poster: "assets/fight/cage-storm.jpg" },
         { src: "assets/fight/iron-hook.mp4", poster: "assets/fight/iron-hook.jpg" },
       ];
-      const clip = FILMS[Math.floor(Math.random() * FILMS.length)];
+      const clip = FILMS[0];
       intro.innerHTML = `<video src="${clip.src}" poster="${clip.poster}" playsinline preload="auto"></video><button class="fc-unmute" type="button" hidden>🔊 Sound on</button><button class="fc-skip" type="button">Skip intro</button>`;
       const v = intro.querySelector("video");
       let done = false;
