@@ -792,3 +792,7 @@
 .ci-clip-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .fa-line>span:first-child{flex:none}.fa-line>span+span{text-align:right;min-width:0}
 .app-food .fx-band div:first-child{-webkit-text-stroke:1.5px var(--fk)}
+.fa-roll{columns:4 200px;column-gap:16px;padding:clamp(24px,4cqi,48px)}
+.fa-roll figure{margin:0 0 16px;break-inside:avoid;background:#fff;padding:8px 8px 22px;box-shadow:0 10px 22px -10px rgba(0,0,0,.4);transform:rotate(var(--r));transition:transform .2s}
+.fa-roll figure:hover{transform:rotate(0) scale(1.03)}
+.fa-roll img{display:block;width:100%;height:auto}
