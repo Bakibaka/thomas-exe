@@ -169,6 +169,8 @@ window.THOMAS = {
       { dish: "Authentic Greek Seafood", where: "Greek Islands, Greece", done: false },
       { dish: "Authentic Sushi Omakase", where: "Tokyo, Japan", done: false },
     ],
+    // Your own food photos (stills from your videos), shown in the Photos tab.
+    photos: ["assets/food/p01.jpg", "assets/food/p02.jpg", "assets/food/p03.jpg", "assets/food/p04.jpg", "assets/food/p05.jpg", "assets/food/p06.jpg", "assets/food/p07.jpg", "assets/food/p08.jpg", "assets/food/p09.jpg", "assets/food/p10.jpg", "assets/food/p11.jpg", "assets/food/p12.jpg", "assets/food/p13.jpg", "assets/food/p14.jpg", "assets/food/p15.jpg", "assets/food/p16.jpg"],
     obsessions: ["Cantonese comfort food", "Discovering Kuala Lumpur's hidden food gems", "Middle Eastern food and lamb biryani", "Finding the perfect sushi spot", "Traditional charcoal-grilled seafood"],
     outro: "Always looking for the next memorable meal, whether it's at a hidden local restaurant, a street food stall or my grandma's dining table.",
   },

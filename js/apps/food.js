@@ -47,6 +47,7 @@ OS.register({
         </article>`).join("")}</div>`,
       Rankings: () => `<ol class="fa-rank">${(F.dishes || []).map((d, i) => `<li><span class="n">${i + 1}</span><b>${h(d.name)}</b><span class="c">${h(d.cuisine)}</span></li>`).join("")}</ol>
         <p class="fa-note">Ranking follows the order of <code>food.dishes</code> in data/content.js.</p>`,
+      Photos: () => `<div class="fa-roll">${(F.photos || []).map((src, i) => `<figure style="--r:${(i % 3 - 1) * 1.5}deg"><img src="${esc(src)}" alt="Food photo by Thomas" loading="lazy"></figure>`).join("")}</div>`,
       "Bucket list": () => `<div class="fa-tickets">${(F.bucketList || []).map((b, i) => {
         const on = b.done || ticks[i];
         return `<button class="fa-ticket ${on ? "done" : ""}" data-i="${i}"><small>Order #${String(i + 101)}</small><b>${h(b.dish)}</b><span>${h(b.where)}</span><i>${on ? "Served" : "Pending"}</i></button>`;
