@@ -801,3 +801,14 @@
 .fa-lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(15,10,6,.88);cursor:zoom-out;animation:fa-lbin .25s ease}
 .fa-lb img{max-width:92%;max-height:90%;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 @keyframes fa-lbin{from{opacity:0}}
+
+/* Fight Club: own training footage */
+.fc-gym{margin-top:28px}
+.fc-gym-vids{display:flex;gap:14px;align-items:flex-start;margin:12px 0 14px}
+.fc-gym-vids figure{margin:0;flex:1 1 0;min-width:0}
+.fc-gym-vids figure:last-child{flex:0 0 22%}
+.fc-gym-vids video{width:100%;display:block;border-radius:10px;background:#000}
+.fc-gym-vids figcaption{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-top:6px}
+.fc-gym-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.fc-gym-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}
+@media (max-width:640px){.fc-gym-vids{flex-direction:column}.fc-gym-vids figure:last-child{flex-basis:auto;width:70%}.fc-gym-grid{grid-template-columns:repeat(3,1fr)}}

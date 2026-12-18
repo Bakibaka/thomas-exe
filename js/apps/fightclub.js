@@ -210,7 +210,12 @@ OS.register({
             <div class="fc-disc">${disc.map((d, i) => `<div class="fc-dtile" style="--i:${i}"><span>0${i + 1}</span><b>${h(d)}</b></div>`).join("")}</div>
             ${F.training ? `<blockquote>${h(F.training)}</blockquote>` : ""}
           </div>
-        </section>`;
+        </section>
+        ${F.gym ? `<section class="fc-gym">
+          <div class="fc-tape">In the gym</div>
+          <div class="fc-gym-vids">${(F.gym.videos || []).map((v) => `<figure><video src="${esc(v.src)}" poster="${esc(v.poster)}" controls playsinline preload="none"></video><figcaption>${h(v.label)}</figcaption></figure>`).join("")}</div>
+          <div class="fc-gym-grid">${(F.gym.photos || []).map((src) => `<img src="${esc(src)}" alt="Thomas training" loading="lazy">`).join("")}</div>
+        </section>` : ""}`;
       },
       "Tier list": () => {
         const saved = store.get("fc.tiers", null);
