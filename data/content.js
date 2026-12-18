@@ -257,10 +257,10 @@ window.THOMAS = {
     ],
     traits: ["Curious", "Driven", "Open-minded"],
     interests: ["MMA", "AI"],
-    strengths: ["Ambitious", "Entrepreneurial", "Eager to learn"],
-    weaknesses: ["Overthinking", "Seeking validation", "Impatient"],
-    habits: ["Overanalyses everything", "Always wants to learn something new", "Dreams up and builds new projects"],
-    funnyFacts: ["Speaks a whole dialect of self-invented filler words, like \"baki\" and \"moffo\"."],
+    strengths: ["Ambitious, aims high", "Entrepreneurial mindset", "Fast, eager learner"],
+    weaknesses: ["Can overthink decisions", "Asks for a lot of feedback", "Wants results fast"],
+    habits: ["Analyses every problem in depth", "Keeps learning new skills and tools", "Turns ideas into projects and builds them"],
+    funnyFacts: ["Built this entire website, Thomas.exe, together with AI."],
     alts: [], // optional extra "skins", e.g. { name: "Gym Thomas", blurb: "..." }
   },
 
