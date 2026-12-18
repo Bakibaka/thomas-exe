@@ -42,7 +42,7 @@ OS.register({
         const seen = store.get("ci.seen", {});
         return `<ul class="ci-watch">${(C.watchlist || []).map((w, i) => `<li><button class="${seen[i] ? "seen" : ""}" data-i="${i}"><span class="ck"></span>${h(w)}</button></li>`).join("")}</ul><p class="ci-note">Tick off what you've seen (saved in this browser).</p>`;
       },
-      "Roll the reel": () => `<div class="ci-slot"><div class="ci-window"><div class="ci-strip"></div></div><button class="ci-roll">Roll the reel</button><p class="ci-pick" aria-live="polite"></p></div>`,
+      "Roll the reel": () => `<div class="ci-slot"><div class="ci-window"><div class="ci-strip"></div></div><button class="ci-roll">Roll the reel</button><p class="ci-pick" aria-live="polite"></p><div class="ci-clip"></div></div>`,
     };
     const tabs = $(".ci-tabs", body), panel = $(".ci-panel", body);
     const go = (k) => {
@@ -54,14 +54,22 @@ OS.register({
         const strip = $(".ci-strip", panel);
         const fill = (arr) => (strip.innerHTML = arr.map((x) => `<div>${esc(x)}</div>`).join(""));
         fill([pool()[0] || "Add films"]);
+        // After landing: play the official trailer of the pick (YouTube, privacy-enhanced embed)
+        const showClip = (title) => {
+          const it = [...(C.films || []), ...(C.series || [])].find((x) => t(x.title) === title);
+          const box = $(".ci-clip", panel);
+          if (!it || !it.trailer || !box) return;
+          box.innerHTML = `<div class="ci-clip-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.trailer)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(title)} trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
         roll.onclick = () => {
           const p = pool(); if (!p.length) return;
           const seq = Array.from({ length: 24 }, () => rand(p)); const pick = seq[seq.length - 1];
           fill(seq); strip.style.transition = "none"; strip.style.transform = "translateY(0)"; void strip.offsetWidth;
           strip.style.transition = "transform 2.2s cubic-bezier(.15,.8,.2,1)"; strip.style.transform = `translateY(-${(seq.length - 1) * 64}px)`;
           let n = 0; const tk = setInterval(() => { sound.key(); if (++n > 18) clearInterval(tk); }, 100);
-          roll.disabled = true; $(".ci-pick", panel).textContent = "";
-          setTimeout(() => { roll.disabled = false; sound.bell(); unlock("reel"); $(".ci-pick", panel).innerHTML = `Tonight's feature: <b>${esc(pick)}</b>`; }, 2300);
+          roll.disabled = true; $(".ci-pick", panel).textContent = ""; $(".ci-clip", panel).innerHTML = "";
+          setTimeout(() => { roll.disabled = false; sound.bell(); unlock("reel"); $(".ci-pick", panel).innerHTML = `Tonight's feature: <b>${esc(pick)}</b>`; showClip(pick); }, 2300);
         };
       }
     };

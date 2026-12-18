@@ -203,23 +203,26 @@ window.THOMAS = {
      ================================================================ */
   cinema: {
     films: [
-      { title: "The Odyssey", year: 2026, rating: 9, review: "Kept me intrigued from start to finish.", genre: "Epic adventure", poster: "assets/cinema/odyssey.jpg" },
-      { title: "Star Wars: Revenge of the Sith", year: 2005, rating: 9, review: "This one is simply my childhood.", genre: "Sci-fi", poster: "assets/cinema/revenge-of-the-sith.jpg" },
-      { title: "What Happens in Vegas", year: 2008, rating: 9, review: "Just really, really funny.", genre: "Romantic comedy", poster: "assets/cinema/what-happens-in-vegas.jpg" },
+      { title: "The Odyssey", year: 2026, rating: 9, review: "Kept me intrigued from start to finish.", genre: "Epic adventure", poster: "assets/cinema/odyssey.jpg", trailer: "Mzw2ttJD2qQ" },
+      { title: "Star Wars: Revenge of the Sith", year: 2005, rating: 9, review: "This one is simply my childhood.", genre: "Sci-fi", poster: "assets/cinema/revenge-of-the-sith.jpg", trailer: "5UnjrG_N8hU" },
+      { title: "What Happens in Vegas", year: 2008, rating: 9, review: "Just really, really funny.", genre: "Romantic comedy", poster: "assets/cinema/what-happens-in-vegas.jpg", trailer: "NLdkkpMrZIY" },
     ],
     series: [
-      { title: "From", seasons: null, rating: 10, review: P("Review"), poster: "assets/cinema/from.jpg" },
-      { title: "Avatar: The Last Airbender", seasons: 3, rating: 10, review: P("Review"), poster: "assets/cinema/avatar-the-last-airbender.jpg" },
-      { title: "Avatar: Seven Havens", seasons: null, rating: 10, review: "Currently watching.", poster: "assets/cinema/seven-havens.jpg" },
-      { title: "Rick and Morty", seasons: null, rating: 10, review: P("Review"), poster: "assets/cinema/rick-and-morty.jpg" },
-      { title: "Snowfall", seasons: 6, rating: 10, review: P("Review"), poster: "assets/cinema/snowfall.jpg" },
+      { title: "From", seasons: null, rating: 10, review: P("Review"), poster: "assets/cinema/from.jpg", trailer: "pDHqAj4eJcM" },
+      { title: "Avatar: The Last Airbender", seasons: 3, rating: 10, review: P("Review"), poster: "assets/cinema/avatar-the-last-airbender.jpg", trailer: "d1EnW4kn1kg" },
+      { title: "Avatar: Seven Havens", seasons: null, rating: 10, review: "Currently watching.", poster: "assets/cinema/seven-havens.jpg", trailer: "nhdh962_ee0" },
+      { title: "Rick and Morty", seasons: null, rating: 10, review: P("Review"), poster: "assets/cinema/rick-and-morty.jpg", trailer: "ySYnTO7leqI" },
+      { title: "Snowfall", seasons: 6, rating: 10, review: P("Review"), poster: "assets/cinema/snowfall.jpg", trailer: "hoJzibuefgU" },
     ],
     characters: [
       { name: "Uncle Iroh", from: "Avatar: The Last Airbender", quote: "Pride is not the opposite of shame, but its source.", photo: "assets/cinema/iroh.jpg" },
       { name: "Zuko", from: "Avatar: The Last Airbender", quote: "That's rough, buddy.", photo: "assets/cinema/zuko.jpg" },
       { name: "Aang", from: "Avatar: The Last Airbender", quote: "When we hit our lowest point, we are open to the greatest change.", photo: "assets/cinema/aang.jpg" },
+      { name: "Obi-Wan Kenobi", from: "Star Wars: Revenge of the Sith", quote: "You were the chosen one!", photo: "assets/cinema/obi-wan.jpg" },
+      { name: "Rick Sanchez", from: "Rick and Morty", quote: "Wubba lubba dub dub!", photo: "assets/cinema/rick.jpg" },
+      { name: "Morty Smith", from: "Rick and Morty", quote: "Aw geez, Rick.", photo: "assets/cinema/morty.jpg" },
     ],
-    watchlist: [P("Watchlist title"), P("Watchlist title"), P("Watchlist title"), P("Watchlist title")],
+    watchlist: ["Attack on Titan", "Avatar: Seven Havens (Season 2)", "From (newest season)"],
     // Pool for the "Roll the reel" random recommendation. Leave empty to use films + series.
     recommendations: [],
   },
