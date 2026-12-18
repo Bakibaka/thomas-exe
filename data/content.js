@@ -148,11 +148,12 @@ window.THOMAS = {
      3. FOOD ARCHIVES
      ================================================================ */
   food: {
+    // Dish photos: Wikimedia Commons (free licences, credits on each file page). Swap for your own in assets/photos/.
     dishes: [
-      { name: "Claypot Eggplant with Minced Pork & Salted Fish", cuisine: "Cantonese", note: "Rich, savoury and packed with umami. The combination of soft eggplant, minced pork and salted fish is unbeatable." },
-      { name: "Peking Duck", cuisine: "Chinese", note: "Crispy skin, tender duck, thin pancakes and sweet sauce. The perfect combination of flavours and textures." },
-      { name: "Pesto Pasta with Prawns", cuisine: "Italian", note: "Fresh basil pesto, perfectly cooked pasta and juicy prawns. Simple ingredients done exceptionally well." },
-      { name: "Curry Laksa", cuisine: "Malaysian", note: "Creamy, spicy and comforting. Everything I love about Malaysian food in one bowl." },
+      { name: "Claypot Eggplant with Minced Pork & Salted Fish", cuisine: "Cantonese", note: "Rich, savoury and packed with umami. The combination of soft eggplant, minced pork and salted fish is unbeatable.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Yuxiangqiezi.jpg?width=700" },
+      { name: "Peking Duck", cuisine: "Chinese", note: "Crispy skin, tender duck, thin pancakes and sweet sauce. The perfect combination of flavours and textures.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Sliced_Peking_Duck_with_traditional_condiments.jpg?width=700" },
+      { name: "Pesto Pasta with Prawns", cuisine: "Italian", note: "Fresh basil pesto, perfectly cooked pasta and juicy prawns. Simple ingredients done exceptionally well.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Restaurant_Vincenzo_Cucina_Italiana_(Orlando)_-_spaghetti_al_pesto_with_shrimps.jpg?width=700" },
+      { name: "Curry Laksa", cuisine: "Malaysian", note: "Creamy, spicy and comforting. Everything I love about Malaysian food in one bowl.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Curry_Laksa.jpg?width=700" },
     ],
     specialMention: { name: "Grandma's Cooking", note: "Forever undefeated. No restaurant could ever replace my Chinese grandma's cooking." },
     cuisines: ["Chinese", "Mediterranean", "Middle Eastern", "Italian", "Japanese"],
